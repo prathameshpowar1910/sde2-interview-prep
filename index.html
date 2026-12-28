@@ -316,8 +316,8 @@ async function loadLesson(slug){
         ];
         const classes=palettes.map(([name,style],index)=>{
           const members=ids.filter((id,nodeIndex)=>nodeIndex%palettes.length===index);
-          return 'classDef '+name+' '+style+';'+(members.length?'\\nclass '+members.join(',')+' '+name+';':'');
-        }).join('\\n');
+          return 'classDef '+name+' '+style+';'+(members.length?'\nclass '+members.join(',')+' '+name+';':'');
+        }).join('\n');
         source+='\n'+classes;
       }
       surface.textContent=source;
@@ -325,9 +325,21 @@ async function loadLesson(slug){
       card.append(head,surface,caption);pre.replaceWith(card);
     });
     const diagrams=[...body.querySelectorAll('.diagram-surface.mermaid')];
-    if(diagrams.length){
-      try{await mermaid.run({nodes:diagrams});}
-      catch(diagramError){console.warn('Mermaid rendering failed; showing readable source instead.',diagramError);diagrams.forEach(diagram=>{const pre=document.createElement('pre'),code=document.createElement('code');code.className='language-text';code.textContent=diagram.textContent;pre.dataset.language='diagram source';pre.appendChild(code);diagram.replaceWith(pre);if(window.hljs)hljs.highlightElement(code);});}
+    for(let diagramIndex=0;diagramIndex<diagrams.length;diagramIndex++){
+      const diagram=diagrams[diagramIndex],source=diagram.textContent;
+      try{
+        const renderId='forge-diagram-'+Date.now()+'-'+diagramIndex;
+        const result=await mermaid.render(renderId,source);
+        diagram.classList.remove('mermaid');
+        diagram.innerHTML=result.svg;
+        if(result.bindFunctions)result.bindFunctions(diagram);
+      }catch(diagramError){
+        console.error('Mermaid render failed:',diagramError);
+        const pre=document.createElement('pre'),code=document.createElement('code');
+        code.className='language-text';code.textContent=source;
+        pre.dataset.language='diagram source';pre.appendChild(code);
+        diagram.replaceWith(pre);if(window.hljs)hljs.highlightElement(code);
+      }
     }
     body.querySelectorAll('.diagram-card').forEach(card=>{
       const svg=card.querySelector('svg');if(!svg)return;
