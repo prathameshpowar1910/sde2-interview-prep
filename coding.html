@@ -86,7 +86,7 @@ async function runTests(){
   const {error:saveError}=await db.from('user_code_submissions').insert({user_id:user.id,exercise_id:id,language:'java',source_code:source,stdin:tests.map(t=>t.stdin).join('\n---\n'),expected_output:tests.map(t=>t.expected).join('\n---\n'),stdout:rows.map(r=>r.stdout||'').join('\n---\n'),stderr:rows.map(r=>r.stderr||'').join('\n---\n'),compile_output:rows.map(r=>r.compile||'').join('\n---\n'),verdict,execution_time_ms:last.time?Number(last.time)*1000:null,memory_kb:last.memory?Number(last.memory):null,passed:allPassed});
   if(saveError)notice('Run finished, but submission history could not be saved: '+saveError.message);
   else notice(allPassed?'Great work — all visible tests passed and the submission was saved.':'Submission saved. Review the failing test and try again.');
-  if(allPassed){await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:'solved',solved_at:new Date().toISOString(),last_attempt_at:new Date().toISOString(),attempts_count:1},{onConflict:'user_id,exercise_id'});}
+  {const {data:prior}=await db.from('user_practice_progress').select('attempts_count,notes').eq('user_id',user.id).eq('exercise_id',id).maybeSingle();await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:allPassed?'solved':'in_progress',solved_at:allPassed?new Date().toISOString():null,last_attempt_at:new Date().toISOString(),attempts_count:(prior?.attempts_count||0)+1,notes:prior?.notes||''},{onConflict:'user_id,exercise_id'});}
   await loadHistory();
  }catch(e){$('run-state').textContent='Execution failed';notice(e.message||'Could not run the tests.');}
  finally{running=false;$('run').disabled=false;}
