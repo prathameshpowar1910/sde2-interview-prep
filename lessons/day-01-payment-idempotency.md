@@ -65,17 +65,6 @@ sequenceDiagram
     A-->>C: Return existing payment result
 ```
 
-## Visual 3 · A safe request path
-
-The idempotency store serializes competing requests for one logical operation. The outbox makes dispatch intent durable before a worker contacts the provider.
-
-```mermaid
-flowchart LR
-    A["API request<br/>Authenticate + validate"] --> B["Idempotency store<br/>Unique key + fingerprint"]
-    B --> C["Payment intent<br/>Durable operation state"]
-    C --> D["Outbox worker<br/>Stable provider key"]
-```
-
 ## 3. A practical request contract
 
 ```http
