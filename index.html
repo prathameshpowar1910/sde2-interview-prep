@@ -243,7 +243,7 @@ async function loadLesson(slug){
     body.querySelectorAll('pre code.language-mermaid').forEach(code=>{
       const diagram=document.createElement('div');diagram.className='mermaid';diagram.textContent=code.textContent;code.closest('pre').replaceWith(diagram);
     });
-    const diagrams=[...body.querySelectorAll('.mermaid')];if(diagrams.length)await mermaid.run({nodes:diagrams});
+    const diagrams=[...body.querySelectorAll('.mermaid')];if(diagrams.length){try{await mermaid.run({nodes:diagrams});}catch(diagramError){console.warn('Mermaid rendering failed; showing readable source instead.',diagramError);diagrams.forEach(diagram=>{const pre=document.createElement('pre'),code=document.createElement('code');code.textContent=diagram.textContent;pre.appendChild(code);diagram.replaceWith(pre);});}}
     document.title=lesson.title+' — FORGE';
     const kicker=document.getElementById('heroKicker'),heroTitle=document.querySelector('.hero-card h2'),heroSummary=document.querySelector('.hero-card p'),heroContinue=document.getElementById('heroContinue');
     if(kicker)kicker.textContent='YOUR LEARNING SESSION · DAY '+String(lesson.day).padStart(2,'0');
