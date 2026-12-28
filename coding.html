@@ -69,14 +69,14 @@ async function runTests(){
  try{
   for(let i=0;i<tests.length;i++){
    const test=tests[i];let result;
-   try{result=await runOne(source,test);}catch(e){allPassed=false;rows.push({label:test.label,verdict:'Runner error',detail:e.message,ok:false});break;}
+   try{result=await runOne(source,test,i);}catch(e){allPassed=false;rows.push({label:test.label,verdict:'Runner error',detail:e.message,ok:false});break;}
    const status=result.status?.description||result.status?.id||'Unknown';
    const compile=result.compile_output||'',stderr=result.stderr||'',stdout=result.stdout||'';
    const compileError=/compile/i.test(status)||!!compile;
    const runtimeError=/runtime|time limit|memory limit/i.test(status);
-   const ok=!compileError&&!runtimeError&&normalize(stdout)===normalize(test.expected);
+   const ok=!compileError&&!runtimeError&&result.passed===true;
    if(!ok)allPassed=false;
-   rows.push({label:test.label,verdict:compileError?'Compile error':runtimeError?status:(ok?'Passed':'Wrong answer'),detail:compile||stderr||('Output: '+(stdout||'(empty)')+' · Expected: '+test.expected),ok,time:result.time,memory:result.memory,stdout,stderr,compile});
+   rows.push({label:test.label,verdict:compileError?'Compile error':runtimeError?status:(ok?'Passed':'Wrong answer'),detail:compile||stderr||('Output: '+(stdout||'(empty)')+' · Expected: '+(result.expected_output||test.expected)),ok,time:result.time,memory:result.memory,stdout,stderr,compile});
    if(compileError||runtimeError)break;
   }
   $('results').innerHTML=rows.map(r=>'<div class="result"><div class="result-top"><span>'+escapeHtml(r.label)+'</span><span class="'+(r.ok?'ok':'bad')+'">'+escapeHtml(r.verdict)+'</span></div><pre>'+escapeHtml(r.detail||'')+(r.time?'\nTime: '+r.time+' s':'')+(r.memory?'\nMemory: '+r.memory+' KB':'')+'</pre></div>').join('');
@@ -86,7 +86,7 @@ async function runTests(){
   const {error:saveError}=await db.from('user_code_submissions').insert({user_id:user.id,exercise_id:id,language:'java',source_code:source,stdin:tests.map(t=>t.stdin).join('\n---\n'),expected_output:tests.map(t=>t.expected).join('\n---\n'),stdout:rows.map(r=>r.stdout||'').join('\n---\n'),stderr:rows.map(r=>r.stderr||'').join('\n---\n'),compile_output:rows.map(r=>r.compile||'').join('\n---\n'),verdict,execution_time_ms:last.time?Number(last.time)*1000:null,memory_kb:last.memory?Number(last.memory):null,passed:allPassed});
   if(saveError)notice('Run finished, but submission history could not be saved: '+saveError.message);
   else notice(allPassed?'Great work — all visible tests passed and the submission was saved.':'Submission saved. Review the failing test and try again.');
-  {const {data:prior}=await db.from('user_practice_progress').select('attempts_count,notes').eq('user_id',user.id).eq('exercise_id',id).maybeSingle();await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:allPassed?'solved':'in_progress',solved_at:allPassed?new Date().toISOString():null,last_attempt_at:new Date().toISOString(),attempts_count:(prior?.attempts_count||0)+1,notes:prior?.notes||''},{onConflict:'user_id,exercise_id'});}
+  {const {data:prior}=await db.from('user_practice_progress').select('attempts_count,notes,solved_at').eq('user_id',user.id).eq('exercise_id',id).maybeSingle();await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:allPassed?'solved':(prior?.status==='solved'?'solved':'in_progress'),solved_at:allPassed?new Date().toISOString():(prior?.solved_at||null),last_attempt_at:new Date().toISOString(),attempts_count:(prior?.attempts_count||0)+1,notes:prior?.notes||''},{onConflict:'user_id,exercise_id'});}
   await loadHistory();
  }catch(e){$('run-state').textContent='Execution failed';notice(e.message||'Could not run the tests.');}
  finally{running=false;$('run').disabled=false;}
