@@ -93,7 +93,7 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
    </section>
    <aside class="roadmap-card section-anchor" id="roadmap"><div class="section-head"><div><h2>The path ahead</h2><p>Progressively build interview depth.</p></div></div><ol><li><b>Foundations</b><br>Java, OOP, complexity, networking, SQL and core DSA.</li><li><b>Engineering fluency</b><br>Concurrency, Spring internals, testing and API design.</li><li><b>Distributed systems</b><br>Messaging, idempotency, consistency and resilience.</li><li><b>Design interviews</b><br>LLD, HLD, capacity planning and trade-offs.</li><li><b>Fintech depth</b><br>Payments, ledgers, settlement and reconciliation.</li><li><b>Modern systems</b><br>Cloud operations, observability and AI engineering.</li><li><b>Interview readiness</b><br>Timed coding, mock designs and revision loops.</li></ol></aside>
   </div>
-  <section class="lesson-detail section-anchor" id="latest">
+  <section class="lesson-detail section-anchor" id="latest" data-lesson-slug="day-01-payment-idempotency">
    <div class="eyebrow">DAY 01 · FINTECH + DISTRIBUTED SYSTEMS · 20 MIN</div>
    
 <div class="eyebrow">Day 01 · 20 minute lesson</div><h2>Payment idempotency: preventing duplicate operations under retries</h2>
@@ -201,7 +201,7 @@ public PaymentResult startPayment(
 <label class="checkline"><input type="checkbox" class="task" data-task="d"> How webhooks and reconciliation resolve an UNKNOWN payment state.</label>
 <h3>10. Recap</h3><ul><li>A timeout means the outcome may be unknown.</li><li>One idempotency key identifies one immutable business intent.</li><li>Enforce uniqueness in durable storage; do not rely on in-memory checks.</li><li>Use stable downstream keys, outbox-driven dispatch, webhook deduplication and reconciliation.</li></ul>
 <p class="muted">Next connection: we will build on this by examining the transactional outbox pattern and reliable event delivery.</p>
-<button class="primary" id="markComplete">Mark Day 01 complete</button> <span id="completionMessage" class="muted" aria-live="polite"></span>
+<button class="primary" id="markComplete" data-action="mark-complete">Mark Day 01 complete</button> <span id="completionMessage" class="muted" aria-live="polite"></span>
 
   </section>
   <footer class="footer"><span>FORGE · A personal SDE-2 learning workspace. Progress is saved in this browser only.</span><span><a href="https://github.com/prathameshpowar1910/sde2-interview-prep" target="_blank" rel="noreferrer">Open repository ↗</a> &nbsp;·&nbsp; Keep proprietary employer information out of this public site.</span></footer>
@@ -211,35 +211,143 @@ public PaymentResult startPayment(
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script>
-const KEY='sde2-prep-progress-v1';
-const LESSON_SLUG='day-01-payment-idempotency';
+const KEY='forge-progress-v2';
+const LEGACY_KEY='sde2-prep-progress-v1';
 const SUPABASE_URL='https://mvqhlujifglpaazzlokw.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_9Kaf7cxRXuT3UtO7LvA7Og_WWbTcDtD';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null;
 let cloudReady=false;
-function readProgress(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
-function saveProgress(p){localStorage.setItem(KEY,JSON.stringify(p))}
-function renderProgress(){const p=readProgress();document.getElementById('completedCount').textContent=Object.keys(p).filter(k=>p[k]===true&&k.startsWith('day')).length;const b=document.getElementById('markComplete');if(b){b.textContent=p.day01?'Completed ✓':'Mark Day 01 complete';}const msg=document.getElementById('completionMessage');if(msg)msg.textContent=p.day01?'Progress saved'+(currentUser?' to your account.':' in this browser.') :''}
-function setAuthUI(user){currentUser=user||null;const button=document.getElementById('authButton');const identity=document.getElementById('authIdentity');if(user){button.textContent='Sign out';identity.textContent=user.email||'Signed in';}else{button.textContent='Continue with Google';identity.textContent='Guest progress';}}
-function showAuthNotice(message){let el=document.getElementById('authNotice');if(!el){el=document.createElement('span');el.id='authNotice';el.className='auth-notice';document.querySelector('.top-actions').appendChild(el);}el.textContent=message;}
-async function saveLessonProgress(){if(!currentUser||!cloudReady)return;const p=readProgress();const row={user_id:currentUser.id,lesson_slug:LESSON_SLUG,status:p.day01?'completed':'in_progress',last_accessed_at:new Date().toISOString(),completed_at:p.day01?new Date().toISOString():null};const {error}=await supabaseClient.from('user_lesson_progress').upsert(row,{onConflict:'user_id,lesson_slug'});if(error)showAuthNotice('Sync issue: '+error.message);}
-async function saveExerciseProgress(key,completed){if(!currentUser||!cloudReady)return;const {error}=await supabaseClient.from('user_exercise_progress').upsert({user_id:currentUser.id,lesson_slug:LESSON_SLUG,exercise_key:key,is_completed:completed},{onConflict:'user_id,lesson_slug,exercise_key'});if(error)showAuthNotice('Exercise sync issue.');}
-async function loadCloudProgress(user){cloudReady=false;showAuthNotice('Syncing progress…');const [lessonResult,exerciseResult]=await Promise.all([
-supabaseClient.from('user_lesson_progress').select('status').eq('user_id',user.id).eq('lesson_slug',LESSON_SLUG).maybeSingle(),
-supabaseClient.from('user_exercise_progress').select('exercise_key,is_completed').eq('user_id',user.id).eq('lesson_slug',LESSON_SLUG)
-]);
-if(lessonResult.error||exerciseResult.error){showAuthNotice('Could not load cloud progress. Check setup.');return;}
-const p={};p.day01=lessonResult.data?.status==='completed';for(const row of exerciseResult.data||[]){p['task_'+row.exercise_key]=row.is_completed;}
-saveProgress(p);cloudReady=true;renderProgress();document.querySelectorAll('.task').forEach(el=>{el.checked=!!p['task_'+el.dataset.task];});showAuthNotice('Progress synced ✓');setTimeout(()=>{const n=document.getElementById('authNotice');if(n)n.remove();},2500);
+let progressSource='guest';
+
+function emptyProgress(){return {lessons:{},exercises:{}}}
+function readProgress(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(saved&&saved.lessons&&saved.exercises)return saved;
+    const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'{}');
+    const migrated=emptyProgress();
+    const slug='day-01-payment-idempotency';
+    if(legacy.day01)migrated.lessons[slug]={completed:true};
+    for(const key of ['a','b','c','d']){
+      if(typeof legacy['task_'+key]==='boolean')migrated.exercises[slug]??={};
+      if(typeof legacy['task_'+key]==='boolean')migrated.exercises[slug][key]=legacy['task_'+key];
+    }
+    return migrated;
+  }catch{return emptyProgress()}
 }
-async function refreshSession(){const {data,error}=await supabaseClient.auth.getSession();if(error){showAuthNotice('Could not check sign-in status.');return;}const user=data.session?.user||null;setAuthUI(user);if(user){await loadCloudProgress(user);}else{cloudReady=false;renderProgress();}}
-document.getElementById('authButton')?.addEventListener('click',async()=>{const button=document.getElementById('authButton');button.disabled=true;try{if(currentUser){const {error}=await supabaseClient.auth.signOut();if(error)throw error;localStorage.removeItem(KEY);setAuthUI(null);cloudReady=false;renderProgress();showAuthNotice('Signed out.');}else{const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href.split('#')[0]}});if(error)throw error;}}catch(error){showAuthNotice(error.message||'Authentication failed.');}finally{button.disabled=false;}});
-supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{const user=session?.user||null;setAuthUI(user);if(user)loadCloudProgress(user);else{cloudReady=false;renderProgress();}},0);});
-document.getElementById('markComplete')?.addEventListener('click',()=>{const p=readProgress();p.day01=!p.day01;saveProgress(p);renderProgress();saveLessonProgress();});
-document.querySelectorAll('.task').forEach(el=>{const p=readProgress();el.checked=!!p['task_'+el.dataset.task];el.addEventListener('change',()=>{const x=readProgress();x['task_'+el.dataset.task]=el.checked;saveProgress(x);saveExerciseProgress(el.dataset.task,el.checked);});});
-document.getElementById('lessonSearch')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#lessonList [data-search]').forEach(card=>card.classList.toggle('hidden',!card.dataset.search.includes(q)))});
-const now=new Date();document.getElementById('todayLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});document.getElementById('datePill').textContent=now.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'});
-document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mobile-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
-renderProgress();refreshSession();
+function saveProgress(progress){localStorage.setItem(KEY,JSON.stringify(progress))}
+function lessonSections(){return [...document.querySelectorAll('[data-lesson-slug]')]}
+function lessonIsComplete(slug){return readProgress().lessons[slug]?.completed===true}
+function renderProgress(){
+  const p=readProgress();
+  const completed=Object.values(p.lessons).filter(x=>x?.completed===true).length;
+  const count=document.getElementById('completedCount');
+  if(count)count.textContent=completed;
+  lessonSections().forEach(section=>{
+    const slug=section.dataset.lessonSlug;
+    const button=section.querySelector('[data-action="mark-complete"]');
+    if(button)button.textContent=lessonIsComplete(slug)?'Completed ✓':'Mark lesson complete';
+    section.querySelectorAll('.task[data-task]').forEach(input=>{
+      input.checked=!!p.exercises[slug]?.[input.dataset.task];
+    });
+    const message=section.querySelector('[id="completionMessage"]');
+    if(message)message.textContent=lessonIsComplete(slug)?'Progress saved'+(currentUser?' to your account.':' in this browser.'):'';
+  });
+}
+function setAuthUI(user){
+  currentUser=user||null;
+  const button=document.getElementById('authButton');
+  const identity=document.getElementById('authIdentity');
+  if(user){button.textContent='Sign out';identity.textContent=user.email||'Signed in';}
+  else{button.textContent='Continue with Google';identity.textContent='Guest progress';}
+}
+function showAuthNotice(message){
+  let el=document.getElementById('authNotice');
+  if(!el){el=document.createElement('span');el.id='authNotice';el.className='auth-notice';document.querySelector('.top-actions').appendChild(el);}
+  el.textContent=message;
+}
+async function saveLessonProgress(slug){
+  if(!currentUser||!cloudReady)return;
+  const completed=lessonIsComplete(slug);
+  const row={user_id:currentUser.id,lesson_slug:slug,status:completed?'completed':'in_progress',last_accessed_at:new Date().toISOString(),completed_at:completed?new Date().toISOString():null};
+  const {error}=await supabaseClient.from('user_lesson_progress').upsert(row,{onConflict:'user_id,lesson_slug'});
+  if(error)showAuthNotice('Sync issue: '+error.message);
+}
+async function saveExerciseProgress(slug,key,completed){
+  if(!currentUser||!cloudReady)return;
+  const {error}=await supabaseClient.from('user_exercise_progress').upsert({user_id:currentUser.id,lesson_slug:slug,exercise_key:key,is_completed:completed},{onConflict:'user_id,lesson_slug,exercise_key'});
+  if(error)showAuthNotice('Exercise sync issue.');
+}
+async function loadCloudProgress(user){
+  cloudReady=false;
+  showAuthNotice('Syncing progress…');
+  const [lessonResult,exerciseResult]=await Promise.all([
+    supabaseClient.from('user_lesson_progress').select('lesson_slug,status').eq('user_id',user.id),
+    supabaseClient.from('user_exercise_progress').select('lesson_slug,exercise_key,is_completed').eq('user_id',user.id)
+  ]);
+  if(lessonResult.error||exerciseResult.error){showAuthNotice('Could not load cloud progress. Check setup.');return;}
+  const p=emptyProgress();
+  for(const row of lessonResult.data||[])p.lessons[row.lesson_slug]={completed:row.status==='completed'};
+  for(const row of exerciseResult.data||[]){
+    p.exercises[row.lesson_slug]??={};
+    p.exercises[row.lesson_slug][row.exercise_key]=row.is_completed;
+  }
+  saveProgress(p);
+  cloudReady=true;
+  renderProgress();
+  showAuthNotice('Progress synced ✓');
+  setTimeout(()=>{const n=document.getElementById('authNotice');if(n)n.remove();},2500);
+}
+document.getElementById('authButton')?.addEventListener('click',async()=>{
+  const button=document.getElementById('authButton');
+  button.disabled=true;
+  try{
+    if(currentUser){
+      const {error}=await supabaseClient.auth.signOut();
+      if(error)throw error;
+      localStorage.removeItem(KEY);
+      setAuthUI(null);cloudReady=false;progressSource='guest';renderProgress();showAuthNotice('Signed out.');
+    }else{
+      const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href.split('#')[0]}});
+      if(error)throw error;
+    }
+  }catch(error){showAuthNotice(error.message||'Authentication failed.');}
+  finally{button.disabled=false;}
+});
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  setTimeout(()=>{
+    const user=session?.user||null;
+    setAuthUI(user);
+    if(user){progressSource='cloud';loadCloudProgress(user);}
+    else{cloudReady=false;progressSource='guest';renderProgress();}
+  },0);
+});
+lessonSections().forEach(section=>{
+  const slug=section.dataset.lessonSlug;
+  section.querySelector('[data-action="mark-complete"]')?.addEventListener('click',()=>{
+    const p=readProgress();
+    p.lessons[slug]={completed:!p.lessons[slug]?.completed};
+    saveProgress(p);renderProgress();saveLessonProgress(slug);
+  });
+  section.querySelectorAll('.task[data-task]').forEach(input=>{
+    input.addEventListener('change',()=>{
+      const p=readProgress();
+      p.exercises[slug]??={};
+      p.exercises[slug][input.dataset.task]=input.checked;
+      saveProgress(p);saveExerciseProgress(slug,input.dataset.task,input.checked);
+    });
+  });
+});
+document.getElementById('lessonSearch')?.addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('#lessonList [data-search]').forEach(card=>card.classList.toggle('hidden',!card.dataset.search.includes(q)));
+});
+const now=new Date();
+document.getElementById('todayLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+document.getElementById('datePill').textContent=now.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'});
+document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('.mobile-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+}));
+renderProgress();
 </script></body></html>
