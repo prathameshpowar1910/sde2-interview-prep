@@ -318,7 +318,7 @@ async function loadLesson(slug){
           const members=ids.filter((id,nodeIndex)=>nodeIndex%palettes.length===index);
           return 'classDef '+name+' '+style+';'+(members.length?'\\nclass '+members.join(',')+' '+name+';':'');
         }).join('\\n');
-        source+='\\n'+classes;
+        source+='\n'+classes;
       }
       surface.textContent=source;
       const caption=document.createElement('figcaption');caption.className='diagram-caption';caption.textContent='Follow the arrows to trace the request, state changes and recovery paths.';
