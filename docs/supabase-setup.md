@@ -19,7 +19,7 @@ Do not add Google OAuth client secrets, Supabase service-role keys, or other sec
 3. Keep the service-role key private. It must never be placed in browser JavaScript.
 4. Open **SQL Editor** and run the migration:
    `supabase/migrations/202612280001_initial_progress_schema.sql`.
-5. Confirm the three tables exist: `profiles`, `user_lesson_progress`, and `user_bookmarks`.
+5. Confirm the four tables exist: `profiles`, `user_lesson_progress`, `user_exercise_progress`, and `user_bookmarks`.
 
 The migration creates a profile when a new Supabase Auth user is created. It enables RLS and grants authenticated users access only to rows whose `user_id` (or profile `id`) matches `auth.uid()`.
 
