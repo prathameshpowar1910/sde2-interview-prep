@@ -233,6 +233,8 @@ function readProgress(){
       if(typeof legacy['task_'+key]==='boolean')migrated.exercises[slug]??={};
       if(typeof legacy['task_'+key]==='boolean')migrated.exercises[slug][key]=legacy['task_'+key];
     }
+    saveProgress(migrated);
+    localStorage.removeItem(LEGACY_KEY);
     return migrated;
   }catch{return emptyProgress()}
 }
@@ -306,7 +308,7 @@ document.getElementById('authButton')?.addEventListener('click',async()=>{
     if(currentUser){
       const {error}=await supabaseClient.auth.signOut();
       if(error)throw error;
-      localStorage.removeItem(KEY);
+      localStorage.removeItem(KEY);localStorage.removeItem(LEGACY_KEY);
       setAuthUI(null);cloudReady=false;progressSource='guest';renderProgress();showAuthNotice('Signed out.');
     }else{
       const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href.split('#')[0]}});
