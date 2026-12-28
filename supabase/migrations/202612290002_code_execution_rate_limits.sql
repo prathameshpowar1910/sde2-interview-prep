@@ -23,6 +23,9 @@ begin
     return false;
   end if;
 
+  delete from public.code_execution_rate_limits
+  where user_id = v_user_id and window_start < v_window;
+
   insert into public.code_execution_rate_limits(user_id, window_start, run_count)
   values (v_user_id, v_window, 1)
   on conflict (user_id, window_start)
