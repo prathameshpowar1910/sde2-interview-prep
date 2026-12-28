@@ -259,6 +259,7 @@ function bookmarkSet(){
   try{return new Set(JSON.parse(localStorage.getItem(BOOKMARK_KEY)||'[]'));}catch{return new Set();}
 }
 function renderDashboard(){
+  bindLessonContinueControls();
   const p=readProgress(),total=lessonCatalog.length,completed=lessonCatalog.filter(x=>p.lessons[x.slug]?.completed).length;
   const exerciseTotal=lessonCatalog.reduce((n,x)=>n+(x.exercises||[]).length,0);
   const checked=lessonCatalog.reduce((n,x)=>n+(x.exercises||[]).filter(e=>p.exercises[x.slug]?.[e.key]).length,0);
@@ -390,7 +391,7 @@ function renderExercises(lesson){
   });
 }
 async function loadLesson(slug){
-  const lesson=lessonCatalog.find(item=>item.slug===slug);if(!lesson)return;
+  const lesson=lessonCatalog.find(item=>item.slug===slug);if(!lesson)throw new Error('Lesson not found: '+slug);
   const section=document.getElementById('latest'),body=document.getElementById('lessonBody');
   section.dataset.lessonSlug=lesson.slug;
   document.getElementById('lessonMeta').textContent='DAY '+String(lesson.day).padStart(2,'0')+' · '+(lesson.category||'GENERAL')+' · '+(lesson.duration_minutes||20)+' MIN';
@@ -524,9 +525,24 @@ document.addEventListener('click',event=>{
     const slug=section.dataset.lessonSlug,p=readProgress();p.lessons[slug]={completed:!p.lessons[slug]?.completed};
     saveProgress(p);renderProgress();saveLessonProgress(slug);return;
   }
-  const opener=event.target.closest('[data-open-lesson]');
-  if(opener){event.preventDefault();loadLesson(opener.dataset.openLesson);if(location.hash!=='#latest')location.hash='latest';}
 });
+function openLessonFromControl(event){
+  const control=event.currentTarget,slug=control.dataset.openLesson;
+  if(!slug)return;
+  event.preventDefault();
+  loadLesson(slug).then(()=>{
+    const target=document.getElementById('latest');
+    if(target){history.replaceState(null,'','#latest');target.scrollIntoView({behavior:'smooth',block:'start'});}
+  }).catch(error=>showAuthNotice('Could not open lesson: '+(error.message||String(error))));
+}
+function bindLessonContinueControls(){
+  ['heroContinue','dashContinue'].forEach(id=>{
+    const control=document.getElementById(id);if(!control||control.dataset.continueBound==='true')return;
+    control.addEventListener('click',openLessonFromControl);
+    control.dataset.continueBound='true';
+  });
+}
+bindLessonContinueControls();
 document.addEventListener('change',event=>{
   const input=event.target.closest('.task[data-task]');if(!input)return;
   const section=input.closest('[data-lesson-slug]');if(!section)return;
