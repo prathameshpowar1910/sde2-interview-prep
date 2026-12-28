@@ -45,7 +45,7 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
 @media(max-width:600px){.visual-panel{padding:13px}.flowline{grid-template-columns:1fr;gap:8px}.flow-node{min-height:56px}.flow-node:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-15px;transform:translate(50%,50%)}.state-grid{grid-template-columns:1fr}}
 @media(prefers-color-scheme:light){html,body{color-scheme:dark}}
 
-</style>
+\n.auth-identity{font-size:11px;color:#9aa9bf;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auth-button{border:1px solid #526789;background:#17253a;color:#e8eff7;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}.auth-button:hover{border-color:#8baaff}.auth-button:disabled{opacity:.6;cursor:wait}.auth-notice{font-size:11px;color:#e6bd78;margin-left:8px}@media(max-width:760px){.top-actions{gap:7px}.auth-identity{display:none}.auth-button{padding:7px 9px;font-size:10px}}\n</style>
 </head>
 <body><div class="app">
 <aside class="sidebar">
@@ -57,7 +57,7 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
  <div class="sidebar-bottom"><strong>Build the SDE-2 mindset.</strong><p>Consistency beats cramming. One concept, understood deeply, every day.</p><a href="#latest">PICK UP WHERE YOU LEFT OFF →</a></div>
 </aside>
 <main class="main" id="home">
- <header class="topbar"><div class="crumb"><span class="mobile-head">FORGE / LEARNING HUB</span><span class="desktop-crumb">Workspace&nbsp; / &nbsp;<b>Overview</b></span></div><div class="top-actions"><span class="today" id="todayLabel">Your preparation workspace</span><span class="avatar">S2</span></div></header>
+ <header class="topbar"><div class="crumb"><span class="mobile-head">FORGE / LEARNING HUB</span><span class="desktop-crumb">Workspace&nbsp; / &nbsp;<b>Overview</b></span></div><div class="top-actions"><span class="today" id="todayLabel">Your preparation workspace</span><span id="authIdentity" class="auth-identity" aria-live="polite">Guest progress</span><button id="authButton" class="auth-button" type="button">Continue with Google</button></div></header>
  <div class="content">
   <section class="welcome"><div><div class="overline">YOUR ENGINEERING GROWTH PLAN</div><h1>Make every day count.</h1><p>Build the depth, judgement and confidence expected of an SDE-2 engineer.</p></div><div class="date-pill" id="datePill">YOUR DAILY STUDY SPACE</div></section>
   <section class="hero">
@@ -209,15 +209,37 @@ public PaymentResult startPayment(
 </main>
 <nav class="mobile-nav" aria-label="Mobile navigation"><a class="active" href="#home"><span>⌂</span><span>Home</span></a><a href="#curriculum"><span>▦</span><span>Tracks</span></a><a href="#library"><span>▤</span><span>Lessons</span></a><a href="#latest"><span>◷</span><span>Study</span></a></nav>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script>
 const KEY='sde2-prep-progress-v1';
+const LESSON_SLUG='day-01-payment-idempotency';
+const SUPABASE_URL='https://mvqhlujifglpaazzlokw.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_9Kaf7cxRXuT3UtO7LvA7Og_WWbTcDtD';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null;
+let cloudReady=false;
 function readProgress(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
 function saveProgress(p){localStorage.setItem(KEY,JSON.stringify(p))}
-function renderProgress(){const p=readProgress();document.getElementById('completedCount').textContent=Object.keys(p).filter(k=>p[k]===true&&k.startsWith('day')).length;const b=document.getElementById('markComplete');if(b){b.textContent=p.day01?'Completed ✓':'Mark Day 01 complete';}const msg=document.getElementById('completionMessage');if(msg)msg.textContent=p.day01?'Progress saved in this browser.':''}
-document.getElementById('markComplete')?.addEventListener('click',()=>{const p=readProgress();p.day01=!p.day01;saveProgress(p);renderProgress()});
-document.querySelectorAll('.task').forEach(el=>{const p=readProgress();el.checked=!!p['task_'+el.dataset.task];el.addEventListener('change',()=>{const x=readProgress();x['task_'+el.dataset.task]=el.checked;saveProgress(x)})});
+function renderProgress(){const p=readProgress();document.getElementById('completedCount').textContent=Object.keys(p).filter(k=>p[k]===true&&k.startsWith('day')).length;const b=document.getElementById('markComplete');if(b){b.textContent=p.day01?'Completed ✓':'Mark Day 01 complete';}const msg=document.getElementById('completionMessage');if(msg)msg.textContent=p.day01?'Progress saved'+(currentUser?' to your account.':' in this browser.') :''}
+function setAuthUI(user){currentUser=user||null;const button=document.getElementById('authButton');const identity=document.getElementById('authIdentity');if(user){button.textContent='Sign out';identity.textContent=user.email||'Signed in';}else{button.textContent='Continue with Google';identity.textContent='Guest progress';}}
+function showAuthNotice(message){let el=document.getElementById('authNotice');if(!el){el=document.createElement('span');el.id='authNotice';el.className='auth-notice';document.querySelector('.top-actions').appendChild(el);}el.textContent=message;}
+async function saveLessonProgress(){if(!currentUser||!cloudReady)return;const p=readProgress();const row={user_id:currentUser.id,lesson_slug:LESSON_SLUG,status:p.day01?'completed':'in_progress',last_accessed_at:new Date().toISOString(),completed_at:p.day01?new Date().toISOString():null};const {error}=await supabaseClient.from('user_lesson_progress').upsert(row,{onConflict:'user_id,lesson_slug'});if(error)showAuthNotice('Sync issue: '+error.message);}
+async function saveExerciseProgress(key,completed){if(!currentUser||!cloudReady)return;const {error}=await supabaseClient.from('user_exercise_progress').upsert({user_id:currentUser.id,lesson_slug:LESSON_SLUG,exercise_key:key,is_completed:completed},{onConflict:'user_id,lesson_slug,exercise_key'});if(error)showAuthNotice('Exercise sync issue.');}
+async function loadCloudProgress(user){cloudReady=false;showAuthNotice('Syncing progress…');const [lessonResult,exerciseResult]=await Promise.all([
+supabaseClient.from('user_lesson_progress').select('status').eq('user_id',user.id).eq('lesson_slug',LESSON_SLUG).maybeSingle(),
+supabaseClient.from('user_exercise_progress').select('exercise_key,is_completed').eq('user_id',user.id).eq('lesson_slug',LESSON_SLUG)
+]);
+if(lessonResult.error||exerciseResult.error){showAuthNotice('Could not load cloud progress. Check setup.');return;}
+const p={};p.day01=lessonResult.data?.status==='completed';for(const row of exerciseResult.data||[]){p['task_'+row.exercise_key]=row.is_completed;}
+saveProgress(p);cloudReady=true;renderProgress();document.querySelectorAll('.task').forEach(el=>{el.checked=!!p['task_'+el.dataset.task];});showAuthNotice('Progress synced ✓');setTimeout(()=>{const n=document.getElementById('authNotice');if(n)n.remove();},2500);
+}
+async function refreshSession(){const {data,error}=await supabaseClient.auth.getSession();if(error){showAuthNotice('Could not check sign-in status.');return;}const user=data.session?.user||null;setAuthUI(user);if(user){await loadCloudProgress(user);}else{cloudReady=false;renderProgress();}}
+document.getElementById('authButton')?.addEventListener('click',async()=>{const button=document.getElementById('authButton');button.disabled=true;try{if(currentUser){const {error}=await supabaseClient.auth.signOut();if(error)throw error;localStorage.removeItem(KEY);setAuthUI(null);cloudReady=false;renderProgress();showAuthNotice('Signed out.');}else{const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href.split('#')[0]}});if(error)throw error;}}catch(error){showAuthNotice(error.message||'Authentication failed.');}finally{button.disabled=false;}});
+supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{const user=session?.user||null;setAuthUI(user);if(user)loadCloudProgress(user);else{cloudReady=false;renderProgress();}},0);});
+document.getElementById('markComplete')?.addEventListener('click',()=>{const p=readProgress();p.day01=!p.day01;saveProgress(p);renderProgress();saveLessonProgress();});
+document.querySelectorAll('.task').forEach(el=>{const p=readProgress();el.checked=!!p['task_'+el.dataset.task];el.addEventListener('change',()=>{const x=readProgress();x['task_'+el.dataset.task]=el.checked;saveProgress(x);saveExerciseProgress(el.dataset.task,el.checked);});});
 document.getElementById('lessonSearch')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#lessonList [data-search]').forEach(card=>card.classList.toggle('hidden',!card.dataset.search.includes(q)))});
 const now=new Date();document.getElementById('todayLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});document.getElementById('datePill').textContent=now.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'});
 document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mobile-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
-renderProgress();
+renderProgress();refreshSession();
 </script></body></html>
