@@ -44,7 +44,28 @@
         "How would you return all unique value pairs?",
         "What changes if the input is sorted and extra space is disallowed?",
         "How would integer overflow affect complement calculation?"
-      ]
+      ],
+      "coding": {
+        "language": "java",
+        "starter_code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n        int target = sc.nextInt();\n\n        // TODO: Find two distinct indices whose values add to target.\n        // Print the two indices separated by a space.\n    }\n}",
+        "test_cases": [
+          {
+            "label": "Duplicate values use different indices",
+            "stdin": "2\n3 3\n6\n",
+            "expected_output": "0 1"
+          },
+          {
+            "label": "Negative values",
+            "stdin": "4\n-2 7 4 1\n5\n",
+            "expected_output": "0 2"
+          },
+          {
+            "label": "Pair near the end",
+            "stdin": "5\n8 1 6 4 3\n7\n",
+            "expected_output": "1 2"
+          }
+        ]
+      }
     },
     {
       "id": "java-safe-counter-concurrency",
@@ -84,7 +105,18 @@
         "When is LongAdder inappropriate?",
         "Does AtomicLong make a multi-field business operation atomic?",
         "Explain visibility versus atomicity in the Java Memory Model."
-      ]
+      ],
+      "coding": {
+        "language": "java",
+        "starter_code": "import java.util.concurrent.atomic.AtomicLong;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        int workers = 8;\n        int incrementsPerWorker = 10000;\n        // TODO: Implement a thread-safe shared counter.\n        // Start workers, wait for all of them, then print the final count.\n    }\n}",
+        "test_cases": [
+          {
+            "label": "Concurrent increments",
+            "stdin": "",
+            "expected_output": "80000"
+          }
+        ]
+      }
     },
     {
       "id": "hld-api-rate-limiter",
