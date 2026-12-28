@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A structured, practical SDE-2 interview preparation hub covering Java, system design, distributed systems, DSA and fintech payments.">
+<title>SDE-2 Interview Prep | Engineering Practice Hub</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#263451;--text:#edf2ff;--muted:#a8b5cf;--accent:#8ab4ff;--green:#8fe0bd;--amber:#f4cb83;--radius:18px;--shadow:0 18px 50px #02061766}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1c3156 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--accent)}button,input{font:inherit}.shell{max-width:1180px;margin:auto;padding:28px 24px 70px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:52px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.2px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#9bc4ff,#a8f0d0);color:#10182a;display:grid;place-items:center;font-weight:900}.toplinks{display:flex;gap:20px;font-size:13px;color:var(--muted)}.toplinks a{text-decoration:none;color:inherit}.toplinks a:hover{color:var(--text)}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:stretch;margin-bottom:24px}.eyebrow{color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:14px 0}.hero p{max-width:680px;color:var(--muted);font-size:17px}.panel,.stat,.topic,.lesson,.roadmap{background:linear-gradient(145deg,#16213a,#10182a);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.hero-main{padding:36px}.hero-side{padding:25px;display:flex;flex-direction:column;justify-content:space-between}.hero-side h3{margin:0 0 6px}.muted{color:var(--muted)}.primary{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;background:var(--accent);color:#0c1730;padding:11px 17px;font-weight:800;text-decoration:none;cursor:pointer}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 34px}.stat{padding:17px 20px}.stat strong{display:block;font-size:25px;line-height:1.3}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:38px 0 16px}.section-head h2{font-size:23px;letter-spacing:-.5px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.topic{padding:20px;box-shadow:none;transition:transform .18s,border-color .18s}.topic:hover{transform:translateY(-3px);border-color:#5576a7}.topic .num{font-size:12px;color:var(--green);font-weight:800;letter-spacing:1px}.topic h3{margin:7px 0;font-size:17px}.topic p{margin:0;color:var(--muted);font-size:13px}.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.tag{font-size:11px;color:#c7d7f3;background:#263653;border-radius:999px;padding:4px 9px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{min-width:220px;background:#10182a;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px}.lesson-list{display:grid;gap:10px}.lesson{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:none}.lesson h3{font-size:15px;margin:0}.lesson p{margin:3px 0 0;font-size:12px;color:var(--muted)}.lesson-left{display:flex;align-items:center;gap:13px}.day{width:42px;height:42px;border-radius:12px;background:#243653;display:grid;place-items:center;font-weight:800;color:var(--accent);font-size:12px;flex-shrink:0}.status{font-size:11px;color:var(--amber);white-space:nowrap}.lesson button{flex-shrink:0}.detail{margin-top:18px;padding:clamp(20px,4vw,34px);scroll-margin-top:18px}.detail h2{font-size:27px;line-height:1.2;margin:8px 0}.detail h3{margin:28px 0 8px;font-size:18px}.detail p,.detail li{color:#c5d0e4}.detail code{background:#25334f;padding:2px 6px;border-radius:5px;color:#d8e7ff}.detail pre{white-space:pre-wrap;overflow:auto;background:#080e1b;border:1px solid var(--line);border-radius:12px;padding:17px;color:#d8e7ff;font-size:13px;line-height:1.55}.callout{border-left:3px solid var(--green);background:#152b31;padding:13px 16px;border-radius:0 10px 10px 0;color:#d7f6e9}.qa{border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0;background:#111a2c}.qa strong{display:block;margin-bottom:5px}.checkline{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:#c5d0e4}.checkline input{margin-top:6px;accent-color:#8fe0bd}.roadmap{padding:22px;box-shadow:none}.roadmap ol{padding-left:22px;color:#c5d0e4}.roadmap li{margin:9px 0}.footer{margin-top:55px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.hidden{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.shell{padding:18px 14px 50px}.topbar{margin-bottom:28px}.toplinks{gap:10px}.hero-main{padding:25px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.lesson{align-items:flex-start}.status{display:none}}
+</style>
+</head>
+<body><div class="shell">
+<header class="topbar"><div class="brand"><div class="brandmark">S2</div><span>ENGINEERING PRACTICE HUB</span></div><nav class="toplinks"><a href="#curriculum">Curriculum</a><a href="#lessons">Lessons</a><a href="#roadmap">Roadmap</a><a href="https://github.com/prathameshpowar1910/sde2-interview-prep" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
+<section class="hero"><div class="panel hero-main"><div class="eyebrow">Your SDE-2 preparation workspace</div><h1>Think like an engineer.<br><span style="color:var(--accent)">Design for production.</span></h1><p>A structured path through coding, Java internals, low- and high-level design, distributed systems, AI engineering and real-world payment platforms. Learn the reasoning behind the answers—not just interview scripts.</p><a class="primary" href="#latest">Continue learning&nbsp; →</a></div><aside class="panel hero-side"><div><div class="eyebrow">Learning principle</div><h3>Understand → Design → Stress-test → Explain</h3><p class="muted">Every topic connects fundamentals to production constraints, trade-offs and interview communication.</p></div><div><div class="muted" style="font-size:12px">DAILY STUDY TARGET</div><strong style="font-size:28px">15–25 min</strong><div class="muted" style="font-size:12px">Focused reading + one practical exercise</div></div></aside></section>
+<div class="stats"><div class="stat"><strong id="completedCount">0</strong><span>Lessons completed</span></div><div class="stat"><strong>7</strong><span>Core learning tracks</span></div><div class="stat"><strong>1</strong><span>Published starter lesson</span></div></div>
+<section id="curriculum"><div class="section-head"><div><h2>Learning tracks</h2><p>Seven connected areas, progressing from foundations to SDE-2 depth.</p></div></div><div class="grid">
+<article class="topic"><div class="num">01 / DESIGN</div><h3>High-Level Design</h3><p>Capacity estimation, APIs, data models, architecture, scaling, caching, queues and trade-offs.</p><div class="tagrow"><span class="tag">Scalability</span><span class="tag">Architecture</span><span class="tag">Trade-offs</span></div></article>
+<article class="topic"><div class="num">02 / OBJECT DESIGN</div><h3>Low-Level Design</h3><p>OOP, SOLID, design patterns, domain modelling, extensibility and clean Java implementations.</p><div class="tagrow"><span class="tag">SOLID</span><span class="tag">Patterns</span><span class="tag">UML</span></div></article>
+<article class="topic"><div class="num">03 / PROBLEM SOLVING</div><h3>DSA & Coding</h3><p>Patterns, complexity, data structures, algorithms, edge cases and interview-quality code.</p><div class="tagrow"><span class="tag">Arrays</span><span class="tag">Graphs</span><span class="tag">Dynamic programming</span></div></article>
+<article class="topic"><div class="num">04 / JAVA STACK</div><h3>Core CS, Java & Spring</h3><p>JVM, memory, concurrency, collections, Spring Boot, SQL, NoSQL, OS and networking.</p><div class="tagrow"><span class="tag">JVM</span><span class="tag">Spring</span><span class="tag">Databases</span></div></article>
+<article class="topic"><div class="num">05 / DISTRIBUTED</div><h3>Distributed Systems</h3><p>Consistency, messaging, retries, resilience, observability, cloud, deployment and reliability.</p><div class="tagrow"><span class="tag">Kafka</span><span class="tag">Consistency</span><span class="tag">SRE</span></div></article>
+<article class="topic"><div class="num">06 / EMERGING TECH</div><h3>AI & ML Engineering</h3><p>ML foundations, LLMs, embeddings, RAG, evaluation, serving, safety and cost controls.</p><div class="tagrow"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Evaluation</span></div></article>
+<article class="topic"><div class="num">07 / DOMAIN DEPTH</div><h3>Fintech & Payments</h3><p>Payment lifecycle, ledgers, reconciliation, idempotency, risk, disputes and security.</p><div class="tagrow"><span class="tag">Payments</span><span class="tag">Ledger</span><span class="tag">PCI concepts</span></div></article>
+</div></section>
+<section id="latest"><div class="section-head"><div><h2>Latest lesson</h2><p>Start with a production problem that appears simple—but rarely is.</p></div><span class="tag">DAY 01 · FINTECH + DISTRIBUTED SYSTEMS</span></div>
+<article class="panel detail">
+<div class="eyebrow">Day 01 · 20 minute lesson</div><h2>Payment idempotency: preventing duplicate operations under retries</h2>
+<p class="muted">A client submits a payment, the server processes it, but the response gets lost. The client cannot tell whether the payment happened. Why can a retry create a duplicate—and how should a production system prevent it?</p>
+<div class="callout"><strong>Core idea:</strong> A timeout is an unknown outcome, not proof that the operation failed. The system needs a stable operation identity and durable state so retries return the original outcome rather than performing the business action again.</div>
+<h3>1. The failure scenario</h3><p>Imagine a mobile app sends a request to transfer ₹2,000. The payment service validates it and sends the request to a payment provider. The provider accepts it, but the response is lost before the app receives confirmation. The app retries.</p>
+<p>Without duplicate protection, the second request can create a second transfer. This is not necessarily a double-click bug: it is a normal distributed-systems failure caused by uncertain delivery and response loss.</p>
+<pre>Client             Payment API          Provider
+  | POST payment       |                    |
+  |------------------>|                    |
+  |                   | create payment     |
+  |                   |------------------->|
+  |                   |     accepted       |
+  |                   |< - - - - - - - - -|
+  |     response lost |                    |
+  X                   |                    |
+  | retry same intent |                    |
+  |------------------>|                    |
+  |                   |  must not charge   |
+  |<------------------|  a second time     |</pre>
+<h3>2. Idempotency in plain language</h3><p>An operation is idempotent when repeating the same logical request has the same effect as performing it once. HTTP method semantics are not enough for payment creation; the application must explicitly identify the logical operation.</p>
+<p>The client generates a high-entropy idempotency key for one user intent, for example <code>pay_01J...X9</code>. Every retry of that same intent reuses the key. A genuinely new payment gets a new key.</p>
+<h3>3. A practical request contract</h3><pre>POST /v1/payments
+Idempotency-Key: 7f2a...d91c
+Content-Type: application/json
+
+{
+  "sourceAccountId": "acct_123",
+  "destinationAccountId": "acct_789",
+  "amount": 2000,
+  "currency": "INR"
+}</pre>
+<p>Store a record scoped to the correct caller or merchant and operation. A useful uniqueness boundary is often <code>(tenant_id, operation_type, idempotency_key)</code>. Also store a canonical request fingerprint so a key cannot accidentally be reused for a different amount or destination.</p>
+<h3>4. Persistence and concurrency</h3><p>A simplified table might contain:</p><pre>idempotency_record
+------------------
+tenant_id
+operation_type
+idempotency_key
+request_hash
+status              -- IN_PROGRESS / SUCCEEDED / FAILED
+resource_id         -- payment ID
+response_code
+response_body
+created_at
+expires_at
+
+UNIQUE (tenant_id, operation_type, idempotency_key)</pre>
+<p>The database unique constraint is essential. An application-level “check then insert” is unsafe under concurrency: two requests can both observe no record and both proceed. Let the database arbitrate the race with a unique constraint or an atomic insert/upsert pattern.</p>
+<p>Typical request flow:</p>
+<ol><li>Authenticate and validate the request.</li><li>Calculate a stable hash of the relevant business fields.</li><li>Atomically claim the idempotency key by inserting an <code>IN_PROGRESS</code> record.</li><li>If the key already exists, compare the request hash. Reject mismatched payloads.</li><li>If completed, return the stored result. If in progress, return a defined in-progress response or safely wait/poll.</li><li>Perform the business operation and persist its outcome.</li></ol>
+<h3>5. The hard part: external providers and crash windows</h3><p>Your database transaction cannot atomically commit with an external provider's system. Consider the provider accepting a payment and your service crashing before recording success. A retry must not blindly submit a new provider operation.</p>
+<ul><li>Persist a payment intent and stable provider idempotency key before dispatch.</li><li>Reuse that provider key on every retry of the same logical provider operation, if the provider supports it.</li><li>Track states such as <code>CREATED</code>, <code>SUBMITTED</code>, <code>UNKNOWN</code>, <code>SUCCEEDED</code> and <code>FAILED</code>.</li><li>Use provider status lookup and signed webhooks to resolve uncertain outcomes.</li><li>Reconcile unresolved records against provider reports; do not infer failure merely from a timeout.</li></ul>
+<div class="callout"><strong>Important distinction:</strong> Idempotency prevents duplicate execution for a known operation key. It does not by itself guarantee exactly-once delivery across services. Durable messaging, deduplication, state transitions and reconciliation are still needed.</div>
+<h3>6. Spring Boot implementation sketch</h3><pre>@Transactional
+public PaymentResult startPayment(
+        String tenantId, String key, CreatePayment request) {
+
+    String requestHash = fingerprint(request);
+
+    IdempotencyRecord record =
+        repository.insertIfAbsent(tenantId, key, requestHash);
+
+    if (!record.isNewRequest()) {
+        if (!record.getRequestHash().equals(requestHash)) {
+            throw new IdempotencyConflictException();
+        }
+        return resolveExisting(record);
+    }
+
+    Payment payment = paymentService.createIntent(request);
+    record.attachResource(payment.getId());
+    repository.save(record);
+
+    return PaymentResult.accepted(payment.getId());
+}</pre>
+<p>This is an architectural sketch, not a complete safe implementation. The insert-if-absent operation must be backed by a database uniqueness constraint, and provider I/O should not be hidden inside a long-running database transaction. A transactional outbox can atomically persist the payment intent and a dispatch event; a worker then calls the provider with the stable provider key.</p>
+<h3>7. Edge cases interviewers expect</h3><ul><li><strong>Same key, same payload:</strong> return the original result or current operation status.</li><li><strong>Same key, different payload:</strong> reject with a conflict; never reinterpret the key.</li><li><strong>Two concurrent first requests:</strong> only one wins the unique-key claim.</li><li><strong>Worker crashes after provider acceptance:</strong> retry with the same provider key or query provider status.</li><li><strong>Webhook arrives before synchronous response:</strong> state transitions must be safe and monotonic; duplicate webhook delivery must be deduplicated.</li><li><strong>Key expires:</strong> retention must exceed realistic client retry and reconciliation windows; financial records may require longer-lived business-level deduplication.</li></ul>
+<h3>8. Interview questions</h3>
+<div class="qa"><strong>Q1. Why isn't a client-side button disable enough?</strong><span class="muted">It reduces accidental duplicate clicks but cannot handle network retries, app restarts, multiple devices, load balancer retries or response loss. The server must enforce the invariant durably.</span></div>
+<div class="qa"><strong>Q2. Why use a unique constraint instead of checking first?</strong><span class="muted">A check-then-act sequence races under concurrency. The unique index makes the claim atomic at the database boundary.</span></div>
+<div class="qa"><strong>Q3. Can we promise exactly-once payment processing?</strong><span class="muted">Avoid claiming end-to-end exactly-once execution across independent systems. Design for at-least-once delivery with idempotent handlers, durable state, provider deduplication and reconciliation.</span></div>
+<div class="qa"><strong>Q4. What if the same key is sent with a different amount?</strong><span class="muted">Compare a canonical request fingerprint and reject the mismatch. A key represents one immutable intent.</span></div>
+<h3>9. Hands-on exercise</h3><p>Design an idempotent <code>POST /payments</code> endpoint for a Spring Boot service backed by PostgreSQL. Write down:</p>
+<label class="checkline"><input type="checkbox" class="task" data-task="a"> The unique key scope and the request fields included in the fingerprint.</label>
+<label class="checkline"><input type="checkbox" class="task" data-task="b"> The response for a completed duplicate, an in-progress duplicate and a mismatched payload.</label>
+<label class="checkline"><input type="checkbox" class="task" data-task="c"> How a worker recovers if the provider accepted the payment but the service crashed.</label>
+<label class="checkline"><input type="checkbox" class="task" data-task="d"> How webhooks and reconciliation resolve an UNKNOWN payment state.</label>
+<h3>10. Recap</h3><ul><li>A timeout means the outcome may be unknown.</li><li>One idempotency key identifies one immutable business intent.</li><li>Enforce uniqueness in durable storage; do not rely on in-memory checks.</li><li>Use stable downstream keys, outbox-driven dispatch, webhook deduplication and reconciliation.</li></ul>
+<p class="muted">Next connection: we will build on this by examining the transactional outbox pattern and reliable event delivery.</p>
+<button class="primary" id="markComplete">Mark Day 01 complete</button> <span id="completionMessage" class="muted" aria-live="polite"></span>
+</article></section>
+<section id="lessons"><div class="section-head"><div><h2>Lesson library</h2><p>New daily lessons will be added here as the curriculum progresses.</p></div><div class="toolbar"><input id="lessonSearch" class="search" type="search" placeholder="Search lessons…" aria-label="Search lessons"></div></div><div class="lesson-list" id="lessonList"><article class="lesson" data-search="day 01 payment idempotency retries fintech distributed systems"><div class="lesson-left"><div class="day">D01</div><div><h3>Payment idempotency: preventing duplicate operations under retries</h3><p>Fintech · Distributed systems · 20 min · Published</p></div></div><span class="status">AVAILABLE NOW</span></article><article class="lesson" data-search="day 02 transactional outbox reliable event delivery messaging"><div class="lesson-left"><div class="day">D02</div><div><h3>Transactional outbox: reliable events without dual writes</h3><p>Distributed systems · Messaging · Planned next</p></div></div><span class="status">UP NEXT</span></article><article class="lesson" data-search="day 03 java jvm memory garbage collection"><div class="lesson-left"><div class="day">D03</div><div><h3>JVM memory model, garbage collection and runtime behaviour</h3><p>Java · Core CS · Planned</p></div></div><span class="status">PLANNED</span></article><article class="lesson" data-search="day 04 dsa arrays hashing sliding window"><div class="lesson-left"><div class="day">D04</div><div><h3>DSA patterns: hashing, two pointers and sliding windows</h3><p>DSA · Coding · Planned</p></div></div><span class="status">PLANNED</span></article><article class="lesson" data-search="day 05 system design estimation api database"><div class="lesson-left"><div class="day">D05</div><div><h3>System design foundations: requirements, APIs and estimation</h3><p>HLD · Architecture · Planned</p></div></div><span class="status">PLANNED</span></article></div></section>
+<section id="roadmap"><div class="section-head"><div><h2>How the programme progresses</h2><p>Spiral learning: revisit concepts at increasing levels of depth.</p></div></div><div class="roadmap"><ol><li><strong>Foundations:</strong> Java, OOP, complexity, networking, SQL and core data structures.</li><li><strong>Engineering fluency:</strong> concurrency, Spring internals, testing, API design and clean code.</li><li><strong>Distributed systems:</strong> messaging, idempotency, outbox, consistency, caching and resilience.</li><li><strong>Design interviews:</strong> LLD exercises, HLD case studies, capacity planning and trade-off communication.</li><li><strong>Domain depth:</strong> payment lifecycle, ledgers, settlement, reconciliation, fraud controls and security.</li><li><strong>Modern engineering:</strong> cloud operations, observability, AI/LLM systems and production evaluation.</li><li><strong>Interview readiness:</strong> timed coding, mock designs, behavioural stories and revision loops.</li></ol></div></section>
+<footer class="footer"><span>Built as a personal learning workspace · Keep proprietary employer information out of this public site.</span><span><a href="https://github.com/prathameshpowar1910/sde2-interview-prep">View source on GitHub</a></span></footer>
+</div>
+<script>
+const KEY='sde2-prep-progress-v1';
+function readProgress(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
+function saveProgress(p){localStorage.setItem(KEY,JSON.stringify(p))}
+function renderProgress(){const p=readProgress();document.getElementById('completedCount').textContent=Object.values(p).filter(Boolean).length;document.getElementById('markComplete').textContent=p.day01?'Completed ✓':'Mark Day 01 complete';document.getElementById('completionMessage').textContent=p.day01?'Progress saved in this browser.':''}
+document.getElementById('markComplete').addEventListener('click',()=>{const p=readProgress();p.day01=!p.day01;saveProgress(p);renderProgress()});
+document.querySelectorAll('.task').forEach(el=>{const p=readProgress();el.checked=!!p['task_'+el.dataset.task];el.addEventListener('change',()=>{const x=readProgress();x['task_'+el.dataset.task]=el.checked;saveProgress(x)})});
+document.getElementById('lessonSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#lessonList .lesson').forEach(card=>card.classList.toggle('hidden',!card.dataset.search.includes(q)))});
+renderProgress();
+</script></body></html>
