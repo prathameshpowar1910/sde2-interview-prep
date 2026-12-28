@@ -39,7 +39,7 @@ let user=null,cloudReady=false,items=[],progress={},selected='';
 const $=id=>document.getElementById(id);
 const state=id=>progress[id]||{status:'not_started',attempts_count:0,notes:''};
 const notice=message=>{$('notice').textContent=message;};
-function persist(){localStorage.setItem(STORAGE,JSON.stringify(progress));}
+function persist(){if(!user)localStorage.setItem(STORAGE,JSON.stringify(progress));}
 async function save(id,patch){
  const old=state(id),next={...old,...patch};
  next.solved_at=next.status==='solved'?(next.solved_at||new Date().toISOString()):null;
@@ -69,7 +69,7 @@ function renderDetail(){
 async function loadCloud(){
  const {data,error}=await db.from('user_practice_progress').select('exercise_id,status,attempts_count,notes,last_attempt_at,solved_at').eq('user_id',user.id);
  if(error){notice('Could not sync practice progress: '+error.message);return;}
- progress={};(data||[]).forEach(row=>progress[row.exercise_id]=row);persist();cloudReady=true;render();notice('Practice progress synced ✓');
+ progress={};(data||[]).forEach(row=>progress[row.exercise_id]=row);cloudReady=true;render();notice('Practice progress synced ✓');
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){selected=b.dataset.open;render();}});
 $('detail').addEventListener('click',e=>{
