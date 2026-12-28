@@ -8,7 +8,7 @@
 
 The request passes through four boundaries: client intent, the payment API, durable idempotency state, and asynchronous provider dispatch. If a response disappears, the retry must resolve the original operation rather than create a new one.
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     A["Client request<br/>Idempotency key K-123"] --> B["Payment API<br/>Authenticate + validate"]
     B --> C["Idempotency store<br/>Unique key + request hash"]
@@ -16,7 +16,7 @@ flowchart LR
     D --> E["Outbox worker<br/>Stable provider key"]
     E --> F["Payment provider"]
     F --> G["Persist outcome<br/>Webhook + reconciliation"]
-\`\`\`
+```
 
 ## 1. The failure scenario
 
@@ -24,7 +24,7 @@ Imagine a mobile app sends a request to transfer ₹2,000. The payment service v
 
 Without duplicate protection, the second request can create a second transfer. This is not necessarily a double-click bug: it is a normal distributed-systems failure caused by uncertain delivery and response loss.
 
-\`\`\`text
+```text
 Client             Payment API          Provider
   | POST payment       |                    |
   |------------------>|                    |
@@ -38,7 +38,7 @@ Client             Payment API          Provider
   |------------------>|                    |
   |                   | return prior result|
   |<------------------|                    |
-\`\`\`
+```
 
 The key insight: retry the same intent with the same identity; do not create a fresh operation just because the response disappeared.
 
@@ -48,9 +48,37 @@ An operation is idempotent when repeating the same logical request has the same 
 
 The client generates a high-entropy idempotency key for one user intent, for example pay_01J...X9. Every retry of that same intent reuses the key. A genuinely new payment gets a new key.
 
+## Visual 2 · The uncertain-outcome timeline
+
+This sequence shows why a client timeout does not mean the provider failed. The retry reuses the same key and resolves the original operation.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as Payment API
+    participant P as Provider
+    C->>A: POST payment (key K-123)
+    A->>P: Create payment
+    P-->>A: Accepted
+    Note over A,C: Response is lost
+    C->>A: Retry same intent (key K-123)
+    A-->>C: Return existing payment result
+```
+
+## Visual 3 · A safe request path
+
+The idempotency store serializes competing requests for one logical operation. The outbox makes dispatch intent durable before a worker contacts the provider.
+
+```mermaid
+flowchart LR
+    A["API request<br/>Authenticate + validate"] --> B["Idempotency store<br/>Unique key + fingerprint"]
+    B --> C["Payment intent<br/>Durable operation state"]
+    C --> D["Outbox worker<br/>Stable provider key"]
+```
+
 ## 3. A practical request contract
 
-\`\`\`http
+```http
 POST /v1/payments
 Idempotency-Key: 7f2a...d91c
 Content-Type: application/json
@@ -61,7 +89,7 @@ Content-Type: application/json
   "amount": 2000,
   "currency": "INR"
 }
-\`\`\`
+```
 
 Store a record scoped to the correct caller or merchant and operation. A useful uniqueness boundary is often (tenant_id, operation_type, idempotency_key). Also store a canonical request fingerprint so a key cannot accidentally be reused for a different amount or destination.
 
@@ -69,7 +97,7 @@ Store a record scoped to the correct caller or merchant and operation. A useful 
 
 A simplified table might contain:
 
-\`\`\`sql
+```sql
 CREATE TABLE idempotency_record (
     tenant_id       text        NOT NULL,
     operation_type  text        NOT NULL,
@@ -83,7 +111,7 @@ CREATE TABLE idempotency_record (
     expires_at      timestamptz,
     PRIMARY KEY (tenant_id, operation_type, idempotency_key)
 );
-\`\`\`
+```
 
 The database unique constraint is essential. An application-level “check then insert” is unsafe under concurrency: two requests can both observe no record and both proceed. Let the database arbitrate the race with a unique constraint or an atomic insert/upsert pattern.
 
@@ -96,7 +124,7 @@ Typical request flow:
 5. If completed, return the stored result. If in progress, return a defined in-progress response or safely wait/poll.
 6. Perform the business operation and persist its outcome.
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     A["Receive request"] --> B["Authenticate + validate"]
     B --> C["Atomic insert with unique key"]
@@ -109,7 +137,7 @@ flowchart TD
     H -->|In progress| J["Return status / poll"]
     E --> K["Persist intent + outbox event"]
     K --> L["Return accepted response"]
-\`\`\`
+```
 
 The idempotency record protects the API boundary; the outbox and downstream deduplication protect the asynchronous boundary.
 
@@ -123,7 +151,7 @@ Your database transaction cannot atomically commit with an external provider's s
 - Use provider status lookup and signed webhooks to resolve uncertain outcomes.
 - Reconcile unresolved records against provider reports; do not infer failure merely from a timeout.
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     A["Provider call sent"] --> B{"Did we receive a definitive result?"}
     B -->|Yes| C["Persist provider result"]
@@ -133,13 +161,13 @@ flowchart LR
     E --> G["Reconcile state"]
     F --> G
     G --> C
-\`\`\`
+```
 
 > **Important distinction:** Idempotency prevents duplicate execution for a known operation key. It does not by itself guarantee exactly-once delivery across services. Durable messaging, deduplication, state transitions and reconciliation are still needed.
 
 ## 6. Spring Boot implementation sketch
 
-\`\`\`java
+```java
 @Transactional
 public PaymentResult startPayment(
         String tenantId, String key, CreatePayment request) {
@@ -162,7 +190,7 @@ public PaymentResult startPayment(
 
     return PaymentResult.accepted(payment.getId());
 }
-\`\`\`
+```
 
 This is an architectural sketch, not a complete safe implementation. The insert-if-absent operation must be backed by a database uniqueness constraint, and provider I/O should not be hidden inside a long-running database transaction. A transactional outbox can atomically persist the payment intent and a dispatch event; a worker then calls the provider with the stable provider key.
 
