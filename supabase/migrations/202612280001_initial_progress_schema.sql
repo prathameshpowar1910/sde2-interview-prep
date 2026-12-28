@@ -44,6 +44,20 @@ create table if not exists public.user_bookmarks (
 create index if not exists idx_user_bookmarks_user_created
   on public.user_bookmarks (user_id, created_at desc);
 
+create table if not exists public.user_exercise_progress (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  lesson_slug text not null
+    check (char_length(lesson_slug) between 1 and 160),
+  exercise_key text not null
+    check (char_length(exercise_key) between 1 and 100),
+  is_completed boolean not null default false,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, lesson_slug, exercise_key)
+);
+
+create index if not exists idx_user_exercise_progress_user_lesson
+  on public.user_exercise_progress (user_id, lesson_slug);
+
 -- Create a private profile automatically when Supabase Auth creates a user.
 create or replace function public.handle_new_forge_user()
 returns trigger
@@ -110,6 +124,11 @@ begin
 end;
 $$;
 
+drop trigger if exists set_exercise_updated_at on public.user_exercise_progress;
+create trigger set_exercise_updated_at
+  before update on public.user_exercise_progress
+  for each row execute procedure public.set_forge_updated_at();
+
 drop trigger if exists set_progress_timestamps on public.user_lesson_progress;
 create trigger set_progress_timestamps
   before insert or update on public.user_lesson_progress
@@ -119,6 +138,7 @@ create trigger set_progress_timestamps
 alter table public.profiles enable row level security;
 alter table public.user_lesson_progress enable row level security;
 alter table public.user_bookmarks enable row level security;
+alter table public.user_exercise_progress enable row level security;
 
 drop policy if exists "Users read own profile" on public.profiles;
 create policy "Users read own profile"
@@ -167,10 +187,33 @@ create policy "Users remove own bookmarks"
   on public.user_bookmarks for delete to authenticated
   using ((select auth.uid()) = user_id);
 
+
+drop policy if exists "Users read own exercise progress" on public.user_exercise_progress;
+create policy "Users read own exercise progress"
+  on public.user_exercise_progress for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+drop policy if exists "Users insert own exercise progress" on public.user_exercise_progress;
+create policy "Users insert own exercise progress"
+  on public.user_exercise_progress for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users update own exercise progress" on public.user_exercise_progress;
+create policy "Users update own exercise progress"
+  on public.user_exercise_progress for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users delete own exercise progress" on public.user_exercise_progress;
+create policy "Users delete own exercise progress"
+  on public.user_exercise_progress for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
 -- Do not expose these tables to anonymous visitors.
 revoke all on public.profiles from anon, authenticated;
 revoke all on public.user_lesson_progress from anon, authenticated;
 revoke all on public.user_bookmarks from anon, authenticated;
+revoke all on public.user_exercise_progress from anon, authenticated;
 
 grant select on public.profiles to authenticated;
 grant update (display_name) on public.profiles to authenticated;
@@ -179,3 +222,5 @@ grant select, insert, update, delete
   on public.user_lesson_progress to authenticated;
 grant select, insert, delete
   on public.user_bookmarks to authenticated;
+grant select, insert, update, delete
+  on public.user_exercise_progress to authenticated;
