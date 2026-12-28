@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e18"><title>Java Workspace · FORGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090e18;--panel:#111a29;--panel2:#0d1726;--line:#2a3b55;--text:#e8effb;--muted:#9aa9bf;--blue:#8baaff;--green:#8de1bd;--amber:#f2c77f;--red:#f0a4b4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b2b48 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.6 Inter,sans-serif}
+a{color:inherit;text-decoration:none}.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1220ed;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:1px}.brand span{color:var(--blue);margin-right:8px}.top-actions{display:flex;gap:14px;align-items:center}.muted{color:var(--muted);font-size:11px}
+main{max-width:1500px;margin:auto;padding:25px 22px 60px}.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--blue);font-weight:850}.head h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:5px 0}.head p{margin:0;color:var(--muted);font-size:12px}.pill{padding:7px 10px;border:1px solid #344966;border-radius:99px;color:#bfd0ef;font-size:10px;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:14px;align-items:start}.panel{background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head strong{font-size:12px}.toolbar{display:flex;gap:7px;align-items:center}.btn,select{border:1px solid #435979;background:#17263b;color:#e5edfa;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:750}.btn.primary{background:#7899ed;color:#07101e;border-color:#7899ed}.btn:disabled{opacity:.45;cursor:wait}
+#editor{height:490px;width:100%}.editor-fallback{width:100%;height:490px;resize:vertical;background:#080f1b;color:#dce7fa;border:0;padding:15px;font:12px/1.6 "JetBrains Mono",monospace;outline:none}
+.side{display:grid;gap:12px}.content{padding:14px 15px}.content h2{font-size:14px;margin:0 0 8px}.content p,.content li{font-size:11px;color:#aab9ce}.tests{display:grid;gap:8px}.test{padding:10px;border:1px solid #34445e;border-radius:9px;background:#101c2d}.test b{font-size:11px}.test pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:#b8c9e3;font:10px/1.5 "JetBrains Mono",monospace}
+.results{display:grid;gap:8px}.result{padding:10px;border:1px solid #34445e;border-radius:9px;background:#101c2d}.result-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800}.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}.result pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:#b8c9e3;font:10px/1.5 "JetBrains Mono",monospace}
+.notice{min-height:20px;color:var(--amber);font-size:11px;padding:0 2px}.history{display:grid;gap:7px}.history-row{display:flex;justify-content:space-between;gap:8px;padding:8px 9px;background:#101c2d;border:1px solid #2a3b55;border-radius:8px;font-size:10px}.history-row span:last-child{color:var(--muted)}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .history-panel{grid-column:1/-1}}
+@media(max-width:600px){.top{padding:0 13px;height:56px}.top-actions{gap:8px}.top-actions .muted{display:none}main{padding:20px 12px 45px}.head{flex-direction:column}.side{grid-template-columns:1fr}#editor,.editor-fallback{height:430px}.panel-head{padding:10px}.btn,select{padding:7px 8px}.workspace{gap:10px}}
+</style></head><body>
+<header class="top"><a class="brand" href="practice.html"><span>F.</span>FORGE / JAVA WORKSPACE</a><div class="top-actions"><span id="identity" class="muted">Guest · sign in to execute</span><a href="practice.html" class="muted">← Practice</a><button id="auth" class="btn">Continue with Google</button></div></header>
+<main>
+<section class="head"><div><div class="eyebrow">HANDS-ON CODING</div><h1 id="title">Java Coding Workspace</h1><p id="subtitle">Write Java, run isolated tests, inspect output and keep your submission history.</p></div><span class="pill">Java 17 · stdin/stdout</span></section>
+<div class="workspace">
+<section class="panel"><div class="panel-head"><strong>Solution.java</strong><div class="toolbar"><button id="reset" class="btn">Reset starter</button><button id="run" class="btn primary">▶ Run tests</button></div></div><div id="editor"></div></section>
+<aside class="side">
+<section class="panel"><div class="panel-head"><strong>Problem & test cases</strong><span class="muted" id="difficulty">—</span></div><div class="content"><h2 id="problem-title">Loading exercise…</h2><p id="prompt"></p><div id="tests" class="tests"></div></div></section>
+<section class="panel"><div class="panel-head"><strong>Execution results</strong><span id="run-state" class="muted">Not run yet</span></div><div class="content"><div id="results" class="results"><p class="muted">Run the test suite to see results here.</p></div></div></section>
+<section class="panel history-panel"><div class="panel-head"><strong>Your recent submissions</strong><span class="muted">Private to your account</span></div><div class="content"><div id="history" class="history"><p class="muted">Sign in to view saved submissions.</p></div></div></section>
+</aside></div><p id="notice" class="notice" role="status" aria-live="polite"></p>
+<p class="muted">Safety: submitted code runs on a separate sandbox service with CPU and memory limits. Never put passwords, API keys or personal information in source code or input.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+<script>
+const SUPABASE_URL='https://mvqhlujifglpaazzlokw.supabase.co',SUPABASE_KEY='sb_publishable_9Kaf7cxRXuT3UtO7LvA7Og_WWbTcDtD';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let user=null,editor=null,exercise=null,starter='',tests=[],running=false;
+const id=new URLSearchParams(location.search).get('id')||'dsa-two-sum-unique-pairs';
+const specs={
+'dsa-two-sum-unique-pairs':{
+starter:`import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] nums = new int[n];
+        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
+        int target = sc.nextInt();
+
+        // TODO: Find two distinct indices whose values add to target.
+        // Print the two indices separated by a space.
+    }
+}`,
+tests:[
+{label:'Duplicate values use different indices',stdin:'2\n3 3\n6\n',expected:'0 1'},
+{label:'Negative values',stdin:'4\n-2 7 4 1\n5\n',expected:'0 2'},
+{label:'Pair near the end',stdin:'5\n8 1 6 4 3\n7\n',expected:'1 2'}
+]},
+'java-safe-counter-concurrency':{
+starter:`import java.util.concurrent.atomic.AtomicLong;
+public class Main {
+    public static void main(String[] args) throws Exception {
+        int workers = 8;
+        int incrementsPerWorker = 10000;
+        // TODO: Implement a thread-safe shared counter.
+        // Start workers, wait for all of them, then print the final count.
+    }
+}`,
+tests:[{label:'Concurrent increments',stdin:'',expected:'80000'}]
+}};
+function notice(s){$('notice').textContent=s;}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function currentCode(){return editor?editor.getValue():$('editor').value;}
+function setCode(v){if(editor)editor.setValue(v);else $('editor').value=v;}
+function initEditor(){
+ const host=$('editor');
+ if(window.require){require.config({paths:{vs:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs'}});require(['vs/editor/editor.main'],()=>{editor=monaco.editor.create(host,{value:starter,language:'java',theme:'vs-dark',automaticLayout:true,minimap:{enabled:false},fontFamily:'JetBrains Mono',fontSize:13,scrollBeyondLastLine:false,wordWrap:'on',tabSize:4});});}
+ else {host.innerHTML='<textarea class="editor-fallback" spellcheck="false" aria-label="Java source code"></textarea>';$('editor').value=starter;host.querySelector('textarea').value=starter;}
+}
+async function loadExercise(){
+ const response=await fetch('practice/index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Could not load exercise catalogue.');
+ const data=await response.json();exercise=data.exercises.find(x=>x.id===id);if(!exercise)throw new Error('Exercise not found.');
+ const spec=specs[id];if(!spec)throw new Error('This exercise is not enabled for executable Java tests yet.');
+ starter=spec.starter;tests=spec.tests;
+ $('title').textContent=exercise.title;$('problem-title').textContent=exercise.title;$('prompt').textContent=exercise.prompt;$('difficulty').textContent=exercise.difficulty+' · '+exercise.topic;
+ $('tests').innerHTML=tests.map((t,i)=>'<div class="test"><b>Test '+(i+1)+': '+escapeHtml(t.label)+'</b><pre>Input\n'+escapeHtml(t.stdin)+'\nExpected output\n'+escapeHtml(t.expected)+'</pre></div>').join('');
+ initEditor();
+}
+async function runOne(source,test){
+ const {data,error}=await db.functions.invoke('run-java',{body:{source_code:source,stdin:test.stdin,expected_output:test.expected}});
+ if(error)throw new Error(error.message||'Execution request failed.');
+ if(data?.error)throw new Error(data.error+(data.detail?' · '+data.detail:''));
+ return data;
+}
+function normalize(s){return String(s??'').replace(/\r/g,'').trim().split(/\s+/).join(' ');}
+async function runTests(){
+ if(running)return;if(!user){notice('Sign in with Google before running code. Your editor remains available in guest mode.');return;}
+ const source=currentCode();if(!source.trim()){notice('Write a Java solution first.');return;}
+ running=true;$('run').disabled=true;$('run-state').textContent='Running…';$('results').innerHTML='';notice('Submitting test cases to the isolated Java runner…');
+ const rows=[];let allPassed=true;
+ try{
+  for(let i=0;i<tests.length;i++){
+   const test=tests[i];let result;
+   try{result=await runOne(source,test);}catch(e){allPassed=false;rows.push({label:test.label,verdict:'Runner error',detail:e.message,ok:false});break;}
+   const status=result.status?.description||result.status?.id||'Unknown';
+   const compile=result.compile_output||'',stderr=result.stderr||'',stdout=result.stdout||'';
+   const compileError=/compile/i.test(status)||!!compile;
+   const runtimeError=/runtime|time limit|memory limit/i.test(status);
+   const ok=!compileError&&!runtimeError&&normalize(stdout)===normalize(test.expected);
+   if(!ok)allPassed=false;
+   rows.push({label:test.label,verdict:compileError?'Compile error':runtimeError?status:(ok?'Passed':'Wrong answer'),detail:compile||stderr||('Output: '+(stdout||'(empty)')+' · Expected: '+test.expected),ok,time:result.time,memory:result.memory,stdout,stderr,compile});
+   if(compileError||runtimeError)break;
+  }
+  $('results').innerHTML=rows.map(r=>'<div class="result"><div class="result-top"><span>'+escapeHtml(r.label)+'</span><span class="'+(r.ok?'ok':'bad')+'">'+escapeHtml(r.verdict)+'</span></div><pre>'+escapeHtml(r.detail||'')+(r.time?'\nTime: '+r.time+' s':'')+(r.memory?'\nMemory: '+r.memory+' KB':'')+'</pre></div>').join('');
+  $('run-state').textContent=allPassed?'All tests passed':'Needs attention';
+  const last=rows[rows.length-1]||{};
+  const verdict=allPassed?'accepted':rows.some(r=>r.verdict==='Compile error')?'compile_error':rows.some(r=>/time limit/i.test(r.verdict))?'time_limit':rows.some(r=>r.verdict==='Runner error')?'runner_error':rows.some(r=>r.verdict==='Wrong answer')?'wrong_answer':'runtime_error';
+  const {error:saveError}=await db.from('user_code_submissions').insert({user_id:user.id,exercise_id:id,language:'java',source_code:source,stdin:tests.map(t=>t.stdin).join('\n---\n'),expected_output:tests.map(t=>t.expected).join('\n---\n'),stdout:rows.map(r=>r.stdout||'').join('\n---\n'),stderr:rows.map(r=>r.stderr||'').join('\n---\n'),compile_output:rows.map(r=>r.compile||'').join('\n---\n'),verdict,execution_time_ms:last.time?Number(last.time)*1000:null,memory_kb:last.memory?Number(last.memory):null,passed:allPassed});
+  if(saveError)notice('Run finished, but submission history could not be saved: '+saveError.message);
+  else notice(allPassed?'Great work — all visible tests passed and the submission was saved.':'Submission saved. Review the failing test and try again.');
+  if(allPassed){await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:'solved',solved_at:new Date().toISOString(),last_attempt_at:new Date().toISOString(),attempts_count:1},{onConflict:'user_id,exercise_id'});}
+  await loadHistory();
+ }catch(e){$('run-state').textContent='Execution failed';notice(e.message||'Could not run the tests.');}
+ finally{running=false;$('run').disabled=false;}
+}
+async function loadHistory(){
+ if(!user)return;
+ const {data,error}=await db.from('user_code_submissions').select('id,verdict,passed,created_at,execution_time_ms').eq('user_id',user.id).eq('exercise_id',id).order('created_at',{ascending:false}).limit(8);
+ if(error){$('history').innerHTML='<p class="muted">History unavailable: '+escapeHtml(error.message)+'</p>';return;}
+ $('history').innerHTML=data?.length?data.map(x=>'<div class="history-row"><span class="'+(x.passed?'ok':'bad')+'">'+escapeHtml(x.verdict.replace('_',' '))+'</span><span>'+new Date(x.created_at).toLocaleString()+'</span></div>').join(''):'<p class="muted">No saved submissions yet.</p>';
+}
+$('run').addEventListener('click',runTests);$('reset').addEventListener('click',()=>{if(confirm('Reset your editor to the starter template?'))setCode(starter);});
+$('auth').addEventListener('click',async()=>{if(user){await db.auth.signOut();return;}const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)notice(error.message);});
+db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{user=session?.user||null;$('identity').textContent=user?.email||'Guest · sign in to execute';$('auth').textContent=user?'Sign out':'Continue with Google';if(user)loadHistory();else $('history').innerHTML='<p class="muted">Sign in to view saved submissions.</p>';},0);});
+(async()=>{try{await loadExercise();const {data:{session}}=await db.auth.getSession();if(session?.user){user=session.user;$('identity').textContent=user.email||'Signed in';$('auth').textContent='Sign out';await loadHistory();}}catch(e){notice(e.message);}})();
+</script></body></html>
