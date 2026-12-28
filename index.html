@@ -45,7 +45,24 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
 @media(max-width:600px){.visual-panel{padding:13px}.flowline{grid-template-columns:1fr;gap:8px}.flow-node{min-height:56px}.flow-node:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-15px;transform:translate(50%,50%)}.state-grid{grid-template-columns:1fr}}
 @media(prefers-color-scheme:light){html,body{color-scheme:dark}}
 
-\n.auth-identity{font-size:11px;color:#9aa9bf;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auth-button{border:1px solid #526789;background:#17253a;color:#e8eff7;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}.auth-button:hover{border-color:#8baaff}.auth-button:disabled{opacity:.6;cursor:wait}.auth-notice{font-size:11px;color:#e6bd78;margin-left:8px}@media(max-width:760px){.top-actions{gap:7px}.auth-identity{display:none}.auth-button{padding:7px 9px;font-size:10px}}\n</style>
+\n.auth-identity{font-size:11px;color:#9aa9bf;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auth-button{border:1px solid #526789;background:#17253a;color:#e8eff7;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}.auth-button:hover{border-color:#8baaff}.auth-button:disabled{opacity:.6;cursor:wait}.auth-notice{font-size:11px;color:#e6bd78;margin-left:8px}@media(max-width:760px){.top-actions{gap:7px}.auth-identity{display:none}.auth-button{padding:7px 9px;font-size:10px}}\n
+/* Content-driven lesson renderer */
+.lesson-detail h1{font-size:clamp(24px,2.8vw,32px);line-height:1.18;letter-spacing:-.8px;margin:8px 0 18px;color:#edf2fc}
+.lesson-detail h2{font-size:19px;margin:28px 0 9px;color:#e9effb}
+.lesson-detail blockquote{margin:16px 0;padding:13px 16px;border-left:3px solid #6f96e8;background:#142238;border-radius:0 10px 10px 0;color:#c8d6ec;font-size:13px}
+.lesson-detail .markdown-body pre{white-space:pre;overflow:auto}
+.lesson-detail .markdown-body pre code{background:transparent;padding:0;color:inherit}
+.lesson-detail .mermaid{margin:18px 0 24px;padding:14px;border:1px solid #2a3a54;border-radius:13px;background:#0b1422;overflow-x:auto;text-align:center}
+.lesson-detail .mermaid svg{max-width:100%;height:auto}
+.lesson-detail .exercise-panel{border-top:1px solid #2a384d;margin-top:28px;padding-top:14px}
+.lesson-detail .exercise-panel h3{margin-top:10px}
+.lesson-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.lesson-detail .checkline{display:flex;gap:9px;align-items:flex-start;margin:11px 0;color:#aab8cb;font-size:13px}
+.lesson-detail .checkline input{margin-top:5px;accent-color:#8baaff}
+.lesson-list .lesson-row{cursor:pointer}
+.lesson-list .lesson-row:hover{border-color:#526d9e;background:#142238}
+@media(max-width:600px){.lesson-detail .mermaid{padding:8px}.lesson-detail .markdown-body h2{font-size:16px}}
+</style>
 </head>
 <body><div class="app">
 <aside class="sidebar">
@@ -61,11 +78,11 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
  <div class="content">
   <section class="welcome"><div><div class="overline">YOUR ENGINEERING GROWTH PLAN</div><h1>Make every day count.</h1><p>Build the depth, judgement and confidence expected of an SDE-2 engineer.</p></div><div class="date-pill" id="datePill">YOUR DAILY STUDY SPACE</div></section>
   <section class="hero">
-   <div class="hero-card"><div class="overline">TODAY'S LEARNING SESSION · DAY 01</div><h2>Think beyond the happy path. Design for what can go wrong.</h2><p>Start with payment idempotency—a real distributed-systems problem that connects API design, databases, retries and financial correctness.</p><a class="btn" href="#latest">Continue Day 01 <span>→</span></a><div class="hero-orbit">LEVEL UP</div></div>
-   <div class="focus-card"><div><div class="card-kicker">UP NEXT IN YOUR JOURNEY</div><h3>Transactional outbox & reliable event delivery</h3><p>Connect database commits to message publishing without unsafe dual writes.</p></div><div><div class="focus-row"><span class="focus-time">◷ &nbsp; 20–25 min read</span><span class="text-link">DAY 02</span></div><div class="mini-progress"><span></span></div></div></div>
+   <div class="hero-card"><div class="overline" id="heroKicker">YOUR LEARNING SESSION</div><h2>Think beyond the happy path. Design for what can go wrong.</h2><p>Start with payment idempotency—a real distributed-systems problem that connects API design, databases, retries and financial correctness.</p><a class="btn" id="heroContinue" href="#latest">Continue lesson <span>→</span></a><div class="hero-orbit">LEVEL UP</div></div>
+   <div class="focus-card"><div><div class="card-kicker">CONTENT-DRIVEN LEARNING</div><h3>One frontend. A growing lesson library.</h3><p>New lessons are added as Markdown files and appear here automatically through the lesson catalogue.</p></div><div><div class="focus-row"><span class="focus-time">◷ &nbsp; Learn at your pace</span><span class="text-link">LIBRARY</span></div><div class="mini-progress"><span></span></div></div></div>
   </section>
   <section class="metrics" aria-label="Learning statistics">
-   <div class="metric"><div class="metric-top"><span>Lessons completed</span><span class="metric-icon">✓</span></div><strong id="completedCount">0</strong><small>Track your progress locally</small></div>
+   <div class="metric"><div class="metric-top"><span>Lessons completed</span><span class="metric-icon">✓</span></div><strong id="completedCount">0</strong><small>Cloud progress when signed in · browser progress as guest</small></div>
    <div class="metric"><div class="metric-top"><span>Core learning tracks</span><span class="metric-icon">▦</span></div><strong>07</strong><small>Full-stack interview coverage</small></div>
    <div class="metric"><div class="metric-top"><span>Daily study target</span><span class="metric-icon">◷</span></div><strong>20<span style="font-size:13px"> min</span></strong><small>Focused learning, every day</small></div>
    <div class="metric"><div class="metric-top"><span>Current milestone</span><span class="metric-icon">⚑</span></div><strong>01<span style="font-size:13px"> / 07</span></strong><small>Building strong foundations</small></div>
@@ -83,9 +100,7 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
   </section>
   <div class="lower-grid">
    <section class="library section-anchor" id="library"><div class="section-head"><div><h2>Lesson library</h2><p>Your daily concepts, organised and searchable.</p></div><input class="search" id="lessonSearch" type="search" placeholder="Search lessons…" aria-label="Search lessons"></div>
-    <div class="lesson-list" id="lessonList">
-     <a class="lesson-row" href="#latest" data-search="payment idempotency retries duplicate fintech distributed systems"><span class="lesson-day">D01</span><span class="lesson-info"><strong>Payment idempotency: prevent duplicate operations under retries</strong><span>Fintech · Distributed systems · 20 min</span></span><span class="lesson-state">AVAILABLE</span></a>
-     <div class="lesson-row" data-search="transactional outbox reliable event delivery dual writes messaging"><span class="lesson-day">D02</span><span class="lesson-info"><strong>Transactional outbox: reliable events without dual writes</strong><span>Distributed systems · Messaging · 20 min</span></span><span class="lesson-state soon">UP NEXT</span></div>
+    <div class="lesson-list" id="lessonList"><p class="muted">Loading published lessons…</p></div>
      <div class="lesson-row" data-search="jvm java memory garbage collection runtime"><span class="lesson-day">D03</span><span class="lesson-info"><strong>JVM memory, garbage collection and runtime behaviour</strong><span>Java · Core CS · 20 min</span></span><span class="lesson-state soon">PLANNED</span></div>
      <div class="lesson-row" data-search="dsa arrays hashing sliding window two pointers"><span class="lesson-day">D04</span><span class="lesson-info"><strong>DSA patterns: hashing, two pointers and sliding windows</strong><span>DSA · Coding · 20 min</span></span><span class="lesson-state soon">PLANNED</span></div>
      <div class="lesson-row" data-search="system design requirements api estimation database hld"><span class="lesson-day">D05</span><span class="lesson-info"><strong>System design: requirements, APIs and capacity estimation</strong><span>HLD · Architecture · 25 min</span></span><span class="lesson-state soon">PLANNED</span></div>
@@ -93,123 +108,23 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
    </section>
    <aside class="roadmap-card section-anchor" id="roadmap"><div class="section-head"><div><h2>The path ahead</h2><p>Progressively build interview depth.</p></div></div><ol><li><b>Foundations</b><br>Java, OOP, complexity, networking, SQL and core DSA.</li><li><b>Engineering fluency</b><br>Concurrency, Spring internals, testing and API design.</li><li><b>Distributed systems</b><br>Messaging, idempotency, consistency and resilience.</li><li><b>Design interviews</b><br>LLD, HLD, capacity planning and trade-offs.</li><li><b>Fintech depth</b><br>Payments, ledgers, settlement and reconciliation.</li><li><b>Modern systems</b><br>Cloud operations, observability and AI engineering.</li><li><b>Interview readiness</b><br>Timed coding, mock designs and revision loops.</li></ol></aside>
   </div>
-  <section class="lesson-detail section-anchor" id="latest" data-lesson-slug="day-01-payment-idempotency">
-   <div class="eyebrow">DAY 01 · FINTECH + DISTRIBUTED SYSTEMS · 20 MIN</div>
-   
-<div class="eyebrow">Day 01 · 20 minute lesson</div><h2>Payment idempotency: preventing duplicate operations under retries</h2>
-<p class="muted">A client submits a payment, the server processes it, but the response gets lost. The client cannot tell whether the payment happened. Why can a retry create a duplicate—and how should a production system prevent it?</p>
-<div class="callout"><strong>Core idea:</strong> A timeout is an unknown outcome, not proof that the operation failed. The system needs a stable operation identity and durable state so retries return the original outcome rather than performing the business action again.</div>
-<h3>1. The failure scenario</h3><p>Imagine a mobile app sends a request to transfer ₹2,000. The payment service validates it and sends the request to a payment provider. The provider accepts it, but the response is lost before the app receives confirmation. The app retries.</p>
-<p>Without duplicate protection, the second request can create a second transfer. This is not necessarily a double-click bug: it is a normal distributed-systems failure caused by uncertain delivery and response loss.</p>
-<pre>Client             Payment API          Provider
-  | POST payment       |                    |
-  |------------------>|                    |
-  |                   | create payment     |
-  |                   |------------------->|
-  |                   |     accepted       |
-  |                   |< - - - - - - - - -|
-  |     response lost |                    |
-  X                   |                    |
-  | retry same intent |                    |
-  |------------------>|                    |
-  |                   |  must not charge   |
-  |<------------------|  a second time     |</pre>
-<div class="visual-panel" role="img" aria-label="Payment retry sequence showing request, provider acceptance, lost response and safe retry">
-<div class="visual-label">Visual 01 · The uncertain-outcome timeline</div>
-<div class="flowline">
-<div class="flow-node"><b>1 · Client request</b><span>POST payment<br>Key: K-123</span></div>
-<div class="flow-node accent"><b>2 · Provider accepts</b><span>Payment is created<br>Provider knows it succeeded</span></div>
-<div class="flow-node"><b>3 · Response lost</b><span>Client sees timeout<br>Outcome is unknown</span></div>
-<div class="flow-node good"><b>4 · Safe retry</b><span>Same key K-123<br>Return existing result</span></div>
-</div><p class="visual-caption">The key insight: retry the same intent with the same identity; do not create a fresh operation just because the response disappeared.</p></div>
-<h3>2. Idempotency in plain language</h3><p>An operation is idempotent when repeating the same logical request has the same effect as performing it once. HTTP method semantics are not enough for payment creation; the application must explicitly identify the logical operation.</p>
-<p>The client generates a high-entropy idempotency key for one user intent, for example <code>pay_01J...X9</code>. Every retry of that same intent reuses the key. A genuinely new payment gets a new key.</p>
-<h3>3. A practical request contract</h3><pre>POST /v1/payments
-Idempotency-Key: 7f2a...d91c
-Content-Type: application/json
-
-{
-  "sourceAccountId": "acct_123",
-  "destinationAccountId": "acct_789",
-  "amount": 2000,
-  "currency": "INR"
-}</pre>
-<p>Store a record scoped to the correct caller or merchant and operation. A useful uniqueness boundary is often <code>(tenant_id, operation_type, idempotency_key)</code>. Also store a canonical request fingerprint so a key cannot accidentally be reused for a different amount or destination.</p>
-<h3>4. Persistence and concurrency</h3><p>A simplified table might contain:</p><pre>idempotency_record
-------------------
-tenant_id
-operation_type
-idempotency_key
-request_hash
-status              -- IN_PROGRESS / SUCCEEDED / FAILED
-resource_id         -- payment ID
-response_code
-response_body
-created_at
-expires_at
-
-UNIQUE (tenant_id, operation_type, idempotency_key)</pre>
-<p>The database unique constraint is essential. An application-level “check then insert” is unsafe under concurrency: two requests can both observe no record and both proceed. Let the database arbitrate the race with a unique constraint or an atomic insert/upsert pattern.</p>
-<p>Typical request flow:</p>
-<ol><li>Authenticate and validate the request.</li><li>Calculate a stable hash of the relevant business fields.</li><li>Atomically claim the idempotency key by inserting an <code>IN_PROGRESS</code> record.</li><li>If the key already exists, compare the request hash. Reject mismatched payloads.</li><li>If completed, return the stored result. If in progress, return a defined in-progress response or safely wait/poll.</li><li>Perform the business operation and persist its outcome.</li></ol>
-<div class="visual-panel" role="img" aria-label="Idempotency request handling architecture">
-<div class="visual-label">Visual 02 · A safe request path</div>
-<div class="flowline">
-<div class="flow-node"><b>API request</b><span>Authenticate<br>Validate payload</span></div>
-<div class="flow-node accent"><b>Idempotency store</b><span>Unique key +<br>request fingerprint</span></div>
-<div class="flow-node"><b>Payment intent</b><span>Durable state<br>One logical operation</span></div>
-<div class="flow-node good"><b>Outbox worker</b><span>Dispatch with stable<br>provider key</span></div>
-</div>
-<div class="state-grid" style="margin-top:10px"><div class="state"><b>SUCCEEDED</b><span>Return the stored result for a matching retry.</span></div><div class="state"><b>IN_PROGRESS</b><span>Report status or let the client safely poll.</span></div><div class="state"><b>UNKNOWN</b><span>Resolve with provider lookup, webhooks and reconciliation.</span></div></div>
-<p class="visual-caption">The idempotency record protects the API boundary; the outbox and downstream deduplication protect the asynchronous boundary.</p></div>
-<h3>5. The hard part: external providers and crash windows</h3><p>Your database transaction cannot atomically commit with an external provider's system. Consider the provider accepting a payment and your service crashing before recording success. A retry must not blindly submit a new provider operation.</p>
-<ul><li>Persist a payment intent and stable provider idempotency key before dispatch.</li><li>Reuse that provider key on every retry of the same logical provider operation, if the provider supports it.</li><li>Track states such as <code>CREATED</code>, <code>SUBMITTED</code>, <code>UNKNOWN</code>, <code>SUCCEEDED</code> and <code>FAILED</code>.</li><li>Use provider status lookup and signed webhooks to resolve uncertain outcomes.</li><li>Reconcile unresolved records against provider reports; do not infer failure merely from a timeout.</li></ul>
-<div class="callout"><strong>Important distinction:</strong> Idempotency prevents duplicate execution for a known operation key. It does not by itself guarantee exactly-once delivery across services. Durable messaging, deduplication, state transitions and reconciliation are still needed.</div>
-<h3>6. Spring Boot implementation sketch</h3><pre>@Transactional
-public PaymentResult startPayment(
-        String tenantId, String key, CreatePayment request) {
-
-    String requestHash = fingerprint(request);
-
-    IdempotencyRecord record =
-        repository.insertIfAbsent(tenantId, key, requestHash);
-
-    if (!record.isNewRequest()) {
-        if (!record.getRequestHash().equals(requestHash)) {
-            throw new IdempotencyConflictException();
-        }
-        return resolveExisting(record);
-    }
-
-    Payment payment = paymentService.createIntent(request);
-    record.attachResource(payment.getId());
-    repository.save(record);
-
-    return PaymentResult.accepted(payment.getId());
-}</pre>
-<p>This is an architectural sketch, not a complete safe implementation. The insert-if-absent operation must be backed by a database uniqueness constraint, and provider I/O should not be hidden inside a long-running database transaction. A transactional outbox can atomically persist the payment intent and a dispatch event; a worker then calls the provider with the stable provider key.</p>
-<h3>7. Edge cases interviewers expect</h3><ul><li><strong>Same key, same payload:</strong> return the original result or current operation status.</li><li><strong>Same key, different payload:</strong> reject with a conflict; never reinterpret the key.</li><li><strong>Two concurrent first requests:</strong> only one wins the unique-key claim.</li><li><strong>Worker crashes after provider acceptance:</strong> retry with the same provider key or query provider status.</li><li><strong>Webhook arrives before synchronous response:</strong> state transitions must be safe and monotonic; duplicate webhook delivery must be deduplicated.</li><li><strong>Key expires:</strong> retention must exceed realistic client retry and reconciliation windows; financial records may require longer-lived business-level deduplication.</li></ul>
-<h3>8. Interview questions</h3>
-<div class="qa"><strong>Q1. Why isn't a client-side button disable enough?</strong><span class="muted">It reduces accidental duplicate clicks but cannot handle network retries, app restarts, multiple devices, load balancer retries or response loss. The server must enforce the invariant durably.</span></div>
-<div class="qa"><strong>Q2. Why use a unique constraint instead of checking first?</strong><span class="muted">A check-then-act sequence races under concurrency. The unique index makes the claim atomic at the database boundary.</span></div>
-<div class="qa"><strong>Q3. Can we promise exactly-once payment processing?</strong><span class="muted">Avoid claiming end-to-end exactly-once execution across independent systems. Design for at-least-once delivery with idempotent handlers, durable state, provider deduplication and reconciliation.</span></div>
-<div class="qa"><strong>Q4. What if the same key is sent with a different amount?</strong><span class="muted">Compare a canonical request fingerprint and reject the mismatch. A key represents one immutable intent.</span></div>
-<h3>9. Hands-on exercise</h3><p>Design an idempotent <code>POST /payments</code> endpoint for a Spring Boot service backed by PostgreSQL. Write down:</p>
-<label class="checkline"><input type="checkbox" class="task" data-task="a"> The unique key scope and the request fields included in the fingerprint.</label>
-<label class="checkline"><input type="checkbox" class="task" data-task="b"> The response for a completed duplicate, an in-progress duplicate and a mismatched payload.</label>
-<label class="checkline"><input type="checkbox" class="task" data-task="c"> How a worker recovers if the provider accepted the payment but the service crashed.</label>
-<label class="checkline"><input type="checkbox" class="task" data-task="d"> How webhooks and reconciliation resolve an UNKNOWN payment state.</label>
-<h3>10. Recap</h3><ul><li>A timeout means the outcome may be unknown.</li><li>One idempotency key identifies one immutable business intent.</li><li>Enforce uniqueness in durable storage; do not rely on in-memory checks.</li><li>Use stable downstream keys, outbox-driven dispatch, webhook deduplication and reconciliation.</li></ul>
-<p class="muted">Next connection: we will build on this by examining the transactional outbox pattern and reliable event delivery.</p>
-<button class="primary" id="markComplete" data-action="mark-complete">Mark Day 01 complete</button> <span id="completionMessage" class="muted" aria-live="polite"></span>
-
+  <section class="lesson-detail section-anchor" id="latest" data-lesson-slug="">
+   <div class="eyebrow" id="lessonMeta">LESSON LIBRARY · LOADING</div>
+   <div id="lessonBody" class="markdown-body" aria-live="polite"><p class="muted">Loading lesson content…</p></div>
+   <section id="exercisePanel" class="exercise-panel hidden" aria-label="Hands-on exercise progress">
+    <h3>Hands-on exercise checklist</h3><p class="muted">Your checklist is saved with this lesson.</p><div id="exerciseChecklist"></div>
+   </section>
+   <div class="lesson-actions"><button class="primary" type="button" data-action="mark-complete">Mark lesson complete</button> <span id="completionMessage" class="muted" aria-live="polite"></span></div>
   </section>
-  <footer class="footer"><span>FORGE · A personal SDE-2 learning workspace. Progress is saved in this browser only.</span><span><a href="https://github.com/prathameshpowar1910/sde2-interview-prep" target="_blank" rel="noreferrer">Open repository ↗</a> &nbsp;·&nbsp; Keep proprietary employer information out of this public site.</span></footer>
+  <footer class="footer"><span>FORGE · A personal SDE-2 learning workspace. Progress syncs to your account when signed in, or stays in this browser as a guest.</span><span><a href="https://github.com/prathameshpowar1910/sde2-interview-prep" target="_blank" rel="noreferrer">Open repository ↗</a> &nbsp;·&nbsp; Keep proprietary employer information out of this public site.</span></footer>
  </div>
 </main>
 <nav class="mobile-nav" aria-label="Mobile navigation"><a class="active" href="#home"><span>⌂</span><span>Home</span></a><a href="#curriculum"><span>▦</span><span>Tracks</span></a><a href="#library"><span>▤</span><span>Lessons</span></a><a href="#latest"><span>◷</span><span>Study</span></a></nav>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 <script>
 const KEY='forge-progress-v2';
 const LEGACY_KEY='sde2-prep-progress-v1';
@@ -218,49 +133,43 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_9Kaf7cxRXuT3UtO7LvA7Og_WWbTcDtD';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null;
 let cloudReady=false;
-let progressSource='guest';
-
+let lessonCatalog=[];
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',flowchart:{htmlLabels:true,curve:'basis'}});
+marked.setOptions({gfm:true,breaks:false});
 function emptyProgress(){return {lessons:{},exercises:{}}}
 function readProgress(){
   try{
     const saved=JSON.parse(localStorage.getItem(KEY)||'null');
     if(saved&&saved.lessons&&saved.exercises)return saved;
     const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'{}');
-    const migrated=emptyProgress();
-    const slug='day-01-payment-idempotency';
+    const migrated=emptyProgress(),slug='day-01-payment-idempotency';
     if(legacy.day01)migrated.lessons[slug]={completed:true};
-    for(const key of ['a','b','c','d']){
-      if(typeof legacy['task_'+key]==='boolean')migrated.exercises[slug]??={};
-      if(typeof legacy['task_'+key]==='boolean')migrated.exercises[slug][key]=legacy['task_'+key];
-    }
-    saveProgress(migrated);
-    localStorage.removeItem(LEGACY_KEY);
-    return migrated;
-  }catch{return emptyProgress()}
+    ['a','b','c','d'].forEach(key=>{if(typeof legacy['task_'+key]==='boolean'){migrated.exercises[slug]??={};migrated.exercises[slug][key]=legacy['task_'+key];}});
+    saveProgress(migrated);localStorage.removeItem(LEGACY_KEY);return migrated;
+  }catch(error){return emptyProgress()}
 }
 function saveProgress(progress){localStorage.setItem(KEY,JSON.stringify(progress))}
-function lessonSections(){return [...document.querySelectorAll('[data-lesson-slug]')]}
 function lessonIsComplete(slug){return readProgress().lessons[slug]?.completed===true}
+function lessonSections(){return [...document.querySelectorAll('[data-lesson-slug]')].filter(x=>x.dataset.lessonSlug)}
 function renderProgress(){
-  const p=readProgress();
-  const completed=Object.values(p.lessons).filter(x=>x?.completed===true).length;
-  const count=document.getElementById('completedCount');
-  if(count)count.textContent=completed;
+  const p=readProgress(),count=document.getElementById('completedCount');
+  if(count)count.textContent=Object.values(p.lessons).filter(x=>x?.completed===true).length;
   lessonSections().forEach(section=>{
-    const slug=section.dataset.lessonSlug;
-    const button=section.querySelector('[data-action="mark-complete"]');
+    const slug=section.dataset.lessonSlug,button=section.querySelector('[data-action="mark-complete"]');
     if(button)button.textContent=lessonIsComplete(slug)?'Completed ✓':'Mark lesson complete';
-    section.querySelectorAll('.task[data-task]').forEach(input=>{
-      input.checked=!!p.exercises[slug]?.[input.dataset.task];
-    });
-    const message=section.querySelector('[id="completionMessage"]');
+    section.querySelectorAll('.task[data-task]').forEach(input=>input.checked=!!p.exercises[slug]?.[input.dataset.task]);
+    const message=section.querySelector('#completionMessage');
     if(message)message.textContent=lessonIsComplete(slug)?'Progress saved'+(currentUser?' to your account.':' in this browser.'):'';
+  });
+  document.querySelectorAll('#lessonList [data-state]').forEach(state=>{
+    const done=lessonIsComplete(state.dataset.state);
+    state.textContent=done?'COMPLETED ✓':'AVAILABLE';state.classList.toggle('soon',!done);
   });
 }
 function setAuthUI(user){
   currentUser=user||null;
-  const button=document.getElementById('authButton');
-  const identity=document.getElementById('authIdentity');
+  const button=document.getElementById('authButton'),identity=document.getElementById('authIdentity');
+  if(!button||!identity)return;
   if(user){button.textContent='Sign out';identity.textContent=user.email||'Signed in';}
   else{button.textContent='Continue with Google';identity.textContent='Guest progress';}
 }
@@ -282,34 +191,93 @@ async function saveExerciseProgress(slug,key,completed){
   if(error)showAuthNotice('Exercise sync issue.');
 }
 async function loadCloudProgress(user){
-  cloudReady=false;
-  showAuthNotice('Syncing progress…');
+  cloudReady=false;showAuthNotice('Syncing progress…');
   const [lessonResult,exerciseResult]=await Promise.all([
     supabaseClient.from('user_lesson_progress').select('lesson_slug,status').eq('user_id',user.id),
     supabaseClient.from('user_exercise_progress').select('lesson_slug,exercise_key,is_completed').eq('user_id',user.id)
   ]);
-  if(lessonResult.error||exerciseResult.error){showAuthNotice('Could not load cloud progress. Check setup.');return;}
+  if(lessonResult.error||exerciseResult.error){showAuthNotice('Could not load cloud progress. Your browser copy was left unchanged.');return;}
   const p=emptyProgress();
-  for(const row of lessonResult.data||[])p.lessons[row.lesson_slug]={completed:row.status==='completed'};
-  for(const row of exerciseResult.data||[]){
-    p.exercises[row.lesson_slug]??={};
-    p.exercises[row.lesson_slug][row.exercise_key]=row.is_completed;
-  }
-  saveProgress(p);
-  cloudReady=true;
-  renderProgress();
-  showAuthNotice('Progress synced ✓');
+  (lessonResult.data||[]).forEach(row=>p.lessons[row.lesson_slug]={completed:row.status==='completed'});
+  (exerciseResult.data||[]).forEach(row=>{p.exercises[row.lesson_slug]??={};p.exercises[row.lesson_slug][row.exercise_key]=row.is_completed;});
+  saveProgress(p);cloudReady=true;renderProgress();showAuthNotice('Progress synced ✓');
   setTimeout(()=>{const n=document.getElementById('authNotice');if(n)n.remove();},2500);
 }
+function makeLessonCard(lesson){
+  const link=document.createElement('a');link.href='#latest';link.className='lesson-row';link.dataset.openLesson=lesson.slug;
+  link.dataset.search=[lesson.title,lesson.category,lesson.summary,...(lesson.tags||[])].join(' ').toLowerCase();
+  const day=document.createElement('span');day.className='lesson-day';day.textContent='D'+String(lesson.day).padStart(2,'0');
+  const info=document.createElement('span');info.className='lesson-info';
+  const title=document.createElement('strong');title.textContent=lesson.title;
+  const meta=document.createElement('span');meta.textContent=(lesson.category||'General')+' · '+(lesson.duration_minutes||20)+' min';
+  info.append(title,meta);
+  const state=document.createElement('span');state.className='lesson-state';state.dataset.state=lesson.slug;
+  link.append(day,info,state);return link;
+}
+function renderLessonCards(){
+  const list=document.getElementById('lessonList');list.replaceChildren();
+  if(!lessonCatalog.length){list.textContent='No lessons have been published yet.';return;}
+  lessonCatalog.slice().sort((a,b)=>a.day-b.day).forEach(lesson=>list.appendChild(makeLessonCard(lesson)));
+  renderProgress();
+}
+function filterLessonCards(){
+  const q=(document.getElementById('lessonSearch')?.value||'').toLowerCase().trim();
+  document.querySelectorAll('#lessonList [data-search]').forEach(card=>card.classList.toggle('hidden',!card.dataset.search.includes(q)));
+}
+function renderExercises(lesson){
+  const panel=document.getElementById('exercisePanel'),list=document.getElementById('exerciseChecklist');list.replaceChildren();
+  const exercises=lesson.exercises||[];panel.classList.toggle('hidden',exercises.length===0);
+  exercises.forEach(item=>{
+    const label=document.createElement('label');label.className='checkline';
+    const input=document.createElement('input');input.type='checkbox';input.className='task';input.dataset.task=item.key;
+    const span=document.createElement('span');span.textContent=item.label;label.append(input,span);list.appendChild(label);
+  });
+}
+async function loadLesson(slug){
+  const lesson=lessonCatalog.find(item=>item.slug===slug);if(!lesson)return;
+  const section=document.getElementById('latest'),body=document.getElementById('lessonBody');
+  section.dataset.lessonSlug=lesson.slug;
+  document.getElementById('lessonMeta').textContent='DAY '+String(lesson.day).padStart(2,'0')+' · '+(lesson.category||'GENERAL')+' · '+(lesson.duration_minutes||20)+' MIN';
+  body.innerHTML='<p class="muted">Loading lesson…</p>';renderExercises(lesson);
+  try{
+    const url=new URL(lesson.file,document.baseURI),basePath=new URL('.',document.baseURI).pathname;
+    if(url.origin!==location.origin||!url.pathname.startsWith(basePath))throw new Error('Lesson file must be hosted inside this site.');
+    const response=await fetch(url.href,{cache:'no-cache'});if(!response.ok)throw new Error('Could not load lesson file ('+response.status+').');
+    const markdown=await response.text();body.innerHTML=DOMPurify.sanitize(marked.parse(markdown));
+    body.querySelectorAll('pre code.language-mermaid').forEach(code=>{
+      const diagram=document.createElement('div');diagram.className='mermaid';diagram.textContent=code.textContent;code.closest('pre').replaceWith(diagram);
+    });
+    const diagrams=[...body.querySelectorAll('.mermaid')];if(diagrams.length)await mermaid.run({nodes:diagrams});
+    document.title=lesson.title+' — FORGE';
+    const kicker=document.getElementById('heroKicker'),heroTitle=document.querySelector('.hero-card h2'),heroSummary=document.querySelector('.hero-card p'),heroContinue=document.getElementById('heroContinue');
+    if(kicker)kicker.textContent='YOUR LEARNING SESSION · DAY '+String(lesson.day).padStart(2,'0');
+    if(heroTitle)heroTitle.textContent=lesson.title;
+    if(heroSummary)heroSummary.textContent=lesson.summary||'Continue your structured SDE-2 interview preparation.';
+    if(heroContinue){heroContinue.dataset.openLesson=lesson.slug;heroContinue.href='#latest';heroContinue.textContent='Continue lesson →';}
+    renderProgress();
+  }catch(error){body.textContent='This lesson could not be loaded. '+(error.message||String(error));}
+}
+async function loadCatalogue(){
+  const response=await fetch('lessons/index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Lesson catalogue request failed: '+response.status);
+  const data=await response.json();if(!data||!Array.isArray(data.lessons))throw new Error('Lesson catalogue has an invalid format.');
+  const slugs=new Set();
+  lessonCatalog=data.lessons.filter(item=>{
+    const valid=item&&typeof item.slug==='string'&&/^[a-z0-9-]+$/.test(item.slug)&&typeof item.file==='string'&&item.file.endsWith('.md')&&!slugs.has(item.slug);
+    if(valid)slugs.add(item.slug);return valid;
+  });
+  renderLessonCards();
+  if(lessonCatalog.length){
+    const requested=new URLSearchParams(location.search).get('lesson');
+    const initial=lessonCatalog.find(x=>x.slug===requested)||lessonCatalog.slice().sort((a,b)=>b.day-a.day)[0];
+    await loadLesson(initial.slug);
+  }
+}
 document.getElementById('authButton')?.addEventListener('click',async()=>{
-  const button=document.getElementById('authButton');
-  button.disabled=true;
+  const button=document.getElementById('authButton');button.disabled=true;
   try{
     if(currentUser){
-      const {error}=await supabaseClient.auth.signOut();
-      if(error)throw error;
-      localStorage.removeItem(KEY);localStorage.removeItem(LEGACY_KEY);
-      setAuthUI(null);cloudReady=false;progressSource='guest';renderProgress();showAuthNotice('Signed out.');
+      const {error}=await supabaseClient.auth.signOut();if(error)throw error;
+      localStorage.removeItem(KEY);localStorage.removeItem(LEGACY_KEY);setAuthUI(null);cloudReady=false;renderProgress();showAuthNotice('Signed out.');
     }else{
       const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href.split('#')[0]}});
       if(error)throw error;
@@ -318,38 +286,33 @@ document.getElementById('authButton')?.addEventListener('click',async()=>{
   finally{button.disabled=false;}
 });
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-  setTimeout(()=>{
-    const user=session?.user||null;
-    setAuthUI(user);
-    if(user){progressSource='cloud';loadCloudProgress(user);}
-    else{cloudReady=false;progressSource='guest';renderProgress();}
-  },0);
+  setTimeout(()=>{const user=session?.user||null;setAuthUI(user);if(user)loadCloudProgress(user);else{cloudReady=false;renderProgress();}},0);
 });
-lessonSections().forEach(section=>{
-  const slug=section.dataset.lessonSlug;
-  section.querySelector('[data-action="mark-complete"]')?.addEventListener('click',()=>{
-    const p=readProgress();
-    p.lessons[slug]={completed:!p.lessons[slug]?.completed};
-    saveProgress(p);renderProgress();saveLessonProgress(slug);
-  });
-  section.querySelectorAll('.task[data-task]').forEach(input=>{
-    input.addEventListener('change',()=>{
-      const p=readProgress();
-      p.exercises[slug]??={};
-      p.exercises[slug][input.dataset.task]=input.checked;
-      saveProgress(p);saveExerciseProgress(slug,input.dataset.task,input.checked);
-    });
-  });
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-action="mark-complete"]');
+  if(button){
+    const section=button.closest('[data-lesson-slug]');if(!section)return;
+    const slug=section.dataset.lessonSlug,p=readProgress();p.lessons[slug]={completed:!p.lessons[slug]?.completed};
+    saveProgress(p);renderProgress();saveLessonProgress(slug);return;
+  }
+  const opener=event.target.closest('[data-open-lesson]');
+  if(opener){event.preventDefault();loadLesson(opener.dataset.openLesson);if(location.hash!=='#latest')location.hash='latest';}
 });
-document.getElementById('lessonSearch')?.addEventListener('input',e=>{
-  const q=e.target.value.toLowerCase().trim();
-  document.querySelectorAll('#lessonList [data-search]').forEach(card=>card.classList.toggle('hidden',!card.dataset.search.includes(q)));
+document.addEventListener('change',event=>{
+  const input=event.target.closest('.task[data-task]');if(!input)return;
+  const section=input.closest('[data-lesson-slug]');if(!section)return;
+  const slug=section.dataset.lessonSlug,p=readProgress();p.exercises[slug]??={};p.exercises[slug][input.dataset.task]=input.checked;
+  saveProgress(p);saveExerciseProgress(slug,input.dataset.task,input.checked);
 });
-const now=new Date();
-document.getElementById('todayLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
-document.getElementById('datePill').textContent=now.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'});
-document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>{
-  document.querySelectorAll('.mobile-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
-}));
+document.getElementById('lessonSearch')?.addEventListener('input',filterLessonCards);
+const now=new Date(),today=document.getElementById('todayLabel'),datePill=document.getElementById('datePill');
+if(today)today.textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+if(datePill)datePill.textContent=now.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'});
+document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mobile-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
 renderProgress();
+loadCatalogue().catch(error=>{
+  const list=document.getElementById('lessonList'),body=document.getElementById('lessonBody');
+  if(list)list.textContent='Could not load the lesson library: '+error.message;
+  if(body)body.textContent='The lesson catalogue is currently unavailable. Please refresh in a moment.';
+});
 </script></body></html>
