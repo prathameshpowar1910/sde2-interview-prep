@@ -8,10 +8,10 @@ create table if not exists public.code_execution_rate_limits (
 alter table public.code_execution_rate_limits enable row level security;
 revoke all on public.code_execution_rate_limits from anon, authenticated;
 
-create or replace function public.consume_code_execution_quota(p_limit integer default 30)
+create or replace function public.consume_code_execution_quota()
 returns boolean
 language plpgsql
-security invoker
+security definer
 set search_path = ''
 as $$
 declare
@@ -19,7 +19,7 @@ declare
   v_window timestamptz := date_trunc('hour', now());
   v_count integer;
 begin
-  if v_user_id is null or p_limit < 1 or p_limit > 100 then
+  if v_user_id is null then
     return false;
   end if;
 
@@ -27,12 +27,12 @@ begin
   values (v_user_id, v_window, 1)
   on conflict (user_id, window_start)
   do update set run_count = public.code_execution_rate_limits.run_count + 1
-    where public.code_execution_rate_limits.run_count < p_limit
+    where public.code_execution_rate_limits.run_count < 30
   returning run_count into v_count;
 
   return v_count is not null;
 end;
 $$;
 
-revoke all on function public.consume_code_execution_quota(integer) from public, anon;
-grant execute on function public.consume_code_execution_quota(integer) to authenticated;
+revoke all on function public.consume_code_execution_quota() from public, anon, authenticated;
+grant execute on function public.consume_code_execution_quota() to authenticated;
