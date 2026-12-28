@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "id": "dsa-two-sum-unique-pairs",
+      "title": "Pair sum with unique indices",
+      "track": "DSA & Coding",
+      "topic": "Arrays · Hash Maps",
+      "difficulty": "Easy",
+      "estimated_minutes": 20,
+      "summary": "Find two distinct indices whose values add to a target, including duplicate values.",
+      "tags": [
+        "array",
+        "hash-map",
+        "two-pointers"
+      ],
+      "prompt": "Given an integer array nums and target, return the indices of two different elements whose values add up to target. Exactly one valid pair exists; do not use the same position twice.",
+      "examples": [
+        {
+          "input": "nums = [3, 3], target = 6",
+          "output": "[0, 1]",
+          "explanation": "The values are equal, but the indices are distinct."
+        },
+        {
+          "input": "nums = [-2, 7, 4, 1], target = 5",
+          "output": "[0, 2]",
+          "explanation": "nums[0] + nums[2] equals 5."
+        }
+      ],
+      "constraints": [
+        "2 ≤ nums.length ≤ 100,000",
+        "Values and target fit in a signed 32-bit integer.",
+        "Exactly one valid answer exists."
+      ],
+      "hints": [
+        "A nested-loop solution is a useful baseline. What is its time complexity?",
+        "As you scan left to right, what information about earlier values helps find the needed complement?",
+        "A hash map from value to previously seen index gives expected constant-time lookup."
+      ],
+      "solution": "Use a HashMap from value to index. For each nums[i], compute target - nums[i]. If the complement is already present, return its stored index and i. Otherwise store nums[i] and i. Store only after checking so the current element cannot match itself.",
+      "java_solution": "class Solution {\n    public int[] pairSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int complement = target - nums[i];\n            if (seen.containsKey(complement)) {\n                return new int[] { seen.get(complement), i };\n            }\n            seen.put(nums[i], i);\n        }\n        throw new IllegalArgumentException(\"No valid pair\");\n    }\n}",
+      "complexity": "Expected O(n) time and O(n) extra space. Hash-map operations are expected O(1).",
+      "interview_followups": [
+        "How would you return all unique value pairs?",
+        "What changes if the input is sorted and extra space is disallowed?",
+        "How would integer overflow affect complement calculation?"
+      ]
+    },
+    {
+      "id": "java-safe-counter-concurrency",
+      "title": "Make a shared counter thread-safe",
+      "track": "Java & Core CS",
+      "topic": "Java · Concurrency",
+      "difficulty": "Medium",
+      "estimated_minutes": 25,
+      "summary": "Diagnose a race condition and choose between synchronization and atomic operations.",
+      "tags": [
+        "java",
+        "concurrency",
+        "atomic"
+      ],
+      "prompt": "A Spring Boot singleton has a long processedCount field. Multiple request threads call increment() and getCount(). Under load, the reported count is lower than the number of processed requests. Explain why and implement a thread-safe counter.",
+      "examples": [
+        {
+          "input": "Two threads increment when the value is 10.",
+          "output": "The final value can incorrectly remain 11.",
+          "explanation": "Both threads can read 10, calculate 11 and write 11."
+        }
+      ],
+      "constraints": [
+        "Multiple platform threads access the same instance.",
+        "Reads must return a valid current value.",
+        "Explain whether compound atomic operations are needed."
+      ],
+      "hints": [
+        "A long field is not automatically an atomic read-modify-write operation.",
+        "Which Java utility provides atomic increment and get?",
+        "Compare AtomicLong, synchronized and LongAdder under contention."
+      ],
+      "solution": "The increment is a read-modify-write sequence and can lose updates when interleaved. Use AtomicLong for a simple exact counter. For highly contended statistics where a momentarily aggregated sum is acceptable, LongAdder can scale better. Synchronization is also correct when multiple related fields must change together.",
+      "java_solution": "import java.util.concurrent.atomic.AtomicLong;\n\nfinal class ProcessedCounter {\n    private final AtomicLong value = new AtomicLong();\n\n    long increment() {\n        return value.incrementAndGet();\n    }\n\n    long getCount() {\n        return value.get();\n    }\n}",
+      "complexity": "AtomicLong operations are lock-free on common JVM platforms, though contention still affects throughput. LongAdder spreads updates across cells.",
+      "interview_followups": [
+        "When is LongAdder inappropriate?",
+        "Does AtomicLong make a multi-field business operation atomic?",
+        "Explain visibility versus atomicity in the Java Memory Model."
+      ]
+    },
+    {
+      "id": "hld-api-rate-limiter",
+      "title": "Design an API rate limiter",
+      "track": "High-Level Design",
+      "topic": "Distributed Systems · Reliability",
+      "difficulty": "Medium",
+      "estimated_minutes": 35,
+      "summary": "Design a rate limiter for a multi-instance API with per-customer quotas and explicit failure behavior.",
+      "tags": [
+        "system-design",
+        "rate-limiting",
+        "redis"
+      ],
+      "prompt": "Design a rate-limiting component for a public API. Each customer has a configurable quota. The API runs across multiple application instances and must enforce a shared quota, expose useful response headers and remain operational when the rate-limit store is unavailable.",
+      "examples": [
+        {
+          "input": "Customer A is allowed 100 requests per minute and sends 105.",
+          "output": "At most 100 requests are admitted in the configured window.",
+          "explanation": "Define window boundaries, concurrency behavior and rejected-request semantics."
+        }
+      ],
+      "constraints": [
+        "Multiple API instances run concurrently.",
+        "Quotas differ by customer and may change without redeploying.",
+        "Discuss bursts, hot keys, latency and store failure policy."
+      ],
+      "hints": [
+        "Clarify fixed window, sliding window or token bucket semantics.",
+        "Where must shared quota state live so all instances see it?",
+        "How will check-and-consume be atomic across instances? Consider a Redis Lua script."
+      ],
+      "solution": "A common design uses gateway or middleware backed by Redis. Use token bucket for controlled bursts or sliding-window counters for rolling quotas. Key state by customer and route, perform check-and-consume atomically, return 429 with Retry-After and quota headers, and define fail-open versus fail-closed by endpoint risk. Monitor store latency, rejections and hot keys.",
+      "java_solution": "// Request-path pseudocode\nPolicy policy = policyCache.get(customerId, route);\nRateLimitResult result = limiter.consume(customerId, route, policy);\nif (!result.allowed()) {\n    return tooManyRequests(result.retryAfter());\n}\nreturn proceed();",
+      "complexity": "Target O(1) state work per request. The dominant cost is usually the shared-store network round trip.",
+      "interview_followups": [
+        "How would you handle a hot customer key?",
+        "Would you fail open or closed for a payment authorization endpoint?",
+        "How would you roll out new quotas safely?"
+      ]
+    },
+    {
+      "id": "lld-parking-lot-domain-model",
+      "title": "Model a parking lot with extensible pricing",
+      "track": "Low-Level Design",
+      "topic": "OOP · Domain Modelling",
+      "difficulty": "Medium",
+      "estimated_minutes": 30,
+      "summary": "Design vehicle allocation, ticket lifecycle and pricing as separate responsibilities.",
+      "tags": [
+        "lld",
+        "oop",
+        "strategy-pattern"
+      ],
+      "prompt": "Design the core domain model for a parking lot with multiple floors, spot sizes and vehicle types. A vehicle receives a ticket on entry and pays on exit. Pricing rules may vary by vehicle type and duration. Focus on classes, responsibilities, relationships and extension points.",
+      "examples": [
+        {
+          "input": "A motorcycle enters, parks in a compatible spot and exits after 90 minutes.",
+          "output": "A ticket is issued, the spot is occupied, the fee is calculated and the spot is released.",
+          "explanation": "Separate allocation, ticket lifecycle and pricing."
+        }
+      ],
+      "constraints": [
+        "A spot holds at most one vehicle.",
+        "Spot compatibility must be explicit.",
+        "Pricing rules must be replaceable without changing ticket lifecycle code.",
+        "Discuss concurrent attempts to claim the same spot."
+      ],
+      "hints": [
+        "Identify entities and value objects before adding services.",
+        "Which component owns the invariant that a spot cannot be occupied twice?",
+        "A Strategy interface isolates pricing; allocation coordinates atomic claiming."
+      ],
+      "solution": "Model ParkingLot, Floor, ParkingSpot, Vehicle, ParkingTicket and Payment/Receipt. A ParkingAllocationService selects and atomically claims a compatible spot; ticket lifecycle is handled by a ticket service. PricingStrategy calculates fees independently. Enforce one-vehicle-per-spot transactionally in persistence, not only with an in-memory check.",
+      "java_solution": "interface PricingStrategy {\n    Money calculateFee(ParkingTicket ticket, Instant exitTime);\n}\n\nfinal class ParkingAllocationService {\n    ParkingTicket allocate(Vehicle vehicle) {\n        // Find a compatible spot and claim it atomically.\n        throw new UnsupportedOperationException(\"Design exercise\");\n    }\n}",
+      "complexity": "A straightforward allocation scan is O(number of spots). Index free spots by floor and type; still claim atomically.",
+      "interview_followups": [
+        "How would you prevent two entry gates allocating the same spot?",
+        "How would you add reservations?",
+        "Would payment belong to the ticket aggregate or a separate bounded context?"
+      ]
+    }
+  ]
+}
