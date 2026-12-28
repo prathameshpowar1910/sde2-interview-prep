@@ -54,8 +54,8 @@ async function loadExercise(){
  $('tests').innerHTML=tests.map((t,i)=>'<div class="test"><b>Test '+(i+1)+': '+escapeHtml(t.label)+'</b><pre>Input\n'+escapeHtml(t.stdin)+'\nExpected output\n'+escapeHtml(t.expected)+'</pre></div>').join('');
  initEditor();
 }
-async function runOne(source,test){
- const {data,error}=await db.functions.invoke('run-java',{body:{source_code:source,stdin:test.stdin,expected_output:test.expected}});
+async function runOne(source,test,index){
+ const {data,error}=await db.functions.invoke('run-java',{body:{exercise_id:id,test_case_index:index,source_code:source}});
  if(error)throw new Error(error.message||'Execution request failed.');
  if(data?.error)throw new Error(data.error+(data.detail?' · '+data.detail:''));
  return data;
