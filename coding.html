@@ -36,38 +36,6 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null,editor=null,exercise=null,starter='',tests=[],running=false;
 const id=new URLSearchParams(location.search).get('id')||'dsa-two-sum-unique-pairs';
-const specs={
-'dsa-two-sum-unique-pairs':{
-starter:`import java.util.*;
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] nums = new int[n];
-        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();
-        int target = sc.nextInt();
-
-        // TODO: Find two distinct indices whose values add to target.
-        // Print the two indices separated by a space.
-    }
-}`,
-tests:[
-{label:'Duplicate values use different indices',stdin:'2\n3 3\n6\n',expected:'0 1'},
-{label:'Negative values',stdin:'4\n-2 7 4 1\n5\n',expected:'0 2'},
-{label:'Pair near the end',stdin:'5\n8 1 6 4 3\n7\n',expected:'1 2'}
-]},
-'java-safe-counter-concurrency':{
-starter:`import java.util.concurrent.atomic.AtomicLong;
-public class Main {
-    public static void main(String[] args) throws Exception {
-        int workers = 8;
-        int incrementsPerWorker = 10000;
-        // TODO: Implement a thread-safe shared counter.
-        // Start workers, wait for all of them, then print the final count.
-    }
-}`,
-tests:[{label:'Concurrent increments',stdin:'',expected:'80000'}]
-}};
 function notice(s){$('notice').textContent=s;}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function currentCode(){return editor?editor.getValue():$('editor').value;}
@@ -80,8 +48,8 @@ function initEditor(){
 async function loadExercise(){
  const response=await fetch('practice/index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Could not load exercise catalogue.');
  const data=await response.json();exercise=data.exercises.find(x=>x.id===id);if(!exercise)throw new Error('Exercise not found.');
- const spec=specs[id];if(!spec)throw new Error('This exercise is not enabled for executable Java tests yet.');
- starter=spec.starter;tests=spec.tests;
+ if(!exercise.coding||exercise.coding.language!=='java'||!Array.isArray(exercise.coding.test_cases))throw new Error('This exercise does not have executable Java tests yet.');
+ starter=exercise.coding.starter_code;tests=exercise.coding.test_cases.map(t=>({label:t.label,stdin:t.stdin,expected:t.expected_output}));
  $('title').textContent=exercise.title;$('problem-title').textContent=exercise.title;$('prompt').textContent=exercise.prompt;$('difficulty').textContent=exercise.difficulty+' · '+exercise.topic;
  $('tests').innerHTML=tests.map((t,i)=>'<div class="test"><b>Test '+(i+1)+': '+escapeHtml(t.label)+'</b><pre>Input\n'+escapeHtml(t.stdin)+'\nExpected output\n'+escapeHtml(t.expected)+'</pre></div>').join('');
  initEditor();
