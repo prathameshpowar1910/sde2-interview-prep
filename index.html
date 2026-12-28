@@ -64,6 +64,13 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
 @media(max-width:600px){.lesson-detail .mermaid{padding:8px}.lesson-detail .markdown-body h2{font-size:16px}}
 
 /* FORGE visual language v2: diagrams, code and interactive visual panels */
+.lesson-detail .diagram-card .actor:nth-of-type(4n+1){fill:#203d68!important;stroke:#6fa8ff!important}
+.lesson-detail .diagram-card .actor:nth-of-type(4n+2){fill:#392a58!important;stroke:#b69aff!important}
+.lesson-detail .diagram-card .actor:nth-of-type(4n+3){fill:#17443f!important;stroke:#53d9c0!important}
+.lesson-detail .diagram-card .actor:nth-of-type(4n){fill:#50371f!important;stroke:#ffc46b!important}
+.lesson-detail .diagram-card .labelBox{fill:#1b2d47!important;stroke:#789bd0!important}
+.lesson-detail .diagram-card .statediagram-state rect{filter:drop-shadow(0 4px 7px #0005)}
+
 :root{--viz-blue:#68a8ff;--viz-violet:#b69aff;--viz-teal:#53d9c0;--viz-green:#75d6a5;--viz-amber:#ffc46b;--viz-coral:#ff8796;--viz-border:#344a69;--code-border:#263852}
 .lesson-detail .markdown-body{max-width:100%;min-width:0}
 .lesson-detail .markdown-body h2{padding-top:7px}
@@ -297,7 +304,23 @@ async function loadLesson(slug){
       const actions=document.createElement('div');actions.className='diagram-tools';
       const expand=document.createElement('button');expand.type='button';expand.dataset.expandDiagram='';expand.textContent='Expand ↗';actions.appendChild(expand);
       head.append(label,actions);
-      const surface=document.createElement('div');surface.className='diagram-surface mermaid';surface.textContent=code.textContent;
+      const surface=document.createElement('div');surface.className='diagram-surface mermaid';
+      let source=code.textContent;
+      if(/^\s*(?:flowchart|graph)\b/m.test(source)){
+        const ids=[...new Set([...source.matchAll(/^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:\[|\(|\{)/gm)].map(match=>match[1]))];
+        const palettes=[
+          ['forgeBlue','fill:#1d3d68,stroke:#6fa8ff,color:#f1f6ff,stroke-width:2px'],
+          ['forgeViolet','fill:#392a58,stroke:#b69aff,color:#f5efff,stroke-width:2px'],
+          ['forgeTeal','fill:#17443f,stroke:#53d9c0,color:#e7fffa,stroke-width:2px'],
+          ['forgeAmber','fill:#50371f,stroke:#ffc46b,color:#fff3dd,stroke-width:2px']
+        ];
+        const classes=palettes.map(([name,style],index)=>{
+          const members=ids.filter((id,nodeIndex)=>nodeIndex%palettes.length===index);
+          return 'classDef '+name+' '+style+';'+(members.length?'\\nclass '+members.join(',')+' '+name+';':'');
+        }).join('\\n');
+        source+='\\n'+classes;
+      }
+      surface.textContent=source;
       const caption=document.createElement('figcaption');caption.className='diagram-caption';caption.textContent='Follow the arrows to trace the request, state changes and recovery paths.';
       card.append(head,surface,caption);pre.replaceWith(card);
     });
