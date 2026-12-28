@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "slug": "day-01-payment-idempotency",
+      "day": 1,
+      "title": "Payment idempotency: preventing duplicate operations under retries",
+      "category": "Fintech · Distributed systems",
+      "difficulty": "Intermediate",
+      "duration_minutes": 20,
+      "file": "lessons/day-01-payment-idempotency.md",
+      "summary": "Design payment APIs that remain safe under retries, timeouts, concurrency, provider failures and ambiguous outcomes.",
+      "tags": [
+        "payments",
+        "idempotency",
+        "distributed systems",
+        "retries",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Define the unique key scope and the request fields included in the fingerprint."
+        },
+        {
+          "key": "b",
+          "label": "Define responses for completed duplicates, in-progress duplicates and mismatched payloads."
+        },
+        {
+          "key": "c",
+          "label": "Explain how a worker recovers if the provider accepted the payment but the service crashed."
+        },
+        {
+          "key": "d",
+          "label": "Explain how webhooks and reconciliation resolve an UNKNOWN payment state."
+        }
+      ]
+    }
+  ]
+}
