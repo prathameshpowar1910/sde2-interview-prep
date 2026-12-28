@@ -108,7 +108,7 @@ begin
 
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists set_progress_timestamps on public.user_lesson_progress;
 create trigger set_progress_timestamps
