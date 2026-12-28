@@ -58,8 +58,12 @@ create table if not exists public.user_exercise_progress (
 create index if not exists idx_user_exercise_progress_user_lesson
   on public.user_exercise_progress (user_id, lesson_slug);
 
+-- Keep the profile bootstrap function outside exposed schemas.
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+
 -- Create a private profile automatically when Supabase Auth creates a user.
-create or replace function public.handle_new_forge_user()
+create or replace function private.handle_new_forge_user()
 returns trigger
 language plpgsql
 security definer
@@ -83,10 +87,12 @@ begin
 end;
 $$;
 
+revoke all on function private.handle_new_forge_user() from public, anon, authenticated;
+
 drop trigger if exists on_auth_user_created_forge on auth.users;
 create trigger on_auth_user_created_forge
   after insert on auth.users
-  for each row execute procedure public.handle_new_forge_user();
+  for each row execute procedure private.handle_new_forge_user();
 
 create or replace function public.set_forge_updated_at()
 returns trigger
