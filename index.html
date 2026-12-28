@@ -62,7 +62,48 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
 .lesson-list .lesson-row{cursor:pointer}
 .lesson-list .lesson-row:hover{border-color:#526d9e;background:#142238}
 @media(max-width:600px){.lesson-detail .mermaid{padding:8px}.lesson-detail .markdown-body h2{font-size:16px}}
+
+/* FORGE visual language v2: diagrams, code and interactive visual panels */
+:root{--viz-blue:#68a8ff;--viz-violet:#b69aff;--viz-teal:#53d9c0;--viz-green:#75d6a5;--viz-amber:#ffc46b;--viz-coral:#ff8796;--viz-border:#344a69;--code-border:#263852}
+.lesson-detail .markdown-body{max-width:100%;min-width:0}
+.lesson-detail .markdown-body h2{padding-top:7px}
+.lesson-detail .markdown-body h2:before{content:"";display:inline-block;width:4px;height:17px;border-radius:4px;background:linear-gradient(180deg,var(--viz-blue),var(--viz-violet));margin-right:10px;vertical-align:-2px}
+.lesson-detail .markdown-body blockquote{border-left:3px solid var(--viz-teal);background:linear-gradient(110deg,#12302f,#142238);color:#d3e9e7;box-shadow:inset 0 0 24px #50d5b00a}
+.lesson-detail .markdown-body :not(pre)>code{font-family:"JetBrains Mono",monospace;font-size:.88em;color:#d7c5ff;background:#28213e;border:1px solid #483a69;border-radius:6px;padding:2px 6px}
+.lesson-detail .markdown-body pre{position:relative;white-space:pre;overflow:auto;max-width:100%;margin:15px 0 22px;padding:42px 17px 17px;background:linear-gradient(145deg,#0a1220,#080e18);border:1px solid var(--code-border);border-radius:14px;box-shadow:0 12px 28px #0003;font:12px/1.75 "JetBrains Mono",monospace;tab-size:4}
+.lesson-detail .markdown-body pre:before{content:attr(data-language);position:absolute;top:12px;left:16px;color:#7f94b3;text-transform:uppercase;letter-spacing:1.2px;font:800 9px Inter,sans-serif}
+.lesson-detail .markdown-body pre code{display:block;background:transparent!important;padding:0!important;color:#dce7f8!important;font:inherit;white-space:inherit}
+.lesson-detail .code-tools{position:absolute;right:10px;top:8px;display:flex;gap:6px;z-index:2}
+.lesson-detail .code-tools button,.lesson-detail .diagram-tools button{border:1px solid #344967;background:#17263b;color:#b9c9e1;border-radius:7px;padding:5px 8px;font:700 10px Inter,sans-serif;cursor:pointer}
+.lesson-detail .code-tools button:hover,.lesson-detail .diagram-tools button:hover{border-color:#7daeff;color:#fff;background:#213858}
+.lesson-detail .diagram-card{position:relative;margin:20px 0 25px;padding:15px 15px 13px;border:1px solid #344a69;border-radius:17px;background:radial-gradient(ellipse at 12% 0%,#1d3a5a80,transparent 55%),linear-gradient(145deg,#111f33,#0b1422);box-shadow:0 15px 38px #0004;overflow:hidden}
+.lesson-detail .diagram-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--viz-blue),var(--viz-violet),var(--viz-teal),var(--viz-amber))}
+.lesson-detail .diagram-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.lesson-detail .diagram-kicker{font:850 9px Inter,sans-serif;letter-spacing:1.6px;color:#9bb7e8;text-transform:uppercase}
+.lesson-detail .diagram-tools{display:flex;gap:6px}
+.lesson-detail .diagram-surface{min-width:0;overflow:auto;padding:8px 3px 5px;border-radius:10px;background:linear-gradient(180deg,#0a1422a8,#0a142280)}
+.lesson-detail .diagram-surface svg{display:block;max-width:100%;height:auto;margin:auto;overflow:visible}
+.lesson-detail .diagram-caption{font-size:11px!important;line-height:1.5;color:#91a6c3!important;margin:11px 2px 0!important}
+.lesson-detail .diagram-card .node rect,.lesson-detail .diagram-card .node polygon,.lesson-detail .diagram-card .node circle{filter:drop-shadow(0 4px 7px #0005)}
+.lesson-detail .diagram-card .edgePath path,.lesson-detail .diagram-card .flowchart-link{stroke:#8da9d1!important;stroke-width:1.8px!important}
+.lesson-detail .diagram-card .edgeLabel{background:#142238!important;color:#dbe8ff!important}
+.lesson-detail .diagram-card .label,.lesson-detail .diagram-card .nodeLabel{font-family:Inter,sans-serif!important;font-weight:650!important}
+.lesson-detail .diagram-card .actor{stroke:#7998d0!important;fill:#203451!important}
+.lesson-detail .diagram-card .messageLine0,.lesson-detail .diagram-card .messageLine1{stroke:#8fb2f4!important;stroke-width:1.7px!important}
+.lesson-detail .diagram-card .messageText{fill:#d9e6fa!important;font-family:Inter,sans-serif!important}
+.lesson-detail .diagram-card .note{fill:#40331f!important;stroke:#c99a52!important}.lesson-detail .diagram-card .noteText{fill:#ffe0a9!important}
+.lesson-detail .diagram-card .activation0,.lesson-detail .diagram-card .activation1{fill:#274c60!important;stroke:#53cdbb!important}
+.lesson-detail .markdown-body table{display:block;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:15px 0 22px;border:1px solid #2d405b;border-radius:12px;background:#0d1727}
+.lesson-detail .markdown-body th{background:#192b44;color:#c7d8f2;text-align:left;font-size:11px}
+.lesson-detail .markdown-body td{color:#aebed3;font-size:12px}
+.lesson-detail .markdown-body th,.lesson-detail .markdown-body td{padding:10px 12px;border-bottom:1px solid #26374e}
+.lesson-detail .markdown-body tr:last-child td{border-bottom:0}.lesson-detail .markdown-body tr:nth-child(even) td{background:#111e30}
+.lesson-detail .markdown-body hr{border:0;border-top:1px solid #2b3c55;margin:24px 0}
+.lesson-detail .diagram-dialog{width:min(1100px,94vw);max-width:none;max-height:88vh;padding:18px;border:1px solid #405a7d;border-radius:17px;background:#091321;color:#eaf1fc;box-shadow:0 30px 100px #000b}
+.lesson-detail .diagram-dialog::backdrop{background:#020711d9;backdrop-filter:blur(5px)}.lesson-detail .diagram-dialog svg{display:block;width:100%;height:auto;max-height:72vh}.lesson-detail .diagram-dialog .dialog-close{float:right}
+@media(max-width:650px){.lesson-detail .diagram-card{padding:12px 9px;border-radius:13px;margin:16px 0 20px}.lesson-detail .diagram-head{align-items:flex-start}.lesson-detail .diagram-surface{padding:5px 0}.lesson-detail .diagram-surface svg{min-width:560px;max-width:none}.lesson-detail .markdown-body pre{font-size:10px;padding:39px 12px 13px}.lesson-detail .diagram-caption{font-size:10px!important}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
 </head>
 <body><div class="app">
 <aside class="sidebar">
@@ -121,6 +162,7 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js"></script>
 <script>
 const KEY='forge-progress-v2';
 const LEGACY_KEY='sde2-prep-progress-v1';
@@ -130,7 +172,7 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHA
 let currentUser=null;
 let cloudReady=false;
 let lessonCatalog=[];
-mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'strict',flowchart:{htmlLabels:true,curve:'basis'}});
+mermaid.initialize({startOnLoad:false,theme:'base',securityLevel:'strict',fontFamily:'Inter, sans-serif',themeVariables:{darkMode:true,background:'#0b1422',primaryColor:'#203b61',primaryTextColor:'#edf4ff',primaryBorderColor:'#6fa8ff',lineColor:'#8da9d1',secondaryColor:'#34264f',secondaryTextColor:'#f0eaff',secondaryBorderColor:'#b69aff',tertiaryColor:'#153d3b',tertiaryTextColor:'#ddfff7',tertiaryBorderColor:'#53d9c0',mainBkg:'#203b61',nodeBorder:'#6fa8ff',clusterBkg:'#142238',clusterBorder:'#405a7d',edgeLabelBackground:'#142238',textColor:'#e8effb',titleColor:'#edf4ff',actorBkg:'#203b61',actorBorder:'#6fa8ff',actorTextColor:'#edf4ff',actorLineColor:'#819fc9',signalColor:'#a9c3ef',signalTextColor:'#e7efff',labelBoxBkgColor:'#263a57',labelBoxBorderColor:'#789bd0',noteBkgColor:'#49371e',noteBorderColor:'#d6a85f',noteTextColor:'#ffe4b5',activationBkgColor:'#245263',activationBorderColor:'#53d9c0',sequenceNumberColor:'#101a2b'},flowchart:{htmlLabels:true,curve:'basis',nodeSpacing:42,rankSpacing:52},sequence:{actorMargin:55,messageMargin:34,mirrorActors:false},state:{useMaxWidth:true}});
 marked.setOptions({gfm:true,breaks:false});
 function emptyProgress(){return {lessons:{},exercises:{}}}
 function readProgress(){
@@ -240,10 +282,42 @@ async function loadLesson(slug){
     if(url.origin!==location.origin||!url.pathname.startsWith(basePath))throw new Error('Lesson file must be hosted inside this site.');
     const response=await fetch(url.href,{cache:'no-cache'});if(!response.ok)throw new Error('Could not load lesson file ('+response.status+').');
     const markdown=await response.text();body.innerHTML=DOMPurify.sanitize(marked.parse(markdown));
-    body.querySelectorAll('pre code.language-mermaid').forEach(code=>{
-      const diagram=document.createElement('div');diagram.className='mermaid';diagram.textContent=code.textContent;code.closest('pre').replaceWith(diagram);
+    body.querySelectorAll('pre code').forEach(code=>{
+      const pre=code.closest('pre'),lang=(code.className.match(/language-([\w-]+)/)||[])[1]||'code';
+      pre.dataset.language=lang;
+      if(lang!=='mermaid'&&window.hljs){try{hljs.highlightElement(code);}catch(error){console.warn('Syntax highlighting skipped.',error);}}
+      const tools=document.createElement('div');tools.className='code-tools';
+      const copy=document.createElement('button');copy.type='button';copy.dataset.copyCode='';copy.textContent='Copy';tools.appendChild(copy);pre.appendChild(tools);
     });
-    const diagrams=[...body.querySelectorAll('.mermaid')];if(diagrams.length){try{await mermaid.run({nodes:diagrams});}catch(diagramError){console.warn('Mermaid rendering failed; showing readable source instead.',diagramError);diagrams.forEach(diagram=>{const pre=document.createElement('pre'),code=document.createElement('code');code.textContent=diagram.textContent;pre.appendChild(code);diagram.replaceWith(pre);});}}
+    const mermaidBlocks=[...body.querySelectorAll('pre code.language-mermaid')];
+    mermaidBlocks.forEach((code,index)=>{
+      const pre=code.closest('pre'),card=document.createElement('figure');card.className='diagram-card';
+      const head=document.createElement('div');head.className='diagram-head';
+      const label=document.createElement('span');label.className='diagram-kicker';label.textContent='Visual diagram · '+String(index+1).padStart(2,'0');
+      const actions=document.createElement('div');actions.className='diagram-tools';
+      const expand=document.createElement('button');expand.type='button';expand.dataset.expandDiagram='';expand.textContent='Expand ↗';actions.appendChild(expand);
+      head.append(label,actions);
+      const surface=document.createElement('div');surface.className='diagram-surface mermaid';surface.textContent=code.textContent;
+      const caption=document.createElement('figcaption');caption.className='diagram-caption';caption.textContent='Follow the arrows to trace the request, state changes and recovery paths.';
+      card.append(head,surface,caption);pre.replaceWith(card);
+    });
+    const diagrams=[...body.querySelectorAll('.diagram-surface.mermaid')];
+    if(diagrams.length){
+      try{await mermaid.run({nodes:diagrams});}
+      catch(diagramError){console.warn('Mermaid rendering failed; showing readable source instead.',diagramError);diagrams.forEach(diagram=>{const pre=document.createElement('pre'),code=document.createElement('code');code.className='language-text';code.textContent=diagram.textContent;pre.dataset.language='diagram source';pre.appendChild(code);diagram.replaceWith(pre);if(window.hljs)hljs.highlightElement(code);});}
+    }
+    body.querySelectorAll('.diagram-card').forEach(card=>{
+      const svg=card.querySelector('svg');if(!svg)return;
+      card.querySelector('[data-expand-diagram]').addEventListener('click',()=>{
+        let dialog=body.querySelector('.diagram-dialog');
+        if(!dialog){dialog=document.createElement('dialog');dialog.className='diagram-dialog';body.appendChild(dialog);}
+        dialog.replaceChildren();
+        const close=document.createElement('button');close.type='button';close.className='dialog-close';close.textContent='Close ✕';close.addEventListener('click',()=>dialog.close());
+        const clone=svg.cloneNode(true);clone.removeAttribute('height');clone.style.width='100%';clone.style.maxHeight='72vh';
+        dialog.append(close,clone);if(!dialog.open)dialog.showModal();
+        dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();},{once:true});
+      });
+    });
     document.title=lesson.title+' — FORGE';
     const kicker=document.getElementById('heroKicker'),heroTitle=document.querySelector('.hero-card h2'),heroSummary=document.querySelector('.hero-card p'),heroContinue=document.getElementById('heroContinue');
     if(kicker)kicker.textContent='YOUR LEARNING SESSION · DAY '+String(lesson.day).padStart(2,'0');
@@ -285,6 +359,14 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   setTimeout(()=>{const user=session?.user||null;setAuthUI(user);if(user)loadCloudProgress(user);else{cloudReady=false;renderProgress();}},0);
 });
 document.addEventListener('click',event=>{
+  const copyButton=event.target.closest('[data-copy-code]');
+  if(copyButton){
+    const code=copyButton.closest('pre')?.querySelector('code');if(!code)return;
+    const done=()=>{copyButton.textContent='Copied ✓';setTimeout(()=>copyButton.textContent='Copy',1400);};
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code.textContent).then(done).catch(()=>copyButton.textContent='Copy unavailable');
+    else{const area=document.createElement('textarea');area.value=code.textContent;document.body.appendChild(area);area.select();try{document.execCommand('copy');done();}catch(error){copyButton.textContent='Copy unavailable';}area.remove();}
+    return;
+  }
   const button=event.target.closest('[data-action="mark-complete"]');
   if(button){
     const section=button.closest('[data-lesson-slug]');if(!section)return;
