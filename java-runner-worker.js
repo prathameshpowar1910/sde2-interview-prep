@@ -17,7 +17,7 @@ self.onmessage = async (event) => {
     }
     cheerpOSAddStringFile("/str/source.java", source);
     tests.forEach((test, index) => cheerpOSAddStringFile("/str/test-" + index + ".txt", String(test.stdin || "")));
-    const exitCode = await cheerpjRunMain("forge.ForgeRunner", "/app/runtime/forge-runner.jar", String(tests.length));
+    const exitCode = await cheerpjRunMain("forge.ForgeRunner", "/app/sde2-interview-prep/runtime/forge-runner.jar", String(tests.length));
     const runnerError = await readText("/files/forge-runner-error.txt").catch(() => "");
     if (runnerError) throw new Error(runnerError);
     if (exitCode !== 0) throw new Error("The local Java runtime exited with code " + exitCode + ".");
