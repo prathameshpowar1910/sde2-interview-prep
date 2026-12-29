@@ -36,6 +36,48 @@
           "label": "Explain how webhooks and reconciliation resolve an UNKNOWN payment state."
         }
       ]
+    },
+    {
+      "slug": "day-02-transactional-outbox",
+      "day": 2,
+      "title": "Transactional outbox: reliable event publication without dual writes",
+      "category": "Distributed systems · Messaging",
+      "difficulty": "Intermediate",
+      "duration_minutes": 22,
+      "file": "lessons/day-02-transactional-outbox.md",
+      "summary": "Persist business changes and event intent atomically, then publish reliably with an outbox relay and idempotent consumers.",
+      "tags": [
+        "transactional outbox",
+        "messaging",
+        "event-driven architecture",
+        "PostgreSQL",
+        "Spring Boot",
+        "Kafka",
+        "CDC",
+        "reliability"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Design an outbox schema, indexes, aggregate sequence and worker lease."
+        },
+        {
+          "key": "b",
+          "label": "Implement a Spring transaction that updates payment state and inserts an event atomically."
+        },
+        {
+          "key": "c",
+          "label": "Explain the duplicate window after broker acknowledgement and design consumer deduplication."
+        },
+        {
+          "key": "d",
+          "label": "Compare polling and CDC relays, including ordering, retries and operations."
+        },
+        {
+          "key": "e",
+          "label": "Define poison-event replay procedures and the metrics that reveal a stuck relay."
+        }
+      ]
     }
   ]
 }
