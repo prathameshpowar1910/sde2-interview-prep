@@ -1,4 +1,4 @@
-importScripts("https://cjrtnc.leaningtech.com/5.1/loader.js");
+importScripts("https://cjrtnc.leaningtech.com/5.0/loader.js");
 
 let initialized = false;
 let stage = "worker-loaded";
