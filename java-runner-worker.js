@@ -12,7 +12,7 @@ self.onmessage = async (event) => {
   }
   try {
     if (!initialized) {
-      await cheerpjInit({ version: 17, status: "none", overrideDocumentBase: new URL("./", self.location.href).href, execCallback: () => {} });
+      await cheerpjInit({ version: 17, status: "none", overrideDocumentBase: "https://prathameshpowar1910.github.io/sde2-interview-prep/", execCallback: () => {} });
       initialized = true;
     }
     cheerpOSAddStringFile("/str/source.java", source);
