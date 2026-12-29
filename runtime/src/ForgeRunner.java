@@ -16,6 +16,7 @@ public final class ForgeRunner {
         PrintStream originalOut = System.out;
         PrintStream originalErr = System.err;
         InputStream originalIn = System.in;
+        ClassLoader originalContextLoader = Thread.currentThread().getContextClassLoader();
         try {
             int count = Integer.parseInt(args[0]);
             if (count < 1 || count > 10) throw new IllegalArgumentException("Invalid test count");
@@ -67,6 +68,7 @@ public final class ForgeRunner {
                     System.setIn(originalIn);
                     System.setOut(originalOut);
                     System.setErr(originalErr);
+                    Thread.currentThread().setContextClassLoader(originalContextLoader);
                 }
                 write("forge-status-" + i + ".txt", status);
                 write("forge-stdout-" + i + ".txt", stdout.toString(StandardCharsets.UTF_8));
@@ -79,6 +81,7 @@ public final class ForgeRunner {
             System.setIn(originalIn);
             System.setOut(originalOut);
             System.setErr(originalErr);
+            Thread.currentThread().setContextClassLoader(originalContextLoader);
         }
     }
 }
