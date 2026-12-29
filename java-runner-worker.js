@@ -97,8 +97,10 @@ self.onmessage = async (event) => {
     self.postMessage({ results });
   } catch (error) {
     const details = errorDetails(error);
+    const javaStage = await readText("/files/forge-stage.txt").catch(() => "No Java stage marker was written.");
     self.postMessage({
       error: details.message,
+      java_stage: javaStage,
       stack: details.stack,
       name: details.name,
       stage: stage
