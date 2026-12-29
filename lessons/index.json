@@ -78,6 +78,114 @@
           "label": "Define poison-event replay procedures and the metrics that reveal a stuck relay."
         }
       ]
+    },
+    {
+      "slug": "day-03-double-entry-ledger",
+      "day": 3,
+      "title": "Double-entry ledgers: modelling money movement safely",
+      "category": "Fintech · Data modelling",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-03-double-entry-ledger.md",
+      "summary": "Model journal transactions and postings with balancing invariants, atomic writes, idempotency and auditable corrections.",
+      "tags": [
+        "fintech",
+        "ledger",
+        "accounting",
+        "PostgreSQL",
+        "idempotency",
+        "data modelling"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Define debit and credit postings for a payment capture and refund."
+        },
+        {
+          "key": "b",
+          "label": "Explain how to enforce a balanced journal transaction at the database boundary."
+        },
+        {
+          "key": "c",
+          "label": "Design idempotency and correction flows using compensating transactions."
+        },
+        {
+          "key": "d",
+          "label": "Compare derived balances with transactionally maintained balance projections."
+        }
+      ]
+    },
+    {
+      "slug": "day-04-payment-reconciliation",
+      "day": 4,
+      "title": "Payment reconciliation: resolving mismatched and unknown outcomes",
+      "category": "Fintech · Reliability",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-04-payment-reconciliation.md",
+      "summary": "Compare internal payment records with provider and bank evidence, resolve unknown outcomes and make exception handling repeatable.",
+      "tags": [
+        "fintech",
+        "reconciliation",
+        "settlement",
+        "webhooks",
+        "unknown outcomes",
+        "audit"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Design stable matching keys for provider settlement records."
+        },
+        {
+          "key": "b",
+          "label": "Model an idempotent reconciliation run and exception lifecycle."
+        },
+        {
+          "key": "c",
+          "label": "Resolve an UNKNOWN capture without blindly submitting a new payment."
+        },
+        {
+          "key": "d",
+          "label": "Define exception metrics, escalation thresholds and approval controls."
+        }
+      ]
+    },
+    {
+      "slug": "day-05-concurrency-inventory",
+      "day": 5,
+      "title": "Concurrency control: preventing overselling and lost updates",
+      "category": "Backend · Databases",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-05-concurrency-inventory.md",
+      "summary": "Protect business invariants under concurrent requests using conditional updates, optimistic and pessimistic locking, and safe retries.",
+      "tags": [
+        "concurrency",
+        "database transactions",
+        "locking",
+        "isolation levels",
+        "idempotency",
+        "PostgreSQL"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "State the invariant for a limited-inventory reservation endpoint."
+        },
+        {
+          "key": "b",
+          "label": "Compare conditional updates, optimistic locking and pessimistic locking."
+        },
+        {
+          "key": "c",
+          "label": "Explain when serializable isolation can abort and how to retry safely."
+        },
+        {
+          "key": "d",
+          "label": "Combine concurrency control with idempotency for retried reservation requests."
+        }
+      ]
     }
   ]
 }
