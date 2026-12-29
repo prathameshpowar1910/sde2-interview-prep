@@ -186,6 +186,113 @@
           "label": "Combine concurrency control with idempotency for retried reservation requests."
         }
       ]
+    },
+    {
+      "slug": "day-06-spring-transaction-boundaries",
+      "day": 6,
+      "title": "Spring transaction boundaries: making business operations atomic",
+      "category": "Backend · Spring & databases",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-06-spring-transaction-boundaries.md",
+      "summary": "Choose service-layer transaction boundaries and reason about Spring proxies, propagation, rollback rules and remote calls.",
+      "tags": [
+        "Spring Boot",
+        "transactions",
+        "propagation",
+        "rollback",
+        "service design"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Identify the database writes that must commit together in a transfer operation."
+        },
+        {
+          "key": "b",
+          "label": "Explain self-invocation and why proxy-based transaction advice is bypassed."
+        },
+        {
+          "key": "c",
+          "label": "Compare REQUIRED and REQUIRES_NEW with a failure example."
+        },
+        {
+          "key": "d",
+          "label": "Redesign a payment provider call so a slow network request does not hold database locks."
+        }
+      ]
+    },
+    {
+      "slug": "day-07-kafka-consumer-reliability",
+      "day": 7,
+      "title": "Kafka consumer reliability: duplicates, ordering and replay",
+      "category": "Distributed systems · Messaging",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-07-kafka-consumer-reliability.md",
+      "summary": "Build consumers that tolerate duplicate delivery, offset failures, rebalances, out-of-order events and safe replay.",
+      "tags": [
+        "Kafka",
+        "consumers",
+        "idempotency",
+        "offsets",
+        "ordering",
+        "dead-letter queue"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Design an event deduplication table and transaction boundary."
+        },
+        {
+          "key": "b",
+          "label": "Explain why committing offsets before database work can lose events."
+        },
+        {
+          "key": "c",
+          "label": "Choose a partition key and preserve per-account ordering."
+        },
+        {
+          "key": "d",
+          "label": "Design retry, DLQ and replay controls for poison messages."
+        }
+      ]
+    },
+    {
+      "slug": "day-08-resilience-timeouts-retries",
+      "day": 8,
+      "title": "Resilience engineering: timeouts, retries and circuit breakers",
+      "category": "Backend · Reliability",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-08-resilience-timeouts-retries.md",
+      "summary": "Protect services from failing dependencies with bounded timeouts, safe retries, backoff, circuit breakers, bulkheads and observability.",
+      "tags": [
+        "resilience",
+        "timeouts",
+        "retries",
+        "circuit breaker",
+        "bulkhead",
+        "observability"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Define an end-to-end timeout budget for a payment provider call."
+        },
+        {
+          "key": "b",
+          "label": "Classify retryable failures and explain when retries are unsafe."
+        },
+        {
+          "key": "c",
+          "label": "Compare circuit breakers, bulkheads and bounded queues."
+        },
+        {
+          "key": "d",
+          "label": "Define metrics and an operator runbook for a failing dependency."
+        }
+      ]
     }
   ]
 }
