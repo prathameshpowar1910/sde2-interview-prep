@@ -1,118 +1,53 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090e18"><title>Java Workspace · FORGE</title>
+<meta name="theme-color" content="#090e18"><title>Java Practice Workspace · FORGE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090e18;--panel:#111a29;--panel2:#0d1726;--line:#2a3b55;--text:#e8effb;--muted:#9aa9bf;--blue:#8baaff;--green:#8de1bd;--amber:#f2c77f;--red:#f0a4b4}
+:root{color-scheme:dark;--bg:#090e18;--panel:#111a29;--panel2:#0d1726;--line:#2a3b55;--text:#e8effb;--muted:#9aa9bf;--blue:#8baaff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b2b48 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.6 Inter,sans-serif}
-a{color:inherit;text-decoration:none}.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1220ed;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:1px}.brand span{color:var(--blue);margin-right:8px}.top-actions{display:flex;gap:14px;align-items:center}.muted{color:var(--muted);font-size:11px}
-main{max-width:1500px;margin:auto;padding:25px 22px 60px}.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--blue);font-weight:850}.head h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:5px 0}.head p{margin:0;color:var(--muted);font-size:12px}.pill{padding:7px 10px;border:1px solid #344966;border-radius:99px;color:#bfd0ef;font-size:10px;white-space:nowrap}
-.workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:14px;align-items:start}.panel{background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head strong{font-size:12px}.toolbar{display:flex;gap:7px;align-items:center}.btn,select{border:1px solid #435979;background:#17263b;color:#e5edfa;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:750}.btn.primary{background:#7899ed;color:#07101e;border-color:#7899ed}.btn:disabled{opacity:.45;cursor:wait}
-#editor{height:490px;width:100%}.editor-fallback{width:100%;height:490px;resize:vertical;background:#080f1b;color:#dce7fa;border:0;padding:15px;font:12px/1.6 "JetBrains Mono",monospace;outline:none}
-.side{display:grid;gap:12px}.content{padding:14px 15px}.content h2{font-size:14px;margin:0 0 8px}.content p,.content li{font-size:11px;color:#aab9ce}.tests{display:grid;gap:8px}.test{padding:10px;border:1px solid #34445e;border-radius:9px;background:#101c2d}.test b{font-size:11px}.test pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:#b8c9e3;font:10px/1.5 "JetBrains Mono",monospace}
-.results{display:grid;gap:8px}.result{padding:10px;border:1px solid #34445e;border-radius:9px;background:#101c2d}.result-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800}.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}.result pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:#b8c9e3;font:10px/1.5 "JetBrains Mono",monospace}
-.notice{min-height:20px;color:var(--amber);font-size:11px;padding:0 2px}.history{display:grid;gap:7px}.history-row{display:flex;justify-content:space-between;gap:8px;padding:8px 9px;background:#101c2d;border:1px solid #2a3b55;border-radius:8px;font-size:10px}.history-row span:last-child{color:var(--muted)}
-@media(max-width:900px){.workspace{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .history-panel{grid-column:1/-1}}
-@media(max-width:600px){.top{padding:0 13px;height:56px}.top-actions{gap:8px}.top-actions .muted{display:none}main{padding:20px 12px 45px}.head{flex-direction:column}.side{grid-template-columns:1fr}#editor,.editor-fallback{height:430px}.panel-head{padding:10px}.btn,select{padding:7px 8px}.workspace{gap:10px}}
+a{color:inherit;text-decoration:none}.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1220ed;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:1px}.brand span{color:var(--blue);margin-right:8px}.muted{color:var(--muted);font-size:11px}
+main{max-width:1450px;margin:auto;padding:25px 22px 60px}.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--blue);font-weight:850}.head h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:5px 0}.head p{margin:0;color:var(--muted);font-size:12px}.pill{padding:7px 10px;border:1px solid #344966;border-radius:99px;color:#bfd0ef;font-size:10px;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:14px;align-items:start}.panel{background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head strong{font-size:12px}.toolbar{display:flex;gap:7px;align-items:center}.btn{border:1px solid #435979;background:#17263b;color:#e5edfa;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:750;cursor:pointer}.btn.primary{background:#7899ed;color:#07101e;border-color:#7899ed}
+#editor{height:560px;width:100%}.editor-fallback{width:100%;height:560px;resize:vertical;background:#080f1b;color:#dce7fa;border:0;padding:15px;font:12px/1.6 "JetBrains Mono",monospace;outline:none}
+.side{display:grid;gap:12px}.content{padding:14px 15px}.content h2{font-size:14px;margin:0 0 8px}.content p,.content li{font-size:11px;color:#aab9ce}.tests{display:grid;gap:8px}.test{padding:10px;border:1px solid #34445e;border-radius:9px;background:#101c2d}.test b{font-size:11px}.test pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:#b8c9e3;font:10px/1.5 "JetBrains Mono",monospace}.callout{padding:12px 14px;border:1px solid #344966;border-radius:10px;background:#101c2d;color:#b8c9e3;font-size:11px}.callout strong{color:#e8effb}.notice{min-height:20px;color:#f2c77f;font-size:11px;padding:0 2px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .notes{grid-column:1/-1}}
+@media(max-width:600px){.top{padding:0 13px;height:56px}main{padding:20px 12px 45px}.head{flex-direction:column}.side{grid-template-columns:1fr}#editor,.editor-fallback{height:450px}.panel-head{padding:10px}.btn{padding:7px 8px}.workspace{gap:10px}}
 </style></head><body>
-<header class="top"><a class="brand" href="practice.html"><span>F.</span>FORGE / JAVA WORKSPACE</a><div class="top-actions"><span id="identity" class="muted">Guest · local execution available</span><a href="practice.html" class="muted">← Practice</a><button id="auth" class="btn">Continue with Google</button></div></header>
+<header class="top"><a class="brand" href="practice.html"><span>F.</span>FORGE / PRACTICE</a><a href="practice.html" class="muted">← Back to Practice</a></header>
 <main>
-<section class="head"><div><div class="eyebrow">HANDS-ON CODING</div><h1 id="title">Java Coding Workspace</h1><p id="subtitle">Compile and run Java 17 locally in your browser. No execution API or subscription.</p></div><span class="pill">Java 17 · runs on your device</span></section>
+<section class="head"><div><div class="eyebrow">HANDS-ON CODING</div><h1 id="title">Java Practice Workspace</h1><p id="subtitle">Write, edit, and copy your Java solution. Run it locally in your own IDE or Java environment.</p></div><span class="pill">Java · editor mode</span></section>
 <div class="workspace">
-<section class="panel"><div class="panel-head"><strong>Solution.java</strong><div class="toolbar"><button id="reset" class="btn">Reset starter</button><button id="run" class="btn primary">▶ Run tests</button></div></div><div id="editor"></div></section>
+<section class="panel"><div class="panel-head"><strong>Main.java</strong><div class="toolbar"><button id="reset" class="btn">Reset starter</button><button id="copy" class="btn primary">Copy code</button></div></div><div id="editor"></div></section>
 <aside class="side">
 <section class="panel"><div class="panel-head"><strong>Problem & test cases</strong><span class="muted" id="difficulty">—</span></div><div class="content"><h2 id="problem-title">Loading exercise…</h2><p id="prompt"></p><div id="tests" class="tests"></div></div></section>
-<section class="panel"><div class="panel-head"><strong>Execution results</strong><span id="run-state" class="muted">Not run yet</span></div><div class="content"><div id="results" class="results"><p class="muted">Run the test suite to see results here.</p></div></div></section>
-<section class="panel history-panel"><div class="panel-head"><strong>Your recent submissions</strong><span class="muted">Private to your account</span></div><div class="content"><div id="history" class="history"><p class="muted">Sign in to view saved submissions.</p></div></div></section>
+<section class="panel notes"><div class="panel-head"><strong>How to use this workspace</strong></div><div class="content"><div class="callout"><strong>Execution is currently disabled in FORGE.</strong><br><br>Use this editor to work on your solution, copy the code, and run it in your preferred Java IDE or local Java environment. The sample inputs and expected outputs remain available above for manual testing.</div><p>Suggested local setup: JDK 17 or newer and an IDE such as IntelliJ IDEA, Eclipse, or VS Code with Java support.</p></div></section>
 </aside></div><p id="notice" class="notice" role="status" aria-live="polite"></p>
-<p class="muted">Local execution: Java runs in a browser worker on your device. Avoid running code you do not understand. Browser resource limits are not a hardened server sandbox. Built with CheerpJ.</p><p class="muted">Java runtime by <a href="https://cheerpj.com/" target="_blank" rel="noopener">CheerpJ</a> · <a href="https://cheerpj.com/docs/licensing" target="_blank" rel="noopener">Community licence</a></p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
 <script>
-const SUPABASE_URL='https://mvqhlujifglpaazzlokw.supabase.co',SUPABASE_KEY='sb_publishable_9Kaf7cxRXuT3UtO7LvA7Og_WWbTcDtD';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let user=null,editor=null,exercise=null,starter='',tests=[],running=false;
+let editor=null,starter='';
 const id=new URLSearchParams(location.search).get('id')||'dsa-two-sum-unique-pairs';
 function notice(s){$('notice').textContent=s;}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function currentCode(){return editor?editor.getValue():($('editor').querySelector('textarea')?.value||'');}
-function setCode(v){if(editor)editor.setValue(v);else {const area=$('editor').querySelector('textarea');if(area)area.value=v;}}
+function setCode(v){if(editor)editor.setValue(v);else{const area=$('editor').querySelector('textarea');if(area)area.value=v;}}
 function initEditor(){
  const host=$('editor');
  if(window.require){require.config({paths:{vs:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs'}});require(['vs/editor/editor.main'],()=>{editor=monaco.editor.create(host,{value:starter,language:'java',theme:'vs-dark',automaticLayout:true,minimap:{enabled:false},fontFamily:'JetBrains Mono',fontSize:13,scrollBeyondLastLine:false,wordWrap:'on',tabSize:4});});}
- else {host.innerHTML='<textarea class="editor-fallback" spellcheck="false" aria-label="Java source code"></textarea>';$('editor').value=starter;host.querySelector('textarea').value=starter;}
+ else{host.innerHTML='<textarea class="editor-fallback" spellcheck="false" aria-label="Java source code"></textarea>';host.querySelector('textarea').value=starter;}
 }
 async function loadExercise(){
  const response=await fetch('practice/index.json',{cache:'no-cache'});if(!response.ok)throw new Error('Could not load exercise catalogue.');
- const data=await response.json();exercise=data.exercises.find(x=>x.id===id);if(!exercise)throw new Error('Exercise not found.');
- if(!exercise.coding||exercise.coding.language!=='java'||!Array.isArray(exercise.coding.test_cases))throw new Error('This exercise does not have executable Java tests yet.');
- starter=exercise.coding.starter_code;tests=exercise.coding.test_cases.map(t=>({label:t.label,stdin:t.stdin,expected:t.expected_output}));
+ const data=await response.json();const exercise=data.exercises.find(x=>x.id===id);if(!exercise)throw new Error('Exercise not found.');
+ if(!exercise.coding||exercise.coding.language!=='java'||!Array.isArray(exercise.coding.test_cases))throw new Error('This exercise does not have Java starter code yet.');
+ starter=exercise.coding.starter_code;
  $('title').textContent=exercise.title;$('problem-title').textContent=exercise.title;$('prompt').textContent=exercise.prompt;$('difficulty').textContent=exercise.difficulty+' · '+exercise.topic;
- $('tests').innerHTML=tests.map((t,i)=>'<div class="test"><b>Test '+(i+1)+': '+escapeHtml(t.label)+'</b><pre>Input\n'+escapeHtml(t.stdin)+'\nExpected output\n'+escapeHtml(t.expected)+'</pre></div>').join('');
+ $('tests').innerHTML=exercise.coding.test_cases.map((t,i)=>'<div class="test"><b>Test '+(i+1)+': '+escapeHtml(t.label)+'</b><pre>Input\n'+escapeHtml(t.stdin)+'\nExpected output\n'+escapeHtml(t.expected_output)+'</pre></div>').join('');
  initEditor();
 }
-async function runOne(source,test,index){
- const {data,error}=await db.functions.invoke('run-java',{body:{exercise_id:id,test_case_index:index,source_code:source}});
- if(error)throw new Error(error.message||'Execution request failed.');
- if(data?.error)throw new Error(data.error+(data.detail?' · '+data.detail:''));
- return data;
-}
-function normalize(s){return String(s??'').replace(/\r/g,'').trim().split(/\s+/).join(' ');}
-async function runTests(){
- if(running)return;
- const source=currentCode();
- if(!source.trim()){notice('Write a Java solution first.');return;}
- if(source.length>30000){notice('Keep Java source under 30,000 characters.');return;}
- running=true;$('run').disabled=true;$('run-state').textContent='Starting browser Java runtime…';$('results').innerHTML='';
- notice('Starting Java 17 locally in a browser worker. The first run may take longer while the runtime loads.');
- const worker=new Worker(new URL('java-runner-worker.js',location.href));
- let timer;
- try{
-  const payload=await new Promise((resolve,reject)=>{
-   timer=setTimeout(()=>{worker.terminate();reject(new Error('Execution exceeded 90 seconds. The browser worker was stopped; you can safely start another run.'));},90000);
-   worker.onmessage=e=>{clearTimeout(timer);if(e.data?.error){console.error('FORGE Java worker failure',e.data);const detail=[e.data.error,'Stage: '+(e.data.stage||'unknown'),e.data.stack||''].filter(Boolean).join('\\n');reject(new Error(detail));}else resolve(e.data);};
-   worker.onerror=e=>{clearTimeout(timer);console.error('FORGE Java worker script error',e.message,e.filename,e.lineno,e.error);reject(new Error([e.message||'The browser Java worker failed.',e.filename||'',e.lineno?'Line: '+e.lineno:'',e.error?.stack||''].filter(Boolean).join('\\n')));};
-   worker.postMessage({source,tests:tests.map(t=>({stdin:t.stdin}))});
-  });
-  const rows=payload.results.map((result,i)=>{
-   const test=tests[i];
-   const compileError=result.status==='COMPILE_ERROR';
-   const runtimeError=result.status!=='OK'&&!compileError;
-   const ok=!compileError&&!runtimeError&&normalize(result.stdout)===normalize(test.expected);
-   return {label:test.label,verdict:compileError?'Compile error':runtimeError?'Runtime error':ok?'Passed':'Wrong answer',detail:compileError?(result.compile_output||'Compilation failed.'):(result.stderr||('Output: '+(result.stdout||'(empty)')+' · Expected: '+test.expected)),ok,stdout:result.stdout||'',stderr:result.stderr||'',compile:result.compile_output||''};
-  });
-  const allPassed=rows.length===tests.length&&rows.every(r=>r.ok);
-  $('results').innerHTML=rows.map(r=>'<div class="result"><div class="result-top"><span>'+escapeHtml(r.label)+'</span><span class="'+(r.ok?'ok':'bad')+'">'+escapeHtml(r.verdict)+'</span></div><pre>'+escapeHtml(r.detail||'')+'</pre></div>').join('');
-  $('run-state').textContent=allPassed?'All tests passed':'Needs attention';
-  const verdict=allPassed?'accepted':rows.some(r=>r.verdict==='Compile error')?'compile_error':rows.some(r=>r.verdict==='Runtime error')?'runtime_error':'wrong_answer';
-  if(user){
-   const {error:saveError}=await db.from('user_code_submissions').insert({user_id:user.id,exercise_id:id,language:'java',source_code:source,stdin:tests.map(t=>t.stdin).join('\n---\n'),expected_output:tests.map(t=>t.expected).join('\n---\n'),stdout:rows.map(r=>r.stdout).join('\n---\n'),stderr:rows.map(r=>r.stderr).join('\n---\n'),compile_output:rows.map(r=>r.compile).join('\n---\n'),verdict,execution_time_ms:null,memory_kb:null,passed:allPassed});
-   if(saveError)notice('Run finished locally, but cloud history could not be saved: '+saveError.message);
-   else notice(allPassed?'All visible tests passed. Your submission was saved to your account.':'Run completed locally. Your submission was saved; review the failing test.');
-   const {data:prior}=await db.from('user_practice_progress').select('attempts_count,notes,solved_at,status').eq('user_id',user.id).eq('exercise_id',id).maybeSingle();
-   await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:allPassed?'solved':(prior?.status==='solved'?'solved':'in_progress'),solved_at:allPassed?new Date().toISOString():(prior?.solved_at||null),last_attempt_at:new Date().toISOString(),attempts_count:(prior?.attempts_count||0)+1,notes:prior?.notes||''},{onConflict:'user_id,exercise_id'});
-   await loadHistory();
-  }else{
-   notice(allPassed?'All visible tests passed. Sign in only if you want to save this submission to your account.':'Execution finished locally. Sign in only if you want to save submission history.');
-  }
- }catch(e){
-  $('run-state').textContent='Execution failed';
-  notice(e.message||'Could not run Java locally.');
- }finally{
-  clearTimeout(timer);worker.terminate();running=false;$('run').disabled=false;
- }
-}
-async function loadHistory(){
- if(!user)return;
- const {data,error}=await db.from('user_code_submissions').select('id,verdict,passed,created_at,execution_time_ms').eq('user_id',user.id).eq('exercise_id',id).order('created_at',{ascending:false}).limit(8);
- if(error){$('history').innerHTML='<p class="muted">History unavailable: '+escapeHtml(error.message)+'</p>';return;}
- $('history').innerHTML=data?.length?data.map(x=>'<div class="history-row"><span class="'+(x.passed?'ok':'bad')+'">'+escapeHtml(x.verdict.replace('_',' '))+'</span><span>'+new Date(x.created_at).toLocaleString()+'</span></div>').join(''):'<p class="muted">No saved submissions yet.</p>';
-}
-$('run').addEventListener('click',runTests);$('reset').addEventListener('click',()=>{if(confirm('Reset your editor to the starter template?'))setCode(starter);});
-$('auth').addEventListener('click',async()=>{if(user){await db.auth.signOut();return;}const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)notice(error.message);});
-db.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{user=session?.user||null;$('identity').textContent=user?.email||'Guest · sign in to execute';$('auth').textContent=user?'Sign out':'Continue with Google';if(user)loadHistory();else $('history').innerHTML='<p class="muted">Sign in to view saved submissions.</p>';},0);});
-(async()=>{try{await loadExercise();const {data:{session}}=await db.auth.getSession();if(session?.user){user=session.user;$('identity').textContent=user.email||'Signed in';$('auth').textContent='Sign out';await loadHistory();}}catch(e){notice(e.message);}})();
+$('reset').addEventListener('click',()=>{if(confirm('Reset your editor to the starter template?'))setCode(starter);});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentCode());notice('Java code copied to clipboard.');}catch(e){notice('Clipboard access was blocked. Select and copy the code from the editor.');}});
+loadExercise().catch(e=>notice(e.message));
 </script></body></html>
