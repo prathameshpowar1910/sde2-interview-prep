@@ -16,9 +16,9 @@ main{max-width:1500px;margin:auto;padding:25px 22px 60px}.head{display:flex;just
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .history-panel{grid-column:1/-1}}
 @media(max-width:600px){.top{padding:0 13px;height:56px}.top-actions{gap:8px}.top-actions .muted{display:none}main{padding:20px 12px 45px}.head{flex-direction:column}.side{grid-template-columns:1fr}#editor,.editor-fallback{height:430px}.panel-head{padding:10px}.btn,select{padding:7px 8px}.workspace{gap:10px}}
 </style></head><body>
-<header class="top"><a class="brand" href="practice.html"><span>F.</span>FORGE / JAVA WORKSPACE</a><div class="top-actions"><span id="identity" class="muted">Guest · sign in to execute</span><a href="practice.html" class="muted">← Practice</a><button id="auth" class="btn">Continue with Google</button></div></header>
+<header class="top"><a class="brand" href="practice.html"><span>F.</span>FORGE / JAVA WORKSPACE</a><div class="top-actions"><span id="identity" class="muted">Guest · local execution available</span><a href="practice.html" class="muted">← Practice</a><button id="auth" class="btn">Continue with Google</button></div></header>
 <main>
-<section class="head"><div><div class="eyebrow">HANDS-ON CODING</div><h1 id="title">Java Coding Workspace</h1><p id="subtitle">Write Java, run isolated tests, inspect output and keep your submission history.</p></div><span class="pill">Java 17 · stdin/stdout</span></section>
+<section class="head"><div><div class="eyebrow">HANDS-ON CODING</div><h1 id="title">Java Coding Workspace</h1><p id="subtitle">Compile and run Java 17 locally in your browser. No execution API or subscription.</p></div><span class="pill">Java 17 · runs on your device</span></section>
 <div class="workspace">
 <section class="panel"><div class="panel-head"><strong>Solution.java</strong><div class="toolbar"><button id="reset" class="btn">Reset starter</button><button id="run" class="btn primary">▶ Run tests</button></div></div><div id="editor"></div></section>
 <aside class="side">
@@ -26,7 +26,7 @@ main{max-width:1500px;margin:auto;padding:25px 22px 60px}.head{display:flex;just
 <section class="panel"><div class="panel-head"><strong>Execution results</strong><span id="run-state" class="muted">Not run yet</span></div><div class="content"><div id="results" class="results"><p class="muted">Run the test suite to see results here.</p></div></div></section>
 <section class="panel history-panel"><div class="panel-head"><strong>Your recent submissions</strong><span class="muted">Private to your account</span></div><div class="content"><div id="history" class="history"><p class="muted">Sign in to view saved submissions.</p></div></div></section>
 </aside></div><p id="notice" class="notice" role="status" aria-live="polite"></p>
-<p class="muted">Safety: submitted code runs on a separate sandbox service with CPU and memory limits. Never put passwords, API keys or personal information in source code or input.</p>
+<p class="muted">Local execution: Java runs in a browser worker on your device. Avoid running code you do not understand. Browser resource limits are not a hardened server sandbox. Built with CheerpJ.</p><p class="muted">Java runtime by <a href="https://cheerpj.com/" target="_blank" rel="noopener">CheerpJ</a> · <a href="https://cheerpj.com/docs/licensing" target="_blank" rel="noopener">Community licence</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
@@ -38,8 +38,8 @@ let user=null,editor=null,exercise=null,starter='',tests=[],running=false;
 const id=new URLSearchParams(location.search).get('id')||'dsa-two-sum-unique-pairs';
 function notice(s){$('notice').textContent=s;}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function currentCode(){return editor?editor.getValue():$('editor').value;}
-function setCode(v){if(editor)editor.setValue(v);else $('editor').value=v;}
+function currentCode(){return editor?editor.getValue():($('editor').querySelector('textarea')?.value||'');}
+function setCode(v){if(editor)editor.setValue(v);else {const area=$('editor').querySelector('textarea');if(area)area.value=v;}}
 function initEditor(){
  const host=$('editor');
  if(window.require){require.config({paths:{vs:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs'}});require(['vs/editor/editor.main'],()=>{editor=monaco.editor.create(host,{value:starter,language:'java',theme:'vs-dark',automaticLayout:true,minimap:{enabled:false},fontFamily:'JetBrains Mono',fontSize:13,scrollBeyondLastLine:false,wordWrap:'on',tabSize:4});});}
@@ -62,34 +62,48 @@ async function runOne(source,test,index){
 }
 function normalize(s){return String(s??'').replace(/\r/g,'').trim().split(/\s+/).join(' ');}
 async function runTests(){
- if(running)return;if(!user){notice('Sign in with Google before running code. Your editor remains available in guest mode.');return;}
- const source=currentCode();if(!source.trim()){notice('Write a Java solution first.');return;}
- running=true;$('run').disabled=true;$('run-state').textContent='Running…';$('results').innerHTML='';notice('Submitting test cases to the isolated Java runner…');
- const rows=[];let allPassed=true;
+ if(running)return;
+ const source=currentCode();
+ if(!source.trim()){notice('Write a Java solution first.');return;}
+ if(source.length>30000){notice('Keep Java source under 30,000 characters.');return;}
+ running=true;$('run').disabled=true;$('run-state').textContent='Starting browser Java runtime…';$('results').innerHTML='';
+ notice('Starting Java 17 locally in a browser worker. The first run may take longer while the runtime loads.');
+ const worker=new Worker(new URL('java-runner-worker.js',location.href));
+ let timer;
  try{
-  for(let i=0;i<tests.length;i++){
-   const test=tests[i];let result;
-   try{result=await runOne(source,test,i);}catch(e){allPassed=false;rows.push({label:test.label,verdict:'Runner error',detail:e.message,ok:false});break;}
-   const status=result.status?.description||result.status?.id||'Unknown';
-   const compile=result.compile_output||'',stderr=result.stderr||'',stdout=result.stdout||'';
-   const compileError=/compile/i.test(status)||!!compile;
-   const runtimeError=/runtime|time limit|memory limit/i.test(status);
-   const ok=!compileError&&!runtimeError&&result.passed===true;
-   if(!ok)allPassed=false;
-   rows.push({label:test.label,verdict:compileError?'Compile error':runtimeError?status:(ok?'Passed':'Wrong answer'),detail:compile||stderr||('Output: '+(stdout||'(empty)')+' · Expected: '+(result.expected_output||test.expected)),ok,time:result.time,memory:result.memory,stdout,stderr,compile});
-   if(compileError||runtimeError)break;
-  }
-  $('results').innerHTML=rows.map(r=>'<div class="result"><div class="result-top"><span>'+escapeHtml(r.label)+'</span><span class="'+(r.ok?'ok':'bad')+'">'+escapeHtml(r.verdict)+'</span></div><pre>'+escapeHtml(r.detail||'')+(r.time?'\nTime: '+r.time+' s':'')+(r.memory?'\nMemory: '+r.memory+' KB':'')+'</pre></div>').join('');
+  const payload=await new Promise((resolve,reject)=>{
+   timer=setTimeout(()=>{worker.terminate();reject(new Error('Execution exceeded 90 seconds. The browser worker was stopped; you can safely start another run.'));},90000);
+   worker.onmessage=e=>{clearTimeout(timer);e.data?.error?reject(new Error(e.data.error)):resolve(e.data);};
+   worker.onerror=e=>{clearTimeout(timer);reject(new Error(e.message||'The browser Java worker failed.'));};
+   worker.postMessage({source,tests:tests.map(t=>({stdin:t.stdin}))});
+  });
+  const rows=payload.results.map((result,i)=>{
+   const test=tests[i];
+   const compileError=result.status==='COMPILE_ERROR';
+   const runtimeError=result.status!=='OK'&&!compileError;
+   const ok=!compileError&&!runtimeError&&normalize(result.stdout)===normalize(test.expected);
+   return {label:test.label,verdict:compileError?'Compile error':runtimeError?'Runtime error':ok?'Passed':'Wrong answer',detail:compileError?(result.compile_output||'Compilation failed.'):(result.stderr||('Output: '+(result.stdout||'(empty)')+' · Expected: '+test.expected)),ok,stdout:result.stdout||'',stderr:result.stderr||'',compile:result.compile_output||''};
+  });
+  const allPassed=rows.length===tests.length&&rows.every(r=>r.ok);
+  $('results').innerHTML=rows.map(r=>'<div class="result"><div class="result-top"><span>'+escapeHtml(r.label)+'</span><span class="'+(r.ok?'ok':'bad')+'">'+escapeHtml(r.verdict)+'</span></div><pre>'+escapeHtml(r.detail||'')+'</pre></div>').join('');
   $('run-state').textContent=allPassed?'All tests passed':'Needs attention';
-  const last=rows[rows.length-1]||{};
-  const verdict=allPassed?'accepted':rows.some(r=>r.verdict==='Compile error')?'compile_error':rows.some(r=>/time limit/i.test(r.verdict))?'time_limit':rows.some(r=>r.verdict==='Runner error')?'runner_error':rows.some(r=>r.verdict==='Wrong answer')?'wrong_answer':'runtime_error';
-  const {error:saveError}=await db.from('user_code_submissions').insert({user_id:user.id,exercise_id:id,language:'java',source_code:source,stdin:tests.map(t=>t.stdin).join('\n---\n'),expected_output:tests.map(t=>t.expected).join('\n---\n'),stdout:rows.map(r=>r.stdout||'').join('\n---\n'),stderr:rows.map(r=>r.stderr||'').join('\n---\n'),compile_output:rows.map(r=>r.compile||'').join('\n---\n'),verdict,execution_time_ms:last.time?Number(last.time)*1000:null,memory_kb:last.memory?Number(last.memory):null,passed:allPassed});
-  if(saveError)notice('Run finished, but submission history could not be saved: '+saveError.message);
-  else notice(allPassed?'Great work — all visible tests passed and the submission was saved.':'Submission saved. Review the failing test and try again.');
-  {const {data:prior}=await db.from('user_practice_progress').select('attempts_count,notes,solved_at').eq('user_id',user.id).eq('exercise_id',id).maybeSingle();await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:allPassed?'solved':(prior?.status==='solved'?'solved':'in_progress'),solved_at:allPassed?new Date().toISOString():(prior?.solved_at||null),last_attempt_at:new Date().toISOString(),attempts_count:(prior?.attempts_count||0)+1,notes:prior?.notes||''},{onConflict:'user_id,exercise_id'});}
-  await loadHistory();
- }catch(e){$('run-state').textContent='Execution failed';notice(e.message||'Could not run the tests.');}
- finally{running=false;$('run').disabled=false;}
+  const verdict=allPassed?'accepted':rows.some(r=>r.verdict==='Compile error')?'compile_error':rows.some(r=>r.verdict==='Runtime error')?'runtime_error':'wrong_answer';
+  if(user){
+   const {error:saveError}=await db.from('user_code_submissions').insert({user_id:user.id,exercise_id:id,language:'java',source_code:source,stdin:tests.map(t=>t.stdin).join('\n---\n'),expected_output:tests.map(t=>t.expected).join('\n---\n'),stdout:rows.map(r=>r.stdout).join('\n---\n'),stderr:rows.map(r=>r.stderr).join('\n---\n'),compile_output:rows.map(r=>r.compile).join('\n---\n'),verdict,execution_time_ms:null,memory_kb:null,passed:allPassed});
+   if(saveError)notice('Run finished locally, but cloud history could not be saved: '+saveError.message);
+   else notice(allPassed?'All visible tests passed. Your submission was saved to your account.':'Run completed locally. Your submission was saved; review the failing test.');
+   const {data:prior}=await db.from('user_practice_progress').select('attempts_count,notes,solved_at,status').eq('user_id',user.id).eq('exercise_id',id).maybeSingle();
+   await db.from('user_practice_progress').upsert({user_id:user.id,exercise_id:id,status:allPassed?'solved':(prior?.status==='solved'?'solved':'in_progress'),solved_at:allPassed?new Date().toISOString():(prior?.solved_at||null),last_attempt_at:new Date().toISOString(),attempts_count:(prior?.attempts_count||0)+1,notes:prior?.notes||''},{onConflict:'user_id,exercise_id'});
+   await loadHistory();
+  }else{
+   notice(allPassed?'All visible tests passed. Sign in only if you want to save this submission to your account.':'Execution finished locally. Sign in only if you want to save submission history.');
+  }
+ }catch(e){
+  $('run-state').textContent='Execution failed';
+  notice(e.message||'Could not run Java locally.');
+ }finally{
+  clearTimeout(timer);worker.terminate();running=false;$('run').disabled=false;
+ }
 }
 async function loadHistory(){
  if(!user)return;
