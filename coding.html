@@ -73,8 +73,8 @@ async function runTests(){
  try{
   const payload=await new Promise((resolve,reject)=>{
    timer=setTimeout(()=>{worker.terminate();reject(new Error('Execution exceeded 90 seconds. The browser worker was stopped; you can safely start another run.'));},90000);
-   worker.onmessage=e=>{clearTimeout(timer);e.data?.error?reject(new Error(e.data.error)):resolve(e.data);};
-   worker.onerror=e=>{clearTimeout(timer);reject(new Error(e.message||'The browser Java worker failed.'));};
+   worker.onmessage=e=>{clearTimeout(timer);if(e.data?.error){console.error('FORGE Java worker failure',e.data);const detail=[e.data.error,'Stage: '+(e.data.stage||'unknown'),e.data.stack||''].filter(Boolean).join('\\n');reject(new Error(detail));}else resolve(e.data);};
+   worker.onerror=e=>{clearTimeout(timer);console.error('FORGE Java worker script error',e.message,e.filename,e.lineno,e.error);reject(new Error([e.message||'The browser Java worker failed.',e.filename||'',e.lineno?'Line: '+e.lineno:'',e.error?.stack||''].filter(Boolean).join('\\n')));};
    worker.postMessage({source,tests:tests.map(t=>({stdin:t.stdin}))});
   });
   const rows=payload.results.map((result,i)=>{
