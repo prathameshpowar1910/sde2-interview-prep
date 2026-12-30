@@ -335,6 +335,385 @@
           "label": "Define cache correctness, freshness and capacity metrics for production."
         }
       ]
+    },
+    {
+      "slug": "day-10-java-object-model",
+      "day": 10,
+      "title": "Java object model: classes, records, interfaces and composition",
+      "category": "Java · Core CS",
+      "difficulty": "Intermediate",
+      "duration_minutes": 22,
+      "file": "lessons/day-10-java-object-model.md",
+      "summary": "Understand Java reference types, object identity, records, interfaces and composition when modelling production domains.",
+      "tags": [
+        "Java",
+        "OOP",
+        "classes",
+        "records",
+        "interfaces",
+        "composition"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Model a payment instruction as an immutable value and explain which fields belong in its identity."
+        },
+        {
+          "key": "b",
+          "label": "Choose between an interface, abstract class and record for a provider response contract."
+        },
+        {
+          "key": "c",
+          "label": "Explain why two references can point to the same object and how aliasing can create surprising mutations."
+        }
+      ]
+    },
+    {
+      "slug": "day-11-oop-solid-dependency-inversion",
+      "day": 11,
+      "title": "OOP, SOLID and dependency inversion in production code",
+      "category": "Java · Core CS",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-11-oop-solid-dependency-inversion.md",
+      "summary": "Apply encapsulation, polymorphism and SOLID principles to evolving backend services without over-engineering.",
+      "tags": [
+        "Java",
+        "OOP",
+        "SOLID",
+        "dependency inversion",
+        "design"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Refactor a payment service with provider-specific conditionals into a replaceable design."
+        },
+        {
+          "key": "b",
+          "label": "Give an example where an interface adds indirection without useful flexibility."
+        },
+        {
+          "key": "c",
+          "label": "Explain how the Liskov Substitution Principle applies to a retrying provider adapter."
+        }
+      ]
+    },
+    {
+      "slug": "day-12-java-collections-complexity",
+      "day": 12,
+      "title": "Collections framework: hash maps, sets, queues and complexity",
+      "category": "Java · Core CS",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-12-java-collections-complexity.md",
+      "summary": "Choose Java collections based on lookup, ordering, concurrency and memory trade-offs, and understand their expected complexity.",
+      "tags": [
+        "Java",
+        "Collections",
+        "HashMap",
+        "HashSet",
+        "Queue",
+        "Big O"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Choose collections for deduplicating webhook event IDs while preserving arrival order."
+        },
+        {
+          "key": "b",
+          "label": "Explain why a mutable object used as a HashMap key can become unreachable by lookup."
+        },
+        {
+          "key": "c",
+          "label": "Compare ArrayDeque, PriorityQueue and LinkedList for a FIFO work queue."
+        }
+      ]
+    },
+    {
+      "slug": "day-13-generics-immutability-object-contracts",
+      "day": 13,
+      "title": "Generics, immutability, equals and hashCode contracts",
+      "category": "Java · Core CS",
+      "difficulty": "Intermediate",
+      "duration_minutes": 24,
+      "file": "lessons/day-13-generics-immutability-object-contracts.md",
+      "summary": "Use Java generics safely and design immutable value objects with correct equality and hashing behaviour.",
+      "tags": [
+        "Java",
+        "Generics",
+        "immutability",
+        "equals",
+        "hashCode",
+        "type safety"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Explain why List<Integer> cannot be assigned to List<Number> and use a wildcard for a producer."
+        },
+        {
+          "key": "b",
+          "label": "Design equals and hashCode for a composite merchant reference value object."
+        },
+        {
+          "key": "c",
+          "label": "Identify the risk of returning a mutable internal list from a getter."
+        }
+      ]
+    },
+    {
+      "slug": "day-14-java-exceptions-resource-management",
+      "day": 14,
+      "title": "Exceptions, resource management and modern Java features",
+      "category": "Java · Core CS",
+      "difficulty": "Intermediate",
+      "duration_minutes": 23,
+      "file": "lessons/day-14-java-exceptions-resource-management.md",
+      "summary": "Design meaningful exception boundaries, manage resources safely and use modern Java language features deliberately.",
+      "tags": [
+        "Java",
+        "exceptions",
+        "try-with-resources",
+        "streams",
+        "Optional",
+        "records"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Design exception mapping for validation failure, dependency timeout and unexpected internal failure."
+        },
+        {
+          "key": "b",
+          "label": "Explain why catching Exception and returning null is dangerous."
+        },
+        {
+          "key": "c",
+          "label": "Show how try-with-resources behaves when both the body and close operation fail."
+        }
+      ]
+    },
+    {
+      "slug": "day-15-java-api-design-streams-optional",
+      "day": 15,
+      "title": "Java API design: streams, Optional and functional interfaces",
+      "category": "Java · Core CS",
+      "difficulty": "Intermediate",
+      "duration_minutes": 24,
+      "file": "lessons/day-15-java-api-design-streams-optional.md",
+      "summary": "Design expressive Java APIs with functional interfaces, streams, Optional and clear contracts around side effects.",
+      "tags": [
+        "Java",
+        "Streams",
+        "Optional",
+        "functional interfaces",
+        "API design"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Refactor a nested collection loop into a readable stream pipeline without hiding side effects."
+        },
+        {
+          "key": "b",
+          "label": "Choose between Optional, nullable return and a domain result type for a payment lookup."
+        },
+        {
+          "key": "c",
+          "label": "Define a functional interface for a retry policy and explain why its contract should be deterministic."
+        }
+      ]
+    },
+    {
+      "slug": "day-16-jvm-memory-object-lifecycle",
+      "day": 16,
+      "title": "JVM memory model: heap, stack, metaspace and object lifecycle",
+      "category": "JVM · Performance",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-16-jvm-memory-object-lifecycle.md",
+      "summary": "Understand JVM runtime memory areas, object allocation, references, class metadata and common memory failure patterns.",
+      "tags": [
+        "JVM",
+        "heap",
+        "stack",
+        "metaspace",
+        "memory",
+        "Java"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Explain where local variables, object instances and class metadata are conceptually managed."
+        },
+        {
+          "key": "b",
+          "label": "Diagnose a memory leak caused by an unbounded static map of request identifiers."
+        },
+        {
+          "key": "c",
+          "label": "Explain why a StackOverflowError and OutOfMemoryError indicate different resource failures."
+        }
+      ]
+    },
+    {
+      "slug": "day-17-garbage-collection-memory-pressure",
+      "day": 17,
+      "title": "Garbage collection: generations, pauses and memory pressure",
+      "category": "JVM · Performance",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-17-garbage-collection-memory-pressure.md",
+      "summary": "Understand garbage collection goals, generational behaviour, pause trade-offs and practical investigation of memory pressure.",
+      "tags": [
+        "JVM",
+        "Garbage collection",
+        "GC logs",
+        "latency",
+        "performance"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Interpret a pattern of frequent young collections and rising old-generation occupancy."
+        },
+        {
+          "key": "b",
+          "label": "Explain why low average GC pause time can coexist with poor tail latency."
+        },
+        {
+          "key": "c",
+          "label": "Propose evidence to collect before changing heap size or collector settings."
+        }
+      ]
+    },
+    {
+      "slug": "day-18-java-memory-model-happens-before",
+      "day": 18,
+      "title": "Java Memory Model: visibility, happens-before and safe publication",
+      "category": "Java · Concurrency",
+      "difficulty": "Intermediate",
+      "duration_minutes": 27,
+      "file": "lessons/day-18-java-memory-model-happens-before.md",
+      "summary": "Reason about visibility, ordering, atomicity and safe publication using the Java Memory Model and happens-before relationships.",
+      "tags": [
+        "Java",
+        "JMM",
+        "happens-before",
+        "volatile",
+        "visibility",
+        "concurrency"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Explain why a non-volatile stop flag may not be observed promptly by another thread."
+        },
+        {
+          "key": "b",
+          "label": "Identify the race in a shared check-then-act operation and propose a correct solution."
+        },
+        {
+          "key": "c",
+          "label": "Explain why final fields help safe construction but do not make an object deeply immutable."
+        }
+      ]
+    },
+    {
+      "slug": "day-19-java-threads-executors-futures",
+      "day": 19,
+      "title": "Threads, executors, futures and bounded task execution",
+      "category": "Java · Concurrency",
+      "difficulty": "Intermediate",
+      "duration_minutes": 26,
+      "file": "lessons/day-19-java-threads-executors-futures.md",
+      "summary": "Manage concurrent work with executors, bounded queues, futures, cancellation and explicit resource limits.",
+      "tags": [
+        "Java",
+        "Threads",
+        "ExecutorService",
+        "Future",
+        "thread pools",
+        "backpressure"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Choose an executor policy for short CPU-bound tasks and justify its size."
+        },
+        {
+          "key": "b",
+          "label": "Explain how an unbounded executor queue can cause memory pressure and rising latency."
+        },
+        {
+          "key": "c",
+          "label": "Design timeout and cancellation behaviour for a task that calls a remote dependency."
+        }
+      ]
+    },
+    {
+      "slug": "day-20-java-synchronization-locks-atomics",
+      "day": 20,
+      "title": "Synchronization, locks, atomics and concurrent collections",
+      "category": "Java · Concurrency",
+      "difficulty": "Intermediate",
+      "duration_minutes": 27,
+      "file": "lessons/day-20-java-synchronization-locks-atomics.md",
+      "summary": "Choose among monitors, explicit locks, atomic variables and concurrent collections for safe shared-state coordination.",
+      "tags": [
+        "Java",
+        "synchronization",
+        "ReentrantLock",
+        "AtomicLong",
+        "ConcurrentHashMap"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Choose a lock strategy for updating two related in-memory fields as one invariant."
+        },
+        {
+          "key": "b",
+          "label": "Compare AtomicLong and LongAdder for exact sequence numbers versus high-volume metrics."
+        },
+        {
+          "key": "c",
+          "label": "Explain why ConcurrentHashMap does not make a read-check-write business workflow atomic."
+        }
+      ]
+    },
+    {
+      "slug": "day-21-completablefuture-async-composition",
+      "day": 21,
+      "title": "CompletableFuture and asynchronous composition",
+      "category": "Java · Concurrency",
+      "difficulty": "Intermediate",
+      "duration_minutes": 27,
+      "file": "lessons/day-21-completablefuture-async-composition.md",
+      "summary": "Compose asynchronous operations with CompletableFuture while controlling executors, errors, timeouts and cancellation.",
+      "tags": [
+        "Java",
+        "CompletableFuture",
+        "async",
+        "Executor",
+        "concurrency"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Compose two independent read calls in parallel and combine their results."
+        },
+        {
+          "key": "b",
+          "label": "Explain why thenApply and thenCompose differ when the next operation is asynchronous."
+        },
+        {
+          "key": "c",
+          "label": "Design error handling and timeout behaviour for an aggregate endpoint with two dependencies."
+        }
+      ]
     }
   ]
 }
