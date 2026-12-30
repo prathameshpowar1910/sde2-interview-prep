@@ -1,0 +1,737 @@
+{
+  "version": 1,
+  "title": "FORGE 90-Day SDE-2 Backend Engineering Roadmap",
+  "duration_days": 90,
+  "weekly_commitment": "Flexible study units; aim for six focused learning sessions and one review or practice session each week.",
+  "days": [
+    {
+      "day": 1,
+      "week": 1,
+      "title": "Payment idempotency: preventing duplicate operations under retries",
+      "track": "Fintech & Payments",
+      "type": "Existing lesson",
+      "outcome": "Design stable operation identity, deduplication and unknown-outcome handling.",
+      "existing_lesson_slug": "day-01-payment-idempotency"
+    },
+    {
+      "day": 2,
+      "week": 1,
+      "title": "Transactional outbox: reliable event publication without dual writes",
+      "track": "Distributed Systems",
+      "type": "Existing lesson",
+      "outcome": "Explain atomic event intent, relay delivery and idempotent consumption.",
+      "existing_lesson_slug": "day-02-transactional-outbox"
+    },
+    {
+      "day": 3,
+      "week": 1,
+      "title": "Double-entry ledgers: modelling money movement safely",
+      "track": "Fintech & Payments",
+      "type": "Existing lesson",
+      "outcome": "Model balanced postings, immutable journals and compensating corrections.",
+      "existing_lesson_slug": "day-03-double-entry-ledger"
+    },
+    {
+      "day": 4,
+      "week": 1,
+      "title": "Payment reconciliation: resolving mismatched and unknown outcomes",
+      "track": "Fintech & Payments",
+      "type": "Existing lesson",
+      "outcome": "Design matching, exception workflows and reconciliation evidence.",
+      "existing_lesson_slug": "day-04-payment-reconciliation"
+    },
+    {
+      "day": 5,
+      "week": 1,
+      "title": "Concurrency control: preventing overselling and lost updates",
+      "track": "Databases & Concurrency",
+      "type": "Existing lesson",
+      "outcome": "Protect invariants with atomic updates and appropriate locking.",
+      "existing_lesson_slug": "day-05-concurrency-inventory"
+    },
+    {
+      "day": 6,
+      "week": 1,
+      "title": "Spring transaction boundaries: making business operations atomic",
+      "track": "Java & Spring",
+      "type": "Existing lesson",
+      "outcome": "Explain proxies, propagation, rollback and remote-call boundaries.",
+      "existing_lesson_slug": "day-06-spring-transaction-boundaries"
+    },
+    {
+      "day": 7,
+      "week": 1,
+      "title": "Kafka consumer reliability: duplicates, ordering and replay",
+      "track": "Distributed Systems",
+      "type": "Existing lesson",
+      "outcome": "Design deduplication, offset handling, ordering and replay.",
+      "existing_lesson_slug": "day-07-kafka-consumer-reliability"
+    },
+    {
+      "day": 8,
+      "week": 2,
+      "title": "Resilience engineering: timeouts, retries and circuit breakers",
+      "track": "Distributed Systems",
+      "type": "Existing lesson",
+      "outcome": "Build bounded failure handling and dependency isolation.",
+      "existing_lesson_slug": "day-08-resilience-timeouts-retries"
+    },
+    {
+      "day": 9,
+      "week": 2,
+      "title": "Distributed caching: cache-aside, invalidation and stampede control",
+      "track": "Distributed Systems",
+      "type": "Existing lesson",
+      "outcome": "Define freshness, invalidation, stampede protection and cache failure policy.",
+      "existing_lesson_slug": "day-09-distributed-caching"
+    },
+    {
+      "day": 10,
+      "week": 2,
+      "title": "Java object model: classes, records, interfaces and composition",
+      "track": "Java & Core CS",
+      "type": "Lesson",
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+    },
+    {
+      "day": 11,
+      "week": 2,
+      "title": "OOP, SOLID and dependency inversion in production code",
+      "track": "Java & Core CS",
+      "type": "Lesson",
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+    },
+    {
+      "day": 12,
+      "week": 2,
+      "title": "Collections framework: hash maps, sets, queues and complexity",
+      "track": "Java & Core CS",
+      "type": "Lesson",
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+    },
+    {
+      "day": 13,
+      "week": 2,
+      "title": "Generics, immutability, equals and hashCode contracts",
+      "track": "Java & Core CS",
+      "type": "Lesson",
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+    },
+    {
+      "day": 14,
+      "week": 2,
+      "title": "Exceptions, resource management and modern Java features",
+      "track": "Java & Core CS",
+      "type": "Lesson",
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+    },
+    {
+      "day": 15,
+      "week": 3,
+      "title": "Java API design: streams, Optional and functional interfaces",
+      "track": "Java & Core CS",
+      "type": "Lesson",
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+    },
+    {
+      "day": 16,
+      "week": 3,
+      "title": "JVM memory model: heap, stack, metaspace and object lifecycle",
+      "track": "JVM & Concurrency",
+      "type": "Lesson",
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+    },
+    {
+      "day": 17,
+      "week": 3,
+      "title": "Garbage collection: generations, pauses and memory pressure",
+      "track": "JVM & Concurrency",
+      "type": "Lesson",
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+    },
+    {
+      "day": 18,
+      "week": 3,
+      "title": "Java Memory Model: visibility, happens-before and safe publication",
+      "track": "JVM & Concurrency",
+      "type": "Lesson",
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+    },
+    {
+      "day": 19,
+      "week": 3,
+      "title": "Threads, executors, futures and bounded task execution",
+      "track": "JVM & Concurrency",
+      "type": "Lesson",
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+    },
+    {
+      "day": 20,
+      "week": 3,
+      "title": "Synchronization, locks, atomics and concurrent collections",
+      "track": "JVM & Concurrency",
+      "type": "Lesson",
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+    },
+    {
+      "day": 21,
+      "week": 3,
+      "title": "CompletableFuture and asynchronous composition",
+      "track": "JVM & Concurrency",
+      "type": "Lesson",
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+    },
+    {
+      "day": 22,
+      "week": 4,
+      "title": "Spring container: beans, scopes, lifecycle and dependency injection",
+      "track": "Java & Spring",
+      "type": "Lesson",
+      "outcome": "Trace framework behaviour and build secure, testable service boundaries."
+    },
+    {
+      "day": 23,
+      "week": 4,
+      "title": "Spring Boot auto-configuration and conditional beans",
+      "track": "Java & Spring",
+      "type": "Lesson",
+      "outcome": "Trace framework behaviour and build secure, testable service boundaries."
+    },
+    {
+      "day": 24,
+      "week": 4,
+      "title": "Spring MVC request lifecycle, filters, interceptors and validation",
+      "track": "Java & Spring",
+      "type": "Lesson",
+      "outcome": "Trace framework behaviour and build secure, testable service boundaries."
+    },
+    {
+      "day": 25,
+      "week": 4,
+      "title": "Spring Data, persistence context and Hibernate fundamentals",
+      "track": "Java & Spring",
+      "type": "Lesson",
+      "outcome": "Trace framework behaviour and build secure, testable service boundaries."
+    },
+    {
+      "day": 26,
+      "week": 4,
+      "title": "Spring Security: authentication, authorization and service boundaries",
+      "track": "Java & Spring",
+      "type": "Lesson",
+      "outcome": "Trace framework behaviour and build secure, testable service boundaries."
+    },
+    {
+      "day": 27,
+      "week": 4,
+      "title": "Testing Spring services: unit, slice, integration and contract tests",
+      "track": "Java & Spring",
+      "type": "Lesson",
+      "outcome": "Trace framework behaviour and build secure, testable service boundaries."
+    },
+    {
+      "day": 28,
+      "week": 4,
+      "title": "Relational modelling, keys, constraints and normalization",
+      "track": "Databases",
+      "type": "Lesson",
+      "outcome": "Model durable data, write correct SQL and protect transactional invariants."
+    },
+    {
+      "day": 29,
+      "week": 5,
+      "title": "SQL joins, aggregation, subqueries and window functions",
+      "track": "Databases",
+      "type": "Lesson",
+      "outcome": "Model durable data, write correct SQL and protect transactional invariants."
+    },
+    {
+      "day": 30,
+      "week": 5,
+      "title": "Indexes, query plans, selectivity and composite index design",
+      "track": "Databases",
+      "type": "Lesson",
+      "outcome": "Model durable data, write correct SQL and protect transactional invariants."
+    },
+    {
+      "day": 31,
+      "week": 5,
+      "title": "Transactions, isolation levels, MVCC and anomalies",
+      "track": "Databases",
+      "type": "Lesson",
+      "outcome": "Model durable data, write correct SQL and protect transactional invariants."
+    },
+    {
+      "day": 32,
+      "week": 5,
+      "title": "Locking, deadlocks, optimistic concurrency and retry safety",
+      "track": "Databases",
+      "type": "Lesson",
+      "outcome": "Model durable data, write correct SQL and protect transactional invariants."
+    },
+    {
+      "day": 33,
+      "week": 5,
+      "title": "PostgreSQL operations: connection pools, vacuum and migrations",
+      "track": "Databases",
+      "type": "Lesson",
+      "outcome": "Model durable data, write correct SQL and protect transactional invariants."
+    },
+    {
+      "day": 34,
+      "week": 5,
+      "title": "Arrays, strings, hashing and prefix sums",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 35,
+      "week": 5,
+      "title": "Two pointers, sliding windows and monotonic techniques",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 36,
+      "week": 6,
+      "title": "Stacks, queues, heaps and interval problems",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 37,
+      "week": 6,
+      "title": "Binary search, sorting and selection",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 38,
+      "week": 6,
+      "title": "Linked lists, recursion and backtracking",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 39,
+      "week": 6,
+      "title": "Trees, BSTs, traversals and lowest common ancestor",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 40,
+      "week": 6,
+      "title": "Graphs: BFS, DFS, topological sort and connected components",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 41,
+      "week": 6,
+      "title": "Shortest paths, union-find and minimum spanning trees",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 42,
+      "week": 6,
+      "title": "Dynamic programming: state, transitions and memoization",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 43,
+      "week": 7,
+      "title": "Greedy algorithms, tries and bit manipulation",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 44,
+      "week": 7,
+      "title": "Timed DSA practice: arrays, trees and heaps",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 45,
+      "week": 7,
+      "title": "Full timed coding round and DSA checkpoint",
+      "track": "DSA",
+      "type": "Lesson / practice",
+      "outcome": "Recognise the pattern, state the invariant and explain time and space complexity."
+    },
+    {
+      "day": 46,
+      "week": 7,
+      "title": "Distributed systems fundamentals: partial failure and time",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 47,
+      "week": 7,
+      "title": "Consistency models, replication and quorum reasoning",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 48,
+      "week": 7,
+      "title": "Partitioning, sharding, routing and rebalancing",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 49,
+      "week": 7,
+      "title": "Service discovery, API gateways and service communication",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 50,
+      "week": 8,
+      "title": "Distributed transactions, sagas and compensating actions",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 51,
+      "week": 8,
+      "title": "Microservice boundaries, data ownership and API evolution",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 52,
+      "week": 8,
+      "title": "Resilient order workflow applied design",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 53,
+      "week": 8,
+      "title": "Distributed systems checkpoint",
+      "track": "Distributed Systems",
+      "type": "Lesson",
+      "outcome": "Reason about partial failure, consistency, ownership and recovery."
+    },
+    {
+      "day": 54,
+      "week": 8,
+      "title": "Kafka architecture: topics, partitions, brokers and replication",
+      "track": "Messaging",
+      "type": "Lesson",
+      "outcome": "Design event flows with explicit delivery, ordering, retry and replay semantics."
+    },
+    {
+      "day": 55,
+      "week": 8,
+      "title": "Kafka producers: acknowledgements, idempotence and transactions",
+      "track": "Messaging",
+      "type": "Lesson",
+      "outcome": "Design event flows with explicit delivery, ordering, retry and replay semantics."
+    },
+    {
+      "day": 56,
+      "week": 8,
+      "title": "Consumer groups, rebalances, offsets and delivery semantics",
+      "track": "Messaging",
+      "type": "Lesson",
+      "outcome": "Design event flows with explicit delivery, ordering, retry and replay semantics."
+    },
+    {
+      "day": 57,
+      "week": 9,
+      "title": "Event schema evolution, compatibility and contract governance",
+      "track": "Messaging",
+      "type": "Lesson",
+      "outcome": "Design event flows with explicit delivery, ordering, retry and replay semantics."
+    },
+    {
+      "day": 58,
+      "week": 9,
+      "title": "Retry topics, dead-letter queues, poison events and replay",
+      "track": "Messaging",
+      "type": "Lesson",
+      "outcome": "Design event flows with explicit delivery, ordering, retry and replay semantics."
+    },
+    {
+      "day": 59,
+      "week": 9,
+      "title": "Outbox CDC, Debezium and event-driven integration",
+      "track": "Messaging",
+      "type": "Lesson",
+      "outcome": "Design event flows with explicit delivery, ordering, retry and replay semantics."
+    },
+    {
+      "day": 60,
+      "week": 9,
+      "title": "Payment lifecycle: authorization, capture, refund and reversal",
+      "track": "Fintech & Payments",
+      "type": "Lesson",
+      "outcome": "Explain financial state transitions, auditability and money-movement invariants."
+    },
+    {
+      "day": 61,
+      "week": 9,
+      "title": "Provider integration, webhooks and signature verification",
+      "track": "Fintech & Payments",
+      "type": "Lesson",
+      "outcome": "Explain financial state transitions, auditability and money-movement invariants."
+    },
+    {
+      "day": 62,
+      "week": 9,
+      "title": "Ledger architecture: balances, journal entries and auditability",
+      "track": "Fintech & Payments",
+      "type": "Lesson",
+      "outcome": "Explain financial state transitions, auditability and money-movement invariants."
+    },
+    {
+      "day": 63,
+      "week": 9,
+      "title": "Settlement, clearing, reconciliation and exception operations",
+      "track": "Fintech & Payments",
+      "type": "Lesson",
+      "outcome": "Explain financial state transitions, auditability and money-movement invariants."
+    },
+    {
+      "day": 64,
+      "week": 10,
+      "title": "Multi-currency, precision, rounding and FX considerations",
+      "track": "Fintech & Payments",
+      "type": "Lesson",
+      "outcome": "Explain financial state transitions, auditability and money-movement invariants."
+    },
+    {
+      "day": 65,
+      "week": 10,
+      "title": "Risk controls, limits, fraud signals and operational safeguards",
+      "track": "Fintech & Payments",
+      "type": "Lesson",
+      "outcome": "Explain financial state transitions, auditability and money-movement invariants."
+    },
+    {
+      "day": 66,
+      "week": 10,
+      "title": "Reliable payment platform applied design",
+      "track": "Fintech & Payments",
+      "type": "Lesson",
+      "outcome": "Explain financial state transitions, auditability and money-movement invariants."
+    },
+    {
+      "day": 67,
+      "week": 10,
+      "title": "LLD foundations: requirements, entities, value objects and invariants",
+      "track": "Low-Level Design",
+      "type": "Lesson",
+      "outcome": "Produce cohesive object models and justify responsibility and extension boundaries."
+    },
+    {
+      "day": 68,
+      "week": 10,
+      "title": "UML, class relationships and interface design",
+      "track": "Low-Level Design",
+      "type": "Lesson",
+      "outcome": "Produce cohesive object models and justify responsibility and extension boundaries."
+    },
+    {
+      "day": 69,
+      "week": 10,
+      "title": "Patterns: strategy, factory, adapter, decorator and observer",
+      "track": "Low-Level Design",
+      "type": "Lesson",
+      "outcome": "Produce cohesive object models and justify responsibility and extension boundaries."
+    },
+    {
+      "day": 70,
+      "week": 10,
+      "title": "LLD concurrency: thread safety and resource lifecycle",
+      "track": "Low-Level Design",
+      "type": "Lesson",
+      "outcome": "Produce cohesive object models and justify responsibility and extension boundaries."
+    },
+    {
+      "day": 71,
+      "week": 11,
+      "title": "Case study: parking lot and extensible pricing",
+      "track": "Low-Level Design",
+      "type": "Lesson",
+      "outcome": "Produce cohesive object models and justify responsibility and extension boundaries."
+    },
+    {
+      "day": 72,
+      "week": 11,
+      "title": "Case study: booking and double-booking prevention",
+      "track": "Low-Level Design",
+      "type": "Lesson",
+      "outcome": "Produce cohesive object models and justify responsibility and extension boundaries."
+    },
+    {
+      "day": 73,
+      "week": 11,
+      "title": "HLD interview framework: requirements, APIs and capacity estimates",
+      "track": "High-Level Design",
+      "type": "Design case study",
+      "outcome": "Translate requirements into scalable architecture and explain trade-offs."
+    },
+    {
+      "day": 74,
+      "week": 11,
+      "title": "URL shortener: key generation, storage, caching and analytics",
+      "track": "High-Level Design",
+      "type": "Design case study",
+      "outcome": "Translate requirements into scalable architecture and explain trade-offs."
+    },
+    {
+      "day": 75,
+      "week": 11,
+      "title": "Rate limiter: algorithms, distributed state and fairness",
+      "track": "High-Level Design",
+      "type": "Design case study",
+      "outcome": "Translate requirements into scalable architecture and explain trade-offs."
+    },
+    {
+      "day": 76,
+      "week": 11,
+      "title": "News feed: fan-out, ranking, pagination and consistency",
+      "track": "High-Level Design",
+      "type": "Design case study",
+      "outcome": "Translate requirements into scalable architecture and explain trade-offs."
+    },
+    {
+      "day": 77,
+      "week": 11,
+      "title": "Notification platform: queues, preferences and delivery guarantees",
+      "track": "High-Level Design",
+      "type": "Design case study",
+      "outcome": "Translate requirements into scalable architecture and explain trade-offs."
+    },
+    {
+      "day": 78,
+      "week": 12,
+      "title": "File storage: upload, metadata, CDN and lifecycle",
+      "track": "High-Level Design",
+      "type": "Design case study",
+      "outcome": "Translate requirements into scalable architecture and explain trade-offs."
+    },
+    {
+      "day": 79,
+      "week": 12,
+      "title": "Cloud fundamentals: containers, deployment and autoscaling",
+      "track": "Cloud, Security & AI",
+      "type": "Lesson",
+      "outcome": "Design production-ready systems with observability, security and operational controls."
+    },
+    {
+      "day": 80,
+      "week": 12,
+      "title": "Observability: logs, metrics, traces, SLOs and alert design",
+      "track": "Cloud, Security & AI",
+      "type": "Lesson",
+      "outcome": "Design production-ready systems with observability, security and operational controls."
+    },
+    {
+      "day": 81,
+      "week": 12,
+      "title": "Security foundations: secrets, encryption, least privilege and audit",
+      "track": "Cloud, Security & AI",
+      "type": "Lesson",
+      "outcome": "Design production-ready systems with observability, security and operational controls."
+    },
+    {
+      "day": 82,
+      "week": 12,
+      "title": "Performance engineering: profiling, load tests and capacity planning",
+      "track": "Cloud, Security & AI",
+      "type": "Lesson",
+      "outcome": "Design production-ready systems with observability, security and operational controls."
+    },
+    {
+      "day": 83,
+      "week": 12,
+      "title": "AI/LLM engineering: embeddings, retrieval and RAG architecture",
+      "track": "Cloud, Security & AI",
+      "type": "Lesson",
+      "outcome": "Design production-ready systems with observability, security and operational controls."
+    },
+    {
+      "day": 84,
+      "week": 12,
+      "title": "AI system reliability: prompt injection, evaluation and observability",
+      "track": "Cloud, Security & AI",
+      "type": "Lesson",
+      "outcome": "Design production-ready systems with observability, security and operational controls."
+    },
+    {
+      "day": 85,
+      "week": 13,
+      "title": "Timed DSA and Java coding interview",
+      "track": "Interview Readiness",
+      "type": "Mock interview / assessment",
+      "outcome": "Communicate a complete solution clearly under interview constraints."
+    },
+    {
+      "day": 86,
+      "week": 13,
+      "title": "Backend deep dive: Java, Spring and databases",
+      "track": "Interview Readiness",
+      "type": "Mock interview / assessment",
+      "outcome": "Communicate a complete solution clearly under interview constraints."
+    },
+    {
+      "day": 87,
+      "week": 13,
+      "title": "System design interview: payments or order platform",
+      "track": "Interview Readiness",
+      "type": "Mock interview / assessment",
+      "outcome": "Communicate a complete solution clearly under interview constraints."
+    },
+    {
+      "day": 88,
+      "week": 13,
+      "title": "LLD interview: domain model and concurrency",
+      "track": "Interview Readiness",
+      "type": "Mock interview / assessment",
+      "outcome": "Communicate a complete solution clearly under interview constraints."
+    },
+    {
+      "day": 89,
+      "week": 13,
+      "title": "Project deep dive: architecture, incidents and measurable impact",
+      "track": "Interview Readiness",
+      "type": "Mock interview / assessment",
+      "outcome": "Communicate a complete solution clearly under interview constraints."
+    },
+    {
+      "day": 90,
+      "week": 13,
+      "title": "Final readiness assessment and personalised revision plan",
+      "track": "Interview Readiness",
+      "type": "Mock interview / assessment",
+      "outcome": "Communicate a complete solution clearly under interview constraints."
+    }
+  ]
+}
