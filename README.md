@@ -27,8 +27,19 @@ The repository and published site are public. Do not add secrets, personal data,
 
 ## Progress tracking
 
-Lesson completion and exercise checkboxes are stored in the current browser's local storage. They do not sync between devices and clearing browser storage resets them.
+Guest lesson and practice progress is stored in browser local storage. Signed-in lesson and practice progress is stored in Supabase and loaded through the existing user-scoped tables. Planner checklists, flashcard review schedules and mock interview notes remain browser-local; they do not require additional database tables.
+
+## Interview toolkit
+
+Open `toolkit.html` for:
+
+- A weekly planner that recommends unfinished lessons and unsolved practice exercises.
+- Flashcards with adaptive review intervals based on the learner's rating.
+- A searchable backend, fintech and system-design question bank.
+- Structured mock interview scenarios with a four-part self-evaluation rubric and local review history.
+
+The toolkit reads the existing lesson and practice progress sources. It does not execute code or depend on paid AI services.
 
 ## Adding lessons
 
-Add lesson content to the site and update the lesson library in `index.html`. Keep each lesson practical: concepts, diagrams, Java/SQL examples, failure modes, trade-offs, interview Q&A, a hands-on exercise and a recap.
+Add a Markdown lesson under `lessons/` and update `lessons/index.json`. Keep each lesson practical: concepts, diagrams, Java/SQL examples, failure modes, trade-offs, interview Q&A, a hands-on exercise and a recap. The Pages workflow validates both the lesson catalogue and toolkit behaviour before deployment.
