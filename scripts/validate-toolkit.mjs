@@ -64,7 +64,7 @@ if (scriptStart < 0 || scriptEnd <= scriptStart) {
 }
 
 for (const [name, html] of [['learning hub', learningHub], ['practice page', practicePage]]) {
-  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]).filter(source => source.trim());
   for (const source of scripts) {
     try {
