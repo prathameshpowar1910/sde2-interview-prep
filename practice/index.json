@@ -166,6 +166,210 @@
         "How would you add reservations?",
         "Would payment belong to the ticket aggregate or a separate bounded context?"
       ]
+    },
+    {
+      "id": "java-design-payment-domain",
+      "title": "Model a payment domain with immutable values",
+      "track": "Java & Core CS",
+      "topic": "Java · OOP and object modelling",
+      "difficulty": "Medium",
+      "estimated_minutes": 25,
+      "summary": "Design a cohesive payment model and explain identity, immutability and state transitions.",
+      "tags": [
+        "java",
+        "oop",
+        "records",
+        "domain-model"
+      ],
+      "prompt": "Design a small Java domain model for a payment instruction. Identify its identity, immutable values, lifecycle state and allowed transitions. Explain which invariants belong in the object and which must be enforced by the database.",
+      "examples": [
+        {
+          "input": "A payment can move from CREATED to SUBMITTED to SUCCEEDED or FAILED.",
+          "output": "A model with explicit transition methods and guarded state changes.",
+          "explanation": "Callers should not be able to set arbitrary lifecycle states."
+        }
+      ],
+      "constraints": [
+        "Use Java classes, records and interfaces where appropriate.",
+        "Do not assume an in-memory object protects concurrent requests across service instances.",
+        "Explain how the model can be unit tested."
+      ],
+      "hints": [
+        "Separate value identity from entity identity.",
+        "Use a record for immutable value data where appropriate.",
+        "Keep lifecycle transitions behind domain methods; use database constraints for durable concurrency."
+      ],
+      "solution": "Use an entity-like Payment class with a stable identifier and private lifecycle state, plus immutable records for Money and PaymentCommand. Expose named transition methods that validate allowed transitions. Use a database conditional update or optimistic version check to protect transitions across replicas.",
+      "complexity": "The design itself has O(1) state transitions; persistence and concurrency guarantees depend on the chosen database operations.",
+      "interview_followups": [
+        "When would a record be inappropriate for a JPA entity?",
+        "How would you model UNKNOWN provider outcome?",
+        "How do you enforce one transition under concurrent updates?"
+      ]
+    },
+    {
+      "id": "java-collections-webhook-dedup",
+      "title": "Choose collections for webhook deduplication",
+      "track": "Java & Core CS",
+      "topic": "Java · Collections and complexity",
+      "difficulty": "Medium",
+      "estimated_minutes": 20,
+      "summary": "Choose ordered sets, maps and durable uniqueness boundaries for event processing.",
+      "tags": [
+        "java",
+        "collections",
+        "hashmap",
+        "hashset",
+        "webhooks"
+      ],
+      "prompt": "A webhook processor receives event IDs and must avoid processing the same event twice. In one process, explain which collection would help track recent IDs and what changes when multiple service replicas and restarts are involved.",
+      "examples": [
+        {
+          "input": "Events arrive as e-1, e-2, e-1.",
+          "output": "The repeated e-1 should not trigger a second business effect.",
+          "explanation": "A local set can illustrate deduplication but is not a durable distributed guarantee."
+        }
+      ],
+      "constraints": [
+        "Preserve deterministic behaviour where needed.",
+        "Discuss memory bounds and expiry.",
+        "Discuss process restart and multiple replicas."
+      ],
+      "hints": [
+        "HashSet provides membership checks but has no insertion-order guarantee.",
+        "LinkedHashSet preserves insertion order but is still process-local.",
+        "Use a database unique constraint or durable idempotency record for cross-instance correctness."
+      ],
+      "solution": "A bounded LinkedHashMap/LinkedHashSet can be a local optimisation for recently seen IDs, but it must not be the source of truth. Persist event IDs under a unique constraint and commit the deduplication record with the business effect. Define retention based on replay windows.",
+      "complexity": "Expected O(1) local membership operations; durable deduplication adds database I/O and depends on an appropriate unique index.",
+      "interview_followups": [
+        "Why is check-then-insert unsafe under concurrency?",
+        "What retention period is appropriate?",
+        "How do you handle a duplicate event whose first attempt failed halfway?"
+      ]
+    },
+    {
+      "id": "java-jmm-shared-flag-and-counter",
+      "title": "Diagnose visibility and atomicity in shared state",
+      "track": "Java & Core CS",
+      "topic": "JVM · Java Memory Model",
+      "difficulty": "Medium",
+      "estimated_minutes": 25,
+      "summary": "Distinguish visibility from atomicity and choose the correct primitive for shared state.",
+      "tags": [
+        "java",
+        "jmm",
+        "volatile",
+        "atomic",
+        "concurrency"
+      ],
+      "prompt": "A background worker reads a shared boolean stop flag while request threads increment a shared long counter. Explain what can go wrong if both fields are ordinary variables, and choose suitable mechanisms for each.",
+      "examples": [
+        {
+          "input": "A worker loops while running; multiple threads call count++.",
+          "output": "The worker may not observe a stop promptly and increments can be lost.",
+          "explanation": "Visibility and compound atomicity are separate concerns."
+        }
+      ],
+      "constraints": [
+        "Explain volatile semantics.",
+        "Explain why volatile long is not enough for count++.",
+        "State whether these mechanisms coordinate across JVM replicas."
+      ],
+      "hints": [
+        "A volatile boolean is appropriate for a simple visibility flag.",
+        "AtomicLong provides atomic increment and read.",
+        "Neither a volatile field nor AtomicLong creates a distributed counter across instances."
+      ],
+      "solution": "Use a volatile boolean for the stop signal when no compound invariant is involved. Use AtomicLong for a single exact in-process counter, or LongAdder for high-contention metrics where a concurrent sum is acceptable. For a globally authoritative count, use a shared durable system.",
+      "complexity": "Volatile reads/writes and atomic counter operations are constant-time at the API level, though contention and cache-coherence costs affect throughput.",
+      "interview_followups": [
+        "What does happens-before guarantee?",
+        "When would synchronized be clearer?",
+        "Why can a JVM-local counter not enforce a global business limit?"
+      ]
+    },
+    {
+      "id": "java-executor-backpressure",
+      "title": "Design a bounded executor for a backend service",
+      "track": "Java & Core CS",
+      "topic": "Concurrency · Executors and backpressure",
+      "difficulty": "Medium",
+      "estimated_minutes": 30,
+      "summary": "Design bounded task execution with timeouts, rejection behaviour and downstream protection.",
+      "tags": [
+        "java",
+        "executorservice",
+        "thread-pools",
+        "backpressure"
+      ],
+      "prompt": "A Spring service generates reports by querying a database and calling an external service. Design an executor strategy that prevents a burst of requests from creating unbounded work.",
+      "examples": [
+        {
+          "input": "Traffic spikes to 500 report requests while the database can safely support 30 concurrent report queries.",
+          "output": "Admission control bounds active work and queued tasks; excess work is rejected or deferred explicitly.",
+          "explanation": "The executor must align with downstream capacity rather than accepting unlimited backlog."
+        }
+      ],
+      "constraints": [
+        "Discuss worker count and bounded queue.",
+        "Define rejection and client response.",
+        "Define timeout and cancellation behaviour.",
+        "List operational metrics."
+      ],
+      "hints": [
+        "Separate CPU-bound and blocking I/O work.",
+        "A bounded queue creates an overload boundary.",
+        "A timeout on Future.get does not automatically stop the task or remote operation."
+      ],
+      "solution": "Use a dedicated managed executor with a measured worker limit and bounded queue sized from latency and memory budgets. Reject or defer excess work with an explicit response. Apply per-dependency timeouts, cooperative cancellation where supported, and monitor active workers, queue depth, wait time, task duration and rejections.",
+      "complexity": "Capacity is bounded by worker count plus queue capacity; throughput depends on task duration and downstream service capacity.",
+      "interview_followups": [
+        "How would virtual threads change the design?",
+        "Why is an unbounded queue dangerous?",
+        "How do you prevent one tenant from consuming all capacity?"
+      ]
+    },
+    {
+      "id": "java-completablefuture-aggregate",
+      "title": "Compose an asynchronous account summary",
+      "track": "Java & Core CS",
+      "topic": "Concurrency · CompletableFuture",
+      "difficulty": "Medium",
+      "estimated_minutes": 30,
+      "summary": "Compose independent asynchronous calls and define executor, timeout and failure semantics.",
+      "tags": [
+        "java",
+        "completablefuture",
+        "async",
+        "concurrency"
+      ],
+      "prompt": "An account summary endpoint needs customer profile and ledger balance from two independent services. Design a CompletableFuture composition that runs the calls concurrently and combines their results safely.",
+      "examples": [
+        {
+          "input": "Profile takes 120 ms and balance takes 180 ms.",
+          "output": "The calls can overlap; total dependency time is near the slower call plus overhead, subject to contention.",
+          "explanation": "Parallel composition is useful only if dependencies and executor capacity support it."
+        }
+      ],
+      "constraints": [
+        "Use thenCombine for independent results.",
+        "Discuss thenCompose for dependent asynchronous calls.",
+        "Use an explicit executor for blocking clients.",
+        "Define timeout and partial failure policy."
+      ],
+      "hints": [
+        "supplyAsync can start each independent operation.",
+        "thenCombine combines two completed values.",
+        "orTimeout does not prove a remote side effect was cancelled."
+      ],
+      "solution": "Start both calls with supplyAsync on an explicitly configured I/O executor, apply dependency-specific timeouts, and combine with thenCombine. Define whether either failure fails the whole endpoint or whether a clearly marked partial response is allowed. Preserve tracing context and avoid blocking with join/get inside the worker pool.",
+      "complexity": "The ideal dependency latency approaches max(profile latency, balance latency), not their sum, but executor saturation and network contention affect real latency.",
+      "interview_followups": [
+        "When is thenCompose required?",
+        "How do exceptions propagate?",
+        "How would you handle one dependency timing out?"
+      ]
     }
   ]
 }
