@@ -293,6 +293,48 @@
           "label": "Define metrics and an operator runbook for a failing dependency."
         }
       ]
+    },
+    {
+      "slug": "day-09-distributed-caching",
+      "day": 9,
+      "title": "Distributed caching: cache-aside, invalidation and stampede control",
+      "category": "Backend · Distributed systems",
+      "difficulty": "Intermediate",
+      "duration_minutes": 23,
+      "file": "lessons/day-09-distributed-caching.md",
+      "summary": "Design Redis-backed cache-aside reads with explicit freshness, safe invalidation, stampede protection and bounded failure behaviour.",
+      "tags": [
+        "caching",
+        "Redis",
+        "cache-aside",
+        "invalidation",
+        "consistency",
+        "Spring Boot",
+        "scalability",
+        "reliability"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Define cacheable data, tenant-safe keys and freshness contracts."
+        },
+        {
+          "key": "b",
+          "label": "Implement a Spring cache-aside read and post-commit invalidation flow."
+        },
+        {
+          "key": "c",
+          "label": "Explain stale-write races and choose a versioning or invalidation strategy."
+        },
+        {
+          "key": "d",
+          "label": "Design stampede protection and bounded fallback behaviour during Redis failure."
+        },
+        {
+          "key": "e",
+          "label": "Define cache correctness, freshness and capacity metrics for production."
+        }
+      ]
     }
   ]
 }
