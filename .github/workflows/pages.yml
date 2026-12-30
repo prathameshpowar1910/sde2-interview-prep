@@ -24,6 +24,8 @@ jobs:
         run: node scripts/validate-lessons.mjs
       - name: Validate toolkit and learning features
         run: node scripts/validate-toolkit.mjs
+      - name: Validate curriculum roadmap
+        run: node scripts/validate-curriculum.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
