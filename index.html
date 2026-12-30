@@ -118,6 +118,7 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
 .dash-progress{height:9px;background:#26364d;border-radius:99px;overflow:hidden;margin:15px 0 8px}
 .dash-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fa8ff,#a995ff,#53d9c0);border-radius:99px;transition:width .3s}
 .dash-stats{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;color:#9eafc7}.dash-stats b{color:#e6efff;font-size:13px}
+.topic-progress{margin-top:18px;padding-top:14px;border-top:1px solid #283951}.topic-progress h3{font-size:11px;color:#dce8fb;margin:0 0 10px}.topic-row{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(90px,1.5fr) 42px;gap:10px;align-items:center;margin:9px 0}.topic-name{font-size:10px;color:#b8c8df;overflow-wrap:anywhere}.topic-bar{height:7px;border-radius:99px;background:#26364d;overflow:hidden}.topic-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7899ed,#63c9a5)}.topic-value{font-size:10px;color:#e6efff;text-align:right;font-variant-numeric:tabular-nums}.topic-empty{font-size:10px;color:#91a2bb}
 .dash-recent{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #283951}
 .dash-recent strong{display:block;font-size:11px;color:#e7efff}.dash-recent span{font-size:10px;color:#8fa1bb}
 .bookmark-list{display:grid;gap:7px;margin-top:12px}.bookmark-item{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid #293b54;border-radius:10px;background:#101d2d}
@@ -166,6 +167,7 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
     <h2>Your learning progress</h2><p id="dashSubtitle">Your progress across the published curriculum.</p>
     <div class="dash-progress"><span id="dashProgressBar"></span></div>
     <div class="dash-stats"><span><b id="dashCompleted">0</b> completed</span><span><b id="dashExercises">0</b> exercises checked</span><span><b id="dashTotal">0</b> total lessons</span></div>
+    <div class="topic-progress"><h3>PROGRESS BY TOPIC</h3><div id="topicProgress" aria-live="polite"><span class="topic-empty">Your topic progress will appear here.</span></div></div>
     <div class="dash-recent"><div><strong id="dashRecentTitle">Start with the latest lesson</strong><span id="dashRecentMeta">Your recently opened lesson appears here.</span></div><a class="btn btn-blue" id="dashContinue" href="#latest">Continue →</a></div>
    </div>
    <div class="bookmark-panel" id="bookmarks"><h2>Saved for revision</h2><p>Your bookmarked lessons, available across signed-in devices.</p><div class="bookmark-list" id="bookmarkList"><span class="muted">No bookmarks yet.</span></div></div>
@@ -268,6 +270,30 @@ function renderDashboard(){
   set('dashCompleted',completed);set('dashExercises',checked+'/'+exerciseTotal);set('dashTotal',total);
   const bar=document.getElementById('dashProgressBar');if(bar)bar.style.width=pct+'%';
   set('dashSubtitle',pct+'% of the published curriculum completed.');
+  const topics=new Map();
+  lessonCatalog.forEach(lesson=>{
+    const topic=(lesson.category||'Other').split(' · ')[0].trim()||'Other';
+    if(!topics.has(topic))topics.set(topic,{total:0,completed:0});
+    const stats=topics.get(topic);stats.total++;
+    if(p.lessons[lesson.slug]?.completed===true)stats.completed++;
+  });
+  const topicList=document.getElementById('topicProgress');
+  if(topicList){
+    topicList.replaceChildren();
+    if(!topics.size){
+      const empty=document.createElement('span');empty.className='topic-empty';empty.textContent='No lesson topics available yet.';topicList.appendChild(empty);
+    }else{
+      [...topics.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,stats])=>{
+        const percent=Math.round(stats.completed/stats.total*100);
+        const row=document.createElement('div');row.className='topic-row';
+        const label=document.createElement('span');label.className='topic-name';label.textContent=name+' · '+stats.completed+'/'+stats.total;
+        const track=document.createElement('div');track.className='topic-bar';track.setAttribute('role','progressbar');track.setAttribute('aria-label',name+' lesson completion');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(percent));
+        const fill=document.createElement('span');fill.style.width=percent+'%';track.appendChild(fill);
+        const value=document.createElement('span');value.className='topic-value';value.textContent=percent+'%';
+        row.append(label,track,value);topicList.appendChild(row);
+      });
+    }
+  }
   const recent=lessonCatalog.find(x=>x.slug===localStorage.getItem(RECENT_KEY))||lessonCatalog.slice().sort((a,b)=>b.day-a.day)[0];
   if(recent){set('dashRecentTitle',recent.title);set('dashRecentMeta','Day '+recent.day+' · '+(recent.duration_minutes||20)+' min');const link=document.getElementById('dashContinue');if(link)link.dataset.openLesson=recent.slug;}
 }
