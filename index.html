@@ -136,6 +136,14 @@ html{background:#090e18;color-scheme:dark}body{background:radial-gradient(ellips
 .bookmark-toggle{border-color:#806caa!important;color:#d7c5ff!important}
 .bookmark-toggle.is-bookmarked{background:#382b52!important;border-color:#b69aff!important;color:#f1eaff!important}
 @media(max-width:760px){.learning-dashboard{grid-template-columns:1fr;gap:10px}.dash-panel,.bookmark-panel{padding:14px}.lesson-toc ol{columns:1}.lesson-nav button{flex:1}}
+
+/* Bounded workspaces: keep growing collections inside their own panels. */
+.lesson-list{max-height:min(64vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:2px 5px 2px 0;scrollbar-gutter:stable}
+.roadmap-card{max-height:min(64vh,620px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.bookmark-list{max-height:220px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-gutter:stable}
+.topic-progress{max-height:250px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-gutter:stable}
+.lesson-list,.roadmap-card,.bookmark-list,.topic-progress{scrollbar-width:thin;scrollbar-color:#405574 transparent}
+@media(max-width:760px){.lesson-list{max-height:52vh}.roadmap-card{max-height:48vh}.bookmark-list{max-height:190px}.topic-progress{max-height:210px}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
 </head>
@@ -326,10 +334,15 @@ async function toggleBookmark(slug){
   }
   renderBookmarks();renderBookmarkButton();
 }
+async function navigateLesson(slug){
+  await loadLesson(slug);
+  const target=document.getElementById('latest');
+  if(target){history.replaceState(null,'','#latest');target.scrollIntoView({behavior:'smooth',block:'start'});}
+}
 function renderLessonNavigation(slug){
   const index=lessonCatalog.findIndex(x=>x.slug===slug),previous=document.getElementById('previousLesson'),next=document.getElementById('nextLesson');
-  if(previous){previous.disabled=index<=0;previous.onclick=()=>{if(index>0)loadLesson(lessonCatalog[index-1].slug);};}
-  if(next){next.disabled=index<0||index>=lessonCatalog.length-1;next.onclick=()=>{if(index>=0&&index<lessonCatalog.length-1)loadLesson(lessonCatalog[index+1].slug);};}
+  if(previous){previous.disabled=index<=0;previous.onclick=()=>{if(index>0)navigateLesson(lessonCatalog[index-1].slug).catch(error=>showAuthNotice('Could not open lesson: '+(error.message||String(error))));};}
+  if(next){next.disabled=index<0||index>=lessonCatalog.length-1;next.onclick=()=>{if(index>=0&&index<lessonCatalog.length-1)navigateLesson(lessonCatalog[index+1].slug).catch(error=>showAuthNotice('Could not open lesson: '+(error.message||String(error))));};}
 }
 function renderTableOfContents(){
   const body=document.getElementById('lessonBody'),list=document.getElementById('lessonTocList'),details=document.getElementById('lessonToc');if(!body||!list||!details)return;
@@ -534,6 +547,8 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   setTimeout(()=>{const user=session?.user||null;setAuthUI(user);if(user)loadCloudProgress(user);else{cloudReady=false;renderProgress();}},0);
 });
 document.addEventListener('click',event=>{
+  const lessonControl=event.target.closest('[data-open-lesson]');
+  if(lessonControl){openLessonFromControl({currentTarget:lessonControl,preventDefault:()=>event.preventDefault()});return;}
   const copyButton=event.target.closest('[data-copy-code]');
   if(copyButton){
     const code=copyButton.closest('pre')?.querySelector('code');if(!code)return;
@@ -556,10 +571,7 @@ function openLessonFromControl(event){
   const control=event.currentTarget,slug=control.dataset.openLesson;
   if(!slug)return;
   event.preventDefault();
-  loadLesson(slug).then(()=>{
-    const target=document.getElementById('latest');
-    if(target){history.replaceState(null,'','#latest');target.scrollIntoView({behavior:'smooth',block:'start'});}
-  }).catch(error=>showAuthNotice('Could not open lesson: '+(error.message||String(error))));
+  navigateLesson(slug).catch(error=>showAuthNotice('Could not open lesson: '+(error.message||String(error))));
 }
 function bindLessonContinueControls(){
   ['heroContinue','dashContinue'].forEach(id=>{
