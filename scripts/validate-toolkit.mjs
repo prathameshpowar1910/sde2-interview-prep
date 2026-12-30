@@ -9,6 +9,8 @@ const fail = (message) => {
 };
 
 const toolkit = read('toolkit.html');
+const learningHub = read('index.html');
+const practicePage = read('practice.html');
 const lessonCatalogue = JSON.parse(read('lessons/index.json'));
 const practiceCatalogue = JSON.parse(read('practice/index.json'));
 const scriptStart = toolkit.lastIndexOf('<script>');
@@ -59,6 +61,33 @@ if (scriptStart < 0 || scriptEnd <= scriptStart) {
 
   const systemDesignScenarios = (script.match(/c:'System design'/g) || []).length;
   if (systemDesignScenarios < 4) fail('Expected at least four system-design scenarios.');
+}
+
+for (const [name, html] of [['learning hub', learningHub], ['practice page', practicePage]]) {
+  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1]).filter(source => source.trim());
+  for (const source of scripts) {
+    try {
+      new Function(source);
+    } catch (error) {
+      fail(name + ' JavaScript syntax error: ' + error.message);
+    }
+  }
+}
+if (!learningHub.includes("event.target.closest('[data-open-lesson]')") ||
+    !learningHub.includes('async function navigateLesson') ||
+    !learningHub.includes('navigateLesson(lessonCatalog[index-1].slug)') ||
+    !learningHub.includes('navigateLesson(lessonCatalog[index+1].slug)')) {
+  fail('Lesson list, previous and next navigation must use the shared lesson navigator.');
+}
+for (const [name, source, marker] of [
+  ['lesson library', learningHub, '.lesson-list{max-height:min(64vh,620px)'],
+  ['learning roadmap', learningHub, '.roadmap-card{max-height:min(64vh,620px)'],
+  ['practice list', practicePage, '.list{max-height:calc(100vh - 210px)'],
+  ['toolkit question bank', toolkit, '#qBank{max-height:min(68vh,650px)'],
+  ['toolkit weekly plan', toolkit, '#planDays{max-height:min(56vh,520px)']
+]) {
+  if (!source.includes(marker)) fail(name + ' must use a bounded internal scroll region.');
 }
 
 if (!Array.isArray(lessonCatalogue.lessons) || lessonCatalogue.lessons.length < 1) {
