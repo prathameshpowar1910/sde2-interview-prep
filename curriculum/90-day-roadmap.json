@@ -91,7 +91,8 @@
       "title": "Java object model: classes, records, interfaces and composition",
       "track": "Java & Core CS",
       "type": "Lesson",
-      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs.",
+      "existing_lesson_slug": "day-10-java-object-model"
     },
     {
       "day": 11,
@@ -99,7 +100,8 @@
       "title": "OOP, SOLID and dependency inversion in production code",
       "track": "Java & Core CS",
       "type": "Lesson",
-      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs.",
+      "existing_lesson_slug": "day-11-oop-solid-dependency-inversion"
     },
     {
       "day": 12,
@@ -107,7 +109,8 @@
       "title": "Collections framework: hash maps, sets, queues and complexity",
       "track": "Java & Core CS",
       "type": "Lesson",
-      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs.",
+      "existing_lesson_slug": "day-12-java-collections-complexity"
     },
     {
       "day": 13,
@@ -115,7 +118,8 @@
       "title": "Generics, immutability, equals and hashCode contracts",
       "track": "Java & Core CS",
       "type": "Lesson",
-      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs.",
+      "existing_lesson_slug": "day-13-generics-immutability-object-contracts"
     },
     {
       "day": 14,
@@ -123,7 +127,8 @@
       "title": "Exceptions, resource management and modern Java features",
       "track": "Java & Core CS",
       "type": "Lesson",
-      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs.",
+      "existing_lesson_slug": "day-14-java-exceptions-resource-management"
     },
     {
       "day": 15,
@@ -131,7 +136,8 @@
       "title": "Java API design: streams, Optional and functional interfaces",
       "track": "Java & Core CS",
       "type": "Lesson",
-      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs."
+      "outcome": "Explain the concept, choose the right abstraction and defend complexity or maintainability trade-offs.",
+      "existing_lesson_slug": "day-15-java-api-design-streams-optional"
     },
     {
       "day": 16,
@@ -139,7 +145,8 @@
       "title": "JVM memory model: heap, stack, metaspace and object lifecycle",
       "track": "JVM & Concurrency",
       "type": "Lesson",
-      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution.",
+      "existing_lesson_slug": "day-16-jvm-memory-object-lifecycle"
     },
     {
       "day": 17,
@@ -147,7 +154,8 @@
       "title": "Garbage collection: generations, pauses and memory pressure",
       "track": "JVM & Concurrency",
       "type": "Lesson",
-      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution.",
+      "existing_lesson_slug": "day-17-garbage-collection-memory-pressure"
     },
     {
       "day": 18,
@@ -155,7 +163,8 @@
       "title": "Java Memory Model: visibility, happens-before and safe publication",
       "track": "JVM & Concurrency",
       "type": "Lesson",
-      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution.",
+      "existing_lesson_slug": "day-18-java-memory-model-happens-before"
     },
     {
       "day": 19,
@@ -163,7 +172,8 @@
       "title": "Threads, executors, futures and bounded task execution",
       "track": "JVM & Concurrency",
       "type": "Lesson",
-      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution.",
+      "existing_lesson_slug": "day-19-java-threads-executors-futures"
     },
     {
       "day": 20,
@@ -171,7 +181,8 @@
       "title": "Synchronization, locks, atomics and concurrent collections",
       "track": "JVM & Concurrency",
       "type": "Lesson",
-      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution.",
+      "existing_lesson_slug": "day-20-java-synchronization-locks-atomics"
     },
     {
       "day": 21,
@@ -179,7 +190,8 @@
       "title": "CompletableFuture and asynchronous composition",
       "track": "JVM & Concurrency",
       "type": "Lesson",
-      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution."
+      "outcome": "Reason about runtime behaviour, memory visibility, contention and safe concurrent execution.",
+      "existing_lesson_slug": "day-21-completablefuture-async-composition"
     },
     {
       "day": 22,
