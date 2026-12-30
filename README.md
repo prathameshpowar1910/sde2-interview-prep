@@ -40,6 +40,10 @@ Open `toolkit.html` for:
 
 The toolkit reads the existing lesson and practice progress sources. It does not execute code or depend on paid AI services.
 
+## Curriculum roadmap
+
+The [90-day SDE-2 roadmap](curriculum/90-day-roadmap.md) defines the planned learning sequence. Its structured counterpart is `curriculum/90-day-roadmap.json`; the Pages workflow validates day numbering and references to already-published lessons.
+
 ## Adding lessons
 
 Add a Markdown lesson under `lessons/` and update `lessons/index.json`. Keep each lesson practical: concepts, diagrams, Java/SQL examples, failure modes, trade-offs, interview Q&A, a hands-on exercise and a recap. The Pages workflow validates both the lesson catalogue and toolkit behaviour before deployment.
