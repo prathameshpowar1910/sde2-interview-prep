@@ -714,6 +714,48 @@
           "label": "Design error handling and timeout behaviour for an aggregate endpoint with two dependencies."
         }
       ]
+    },
+    {
+      "slug": "day-22-sql-isolation-mvcc-consistency",
+      "day": 22,
+      "title": "SQL transaction isolation: MVCC, anomalies and safe concurrency",
+      "category": "Databases · Distributed systems",
+      "difficulty": "Intermediate",
+      "duration_minutes": 25,
+      "file": "lessons/day-22-sql-isolation-mvcc-consistency.md",
+      "summary": "Understand PostgreSQL MVCC snapshots, isolation anomalies and practical ways to protect business invariants with constraints, conditional updates, locks and safe serializable retries.",
+      "tags": [
+        "SQL",
+        "PostgreSQL",
+        "MVCC",
+        "transaction isolation",
+        "concurrency",
+        "SERIALIZABLE",
+        "Spring Boot",
+        "consistency"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "State a wallet spending-limit invariant and implement an atomic conditional UPDATE."
+        },
+        {
+          "key": "b",
+          "label": "Explain write skew with two concurrent transactions and identify why row-level conflicts may not occur."
+        },
+        {
+          "key": "c",
+          "label": "Compare optimistic locking, SELECT FOR UPDATE and SERIALIZABLE for a cross-row business rule."
+        },
+        {
+          "key": "d",
+          "label": "Design a bounded full-transaction retry policy for serialization failures and deadlocks."
+        },
+        {
+          "key": "e",
+          "label": "Define integration tests and production metrics for transaction contention and invariant protection."
+        }
+      ]
     }
   ]
 }
