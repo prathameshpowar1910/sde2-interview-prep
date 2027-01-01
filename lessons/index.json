@@ -756,6 +756,48 @@
           "label": "Define integration tests and production metrics for transaction contention and invariant protection."
         }
       ]
+    },
+    {
+      "slug": "day-23-sql-indexes-query-plans",
+      "day": 23,
+      "title": "SQL indexes and query plans: diagnosing slow queries",
+      "category": "Databases · Performance engineering",
+      "difficulty": "Intermediate",
+      "duration_minutes": 22,
+      "file": "lessons/day-23-sql-indexes-query-plans.md",
+      "summary": "Design PostgreSQL indexes from real query shapes and use execution plans, statistics and buffer metrics to diagnose performance.",
+      "tags": [
+        "SQL",
+        "PostgreSQL",
+        "indexes",
+        "EXPLAIN",
+        "query plans",
+        "performance",
+        "composite indexes",
+        "pagination"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Design a composite index for a merchant payment feed and justify its column order."
+        },
+        {
+          "key": "b",
+          "label": "Read EXPLAIN ANALYZE output and diagnose row-estimate and buffer discrepancies."
+        },
+        {
+          "key": "c",
+          "label": "Compare partial, expression and covering indexes for operational queries."
+        },
+        {
+          "key": "d",
+          "label": "Replace deep OFFSET pagination with deterministic keyset pagination."
+        },
+        {
+          "key": "e",
+          "label": "Plan a safe index rollout and define read/write performance metrics."
+        }
+      ]
     }
   ]
 }
