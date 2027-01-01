@@ -798,6 +798,52 @@
           "label": "Plan a safe index rollout and define read/write performance metrics."
         }
       ]
+    },
+    {
+      "slug": "day-24-dns-tcp-tls-http-request-lifecycle",
+      "day": 24,
+      "title": "DNS, TCP, TLS and HTTP: what really happens during a backend request",
+      "category": "Networking · Backend reliability",
+      "difficulty": "Intermediate",
+      "duration_minutes": 22,
+      "file": "lessons/day-24-dns-tcp-tls-http-request-lifecycle.md",
+      "summary": "Trace outbound HTTPS calls through DNS, TCP, TLS and HTTP; understand connection pooling, protocol trade-offs, timeout budgets and safe recovery from ambiguous payment outcomes.",
+      "tags": [
+        "DNS",
+        "TCP",
+        "TLS",
+        "HTTPS",
+        "HTTP/2",
+        "HTTP/3",
+        "connection pooling",
+        "timeouts",
+        "Java",
+        "Spring Boot",
+        "payments",
+        "reliability"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Draw and explain the DNS, TCP, TLS and HTTP phases of an outbound HTTPS call."
+        },
+        {
+          "key": "b",
+          "label": "Allocate a total request deadline across pool wait, connection setup, provider response and local processing."
+        },
+        {
+          "key": "c",
+          "label": "Design connection-pool limits, connection retirement and the metrics needed to tune them."
+        },
+        {
+          "key": "d",
+          "label": "Define safe recovery when a capture request times out after it may have reached the provider."
+        },
+        {
+          "key": "e",
+          "label": "Build a dashboard that separates pool, DNS, TLS, provider and ambiguous-outcome failures."
+        }
+      ]
     }
   ]
 }
