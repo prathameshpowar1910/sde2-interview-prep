@@ -844,6 +844,51 @@
           "label": "Build a dashboard that separates pool, DNS, TLS, provider and ambiguous-outcome failures."
         }
       ]
+    },
+    {
+      "slug": "day-25-api-gateway-load-balancing",
+      "day": 25,
+      "title": "API gateways, reverse proxies and load balancing",
+      "category": "HLD · Networking · Distributed systems",
+      "difficulty": "Intermediate",
+      "duration_minutes": 23,
+      "file": "lessons/day-25-api-gateway-load-balancing.md",
+      "summary": "Design resilient API entry points with reverse proxies, Layer 4 and Layer 7 load balancing, health checks, traffic policies, rate limits and safe retries.",
+      "tags": [
+        "HLD",
+        "API gateway",
+        "reverse proxy",
+        "load balancing",
+        "Layer 4",
+        "Layer 7",
+        "service discovery",
+        "health checks",
+        "rate limiting",
+        "reliability",
+        "Spring Cloud Gateway"
+      ],
+      "exercises": [
+        {
+          "key": "a",
+          "label": "Draw the public request path and assign responsibilities to the edge, gateway, load balancer and services."
+        },
+        {
+          "key": "b",
+          "label": "Choose a load-balancing algorithm and define readiness, health-check and connection-draining behaviour."
+        },
+        {
+          "key": "c",
+          "label": "Design per-merchant rate limits and a safe degraded policy when the shared quota store is unavailable."
+        },
+        {
+          "key": "d",
+          "label": "Allocate an end-to-end deadline and explain how payment retries preserve idempotency."
+        },
+        {
+          "key": "e",
+          "label": "Define gateway and upstream metrics, alerts and a failure-domain test plan."
+        }
+      ]
     }
   ]
 }
